@@ -107,7 +107,7 @@
             "null"
           ],
           "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
-          "description": "AAAA-MM-DD, o AAAA-MM / AAAA si la fuente no da el día exacto. null si se desconoce."
+          "description": "Cuándo lo detectó la entidad del caso, no un tercero. AAAA-MM-DD, o AAAA-MM / AAAA si la fuente no da el día exacto. null si se desconoce."
         },
         "aviso_publico": {
           "type": [
@@ -115,7 +115,7 @@
             "null"
           ],
           "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
-          "description": "AAAA-MM-DD, o AAAA-MM / AAAA si la fuente no da el día exacto. null si se desconoce."
+          "description": "Primer aviso público de la entidad del caso. AAAA-MM-DD, o AAAA-MM / AAAA si la fuente no da el día exacto. null si se desconoce."
         },
         "aviso_afectados": {
           "type": [

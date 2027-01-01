@@ -145,49 +145,22 @@ El código de brechas.es es MIT y puede servir de referencia de implementación.
 
 ## 4. Sistema de puntajes
 
-Todos se calculan desde los campos del registro con funciones puras y versionadas (`puntajes.version`). La metodología se publica en `/criterios/`.
+Cerrado en la versión 1 por el paquete F0-3. La metodología completa, con ejemplos calculados a mano, está en [puntajes.md](puntajes.md) y el código en `scripts/puntajes.py`. Todos se calculan desde la ficha con funciones puras.
 
-### 4.1 Riesgo (gravedad para la persona)
-
-Nivel máximo que dispare alguno de los datos expuestos.
-
-| Nivel | Lo disparan |
-|---|---|
-| Muy alto | Historia clínica o datos de salud; tarjeta con datos que permiten pagar; biometría; datos de menores |
-| Alto | DNI o carné de extranjería; clave SOL u otras credenciales; CCI o cuenta; contraseña; datos judiciales o policiales |
-| Medio | Teléfono, dirección, perfil, datos laborales, placa |
-| Bajo | Solo correo electrónico |
-
-Si la verificación no es firme, se muestra como «riesgo potencial».
-
-### 4.2 Verificación (qué tan establecido está el caso)
-
-`confirmado_entidad` · `confirmado_autoridad` (ANPD, CNSD, fiscalía) · `verificado` (fuente primaria propia) · `en_verificacion` · `reportado` · `afirmado_por_atacante` · `desmentido` · `no_confirmado`.
-
-Junto a esto, una **confianza numérica** (0 a 1) calculada desde las fuentes, sección 5.3.
-
-### 4.3 Escala (personas afectadas)
-
-Escala logarítmica de 0 a 7: 0 desconocido, 1 menos de 100, 2 menos de 1.000, hasta 7 más de 10 millones. Siempre acompañada del tipo de cifra (confirmada, estimada por prensa, declarada por el atacante). Se muestra también como proporción de la población del país.
-
-### 4.4 Comunicación de la entidad (0 a 100)
-
-Mide cómo respondió la entidad, no qué tan grave fue.
-
-| Componente | Peso | Cómo se mide |
+| Puntaje | Qué mide | Resultado |
 |---|---|---|
-| Rapidez | 30 | Horas entre detección (o incidente) y aviso público; máximo si es dentro de 48 horas |
-| Reconocimiento | 20 | Comunicado propio frente a silencio o negación; penaliza negar y luego admitir |
-| Aviso directo a afectados | 15 | Correo, SMS o carta documentados |
-| Detalle | 15 | Dice qué datos, cuántas personas y cómo ocurrió |
-| Medidas y ayuda | 10 | Acciones tomadas, canal de atención, recomendaciones |
-| Seguimiento | 10 | Actualiza a medida que avanza la investigación |
+| 4.1 Riesgo | Daño posible para la persona, según el dato más grave | Nivel confirmado y nivel potencial, por separado |
+| 4.2 Verificación | Qué tan establecido está el caso. Es un estado de la ficha, no un cálculo | Ver [contrato.md](contrato.md) |
+| 4.3 Escala | Personas afectadas | 0 a 7, con quién respalda la cifra |
+| 4.4 Comunicación | Cómo respondió la entidad | 0 a 100, con cobertura, mínimo y máximo |
+| 4.5 Confianza | Cuántas fuentes independientes y qué tan fiables | 0 a 0,99 |
 
-Cada componente sin información se marca «sin datos» y no cuenta ni a favor ni en contra; el puntaje se publica con su cobertura (por ejemplo, «62 sobre 4 de 6 componentes»). Agregado por entidad, alimenta el índice de transparencia de la sección 7.
+Cambios frente al borrador:
 
-### 4.5 Índice compuesto (opcional, solo para ordenar)
-
-Para «las más graves»: combinación de riesgo, escala y confianza. No se presenta como calificación oficial.
+- Lo que afirma solo el atacante o la prensa no cuenta como riesgo confirmado.
+- La comunicación no se evalúa en casos sin confirmar o desmentidos, y no se publica con menos de 50 % de cobertura.
+- Una demora medida desde el incidente, sin fecha de detección, no penaliza a la entidad.
+- Se descartó el índice compuesto: «las más graves» se ordena por riesgo y luego escala.
 
 ---
 
@@ -229,7 +202,7 @@ Cada fuente tiene un puntaje entre 0 y 1 que parte de su nivel base y se ajusta 
 - **Correcciones**: resta cuando un caso aceptado tuvo que corregirse por un error originado en esa fuente.
 - **Decaimiento**: las observaciones antiguas pesan menos, para que la reputación refleje el comportamiento reciente.
 
-**Confianza de un caso** con fuentes independientes de puntajes `p1…pn`: `1 − ∏(1 − pi)`. Una fuente oficial o el comunicado de la entidad basta para llevarlo a revisión como «confirmado»; una sola fuente de nivel D o E lo deja en «reportado» o «afirmado por atacante».
+**Confianza de un caso** con fuentes independientes de puntajes `p1…pn`: `1 − ∏(1 − pi)`. Un medio que solo recoge al atacante aporta 0,25 como máximo (ver [puntajes.md](puntajes.md)). Una fuente oficial o el comunicado de la entidad basta para llevarlo a revisión como «confirmado»; una sola fuente de nivel D o E lo deja en «reportado» o «afirmado por atacante».
 
 **Descubrimiento de fuentes**: cuando una ficha aceptada cita un dominio que no está en `data/fuentes/`, el monitor propone agregarlo en nivel C. Las fuentes cuyo puntaje cae bajo un umbral pasan a revisión manual y dejan de generar candidatos por sí solas.
 
@@ -264,7 +237,7 @@ Conjunto de evaluación fijo: unas 100 notas etiquetadas a mano (brecha en Perú
 
 Ordenadas por relación entre valor y esfuerzo.
 
-1. **Índice de transparencia por entidad.** Ranking público del puntaje de comunicación (4.4), con mejores y peores respuestas. Es noticia por sí mismo y genera un incentivo para las entidades.
+1. **Índice de transparencia por entidad.** Ranking público del puntaje de comunicación (4.4), con mejores y peores respuestas. Solo entran casos con cobertura de 70 o más. Es noticia por sí mismo y genera un incentivo para las entidades.
 2. **Reloj de las 48 horas.** Por caso: tiempo entre detección y aviso frente al plazo legal. Agregado: qué porcentaje cumple, por sector y por tipo de entidad.
 3. **Alertas por entidad.** El lector elige sus entidades y recibe aviso por Telegram, correo o notificación web cuando aparece una ficha. La lista para el cruce local sigue sin salir del navegador; la suscripción es explícita y mínima.
 4. **Solicitudes de acceso a la información pública.** Para entidades estatales, envío sistemático de pedidos por la Ley 27806 preguntando por incidentes notificados, con publicación de las respuestas. Produce fuente primaria propia, que ninguna referencia tiene.

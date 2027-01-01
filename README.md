@@ -6,7 +6,7 @@ El proyecto está en construcción (Fase 0). El plan de alto nivel, con los paqu
 
 ## Validar el registro
 
-Las fichas de `data/` siguen el [contrato de datos](docs/contrato.md). Para comprobarlas:
+Las fichas de `data/` siguen el [contrato de datos](docs/contrato.md). Los puntajes se calculan con [esta metodología](docs/puntajes.md). Para comprobarlas:
 
 ```bash
 pip install -r requirements-dev.txt

@@ -15,7 +15,7 @@ resumen: >-
 fechas:
   publicacion: 2025-04-04
   incidente: null
-  deteccion: 2025-03
+  deteccion: null
   aviso_publico: 2025-04-05
   aviso_afectados: null
   aviso_anpd: null
