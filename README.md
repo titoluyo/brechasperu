@@ -36,6 +36,12 @@ Lee las fuentes y anota las notas nuevas en una base local. Cómo funciona y cad
 python monitor/recolectar.py
 ```
 
+Después, el [filtro de relevancia](docs/filtro.md) separa las que pueden hablar de una brecha en Perú:
+
+```bash
+python monitor/filtrar.py
+```
+
 ## Sitio
 
 Está en `site/`, hecho con Astro. Cómo ejecutarlo y desplegarlo: [site/README.md](site/README.md).

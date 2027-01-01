@@ -1,6 +1,6 @@
 # Recolector
 
-Lee las fuentes automáticas de `data/fuentes/` y anota las notas que no conocía. No decide si hablan de una brecha: eso es de B-3.
+Lee las fuentes automáticas de `data/fuentes/` y anota las notas que no conocía. No decide si hablan de una brecha: eso es del [filtro](filtro.md).
 
 ```bash
 python monitor/recolectar.py
@@ -27,7 +27,7 @@ Una base SQLite en `monitor/estado/`, fuera de git.
 | `url`, `titulo`, `fecha` | Lo que dio la fuente, con la fecha en UTC. En fuentes de atacantes `url` queda vacía. |
 | `hash` | Del título normalizado. No es del texto: el recolector no abre las notas. |
 | `repite_a` | Otra nota con el mismo título publicada con 3 días o menos de diferencia. No se borra ninguna de las dos. |
-| `ia` | `rechaza` si lo dice la ficha o el `robots.txt` del momento. B-3 debe mirar esta columna, no la ficha. |
+| `ia` | `rechaza` si lo dice la ficha o el `robots.txt` del momento. El filtro mira esta columna, no la ficha. |
 | `vista`, `cambiada` | Cuándo se leyó por primera vez y cuándo apareció su último título nuevo. |
 
 **`titulos_previos`**: los hash de los títulos anteriores de cada nota. El Comercio alterna dos versiones de su feed con títulos distintos; volver a un título ya visto no cuenta como cambio.
@@ -49,7 +49,6 @@ En la caché de GitHub Actions, con una copia descargable de 7 días en cada cor
 
 La caché puede perderse. Entonces la siguiente corrida empieza de cero y vuelve a dar por nuevo lo que muestren los feeds. Hoy se tolera, pero **B-8 no puede guardar veredictos ahí** sin cambiar esto antes.
 
-## Pendiente
+## Tamaño
 
-- No se borran notas viejas. Calculamos unas 800 al día y cerca de 270 MB al año. B-3 sabrá cuáles no interesan y podrá borrarlas.
-- No se guarda la bajada que traen algunos feeds. B-3 filtra por título o abre la nota, sin guardarla.
+Entran unas 800 notas al día. El filtro borra a los 90 días las que descartó por palabras clave, así que la base debería quedar por debajo de 100 MB.

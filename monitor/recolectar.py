@@ -39,7 +39,8 @@ TITULO_MAX = 500
 RASTREO = re.compile(r"(utm|pk|mtm|at)_\w+|fbclid|gclid|igshid|mc_cid|mc_eid", re.I)
 ID_GOB_PE = re.compile(r"(/institucion/[\w-]+/[\w-]+/\d+)(-[^/]*)?")
 
-ESQUEMA = """
+# Un cambio de esquema se agrega al final; abrir() aplica los que falten.
+ESQUEMAS = ["""
 CREATE TABLE notas (
     id       INTEGER PRIMARY KEY,
     clave    TEXT NOT NULL UNIQUE,            -- identidad de la nota; ver clave_de()
@@ -72,8 +73,19 @@ CREATE TABLE lecturas (
     detalle     TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX lecturas_fuente ON lecturas(fuente, id);
-PRAGMA user_version = 1;
-"""
+""", """
+CREATE TABLE filtros (                        -- veredicto de monitor/filtrar.py
+    nota      INTEGER PRIMARY KEY REFERENCES notas(id),
+    hash      TEXT NOT NULL,                  -- título que se juzgó
+    resultado TEXT NOT NULL CHECK (resultado IN ('no', 'candidata', 'si', 'duda', 'persona', 'pista')),
+    clase     TEXT,                           -- la que eligió el modelo
+    motivo    TEXT NOT NULL,
+    por       TEXT NOT NULL,                  -- versión de las palabras clave o modelo
+    filtrada  TEXT NOT NULL                   -- en UTC
+);
+CREATE INDEX filtros_resultado ON filtros(resultado);
+CREATE INDEX filtros_hash ON filtros(hash);
+"""]
 
 
 @dataclass(frozen=True)
@@ -205,9 +217,10 @@ def abrir(ruta: Path) -> sqlite3.Connection:
     version = con.execute("PRAGMA user_version").fetchone()[0]
     if version == 0:
         print("Base nueva: todo lo leído contará como nuevo.")
-        con.executescript(ESQUEMA)
-    elif version != 1:
-        raise SystemExit(f"{ruta}: esquema {version}, se esperaba 1")
+    elif version > len(ESQUEMAS):
+        raise SystemExit(f"{ruta}: esquema {version}, se esperaba {len(ESQUEMAS)} o menos")
+    for n, esquema in enumerate(ESQUEMAS[version:], version + 1):
+        con.executescript(f"BEGIN; {esquema} PRAGMA user_version = {n}; COMMIT;")
     return con
 
 

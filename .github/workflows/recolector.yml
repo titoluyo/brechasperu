@@ -34,6 +34,12 @@ jobs:
           restore-keys: monitor-estado-
       - run: python monitor/recolectar.py
         timeout-minutes: 8
+      # Corre aunque una fuente haya dado aviso. Sin el secreto, las candidatas esperan. Ver docs/filtro.md.
+      - run: python monitor/filtrar.py
+        if: success() || failure()
+        timeout-minutes: 5
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       # Se guarda aunque haya fallas: lo leído hasta ahí vale y las fallas se cuentan.
       - uses: actions/cache/save@v4
         if: always()

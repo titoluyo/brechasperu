@@ -1,3 +1,4 @@
+anthropic>=2.25,<3
 jsonschema[format]>=4.23,<5
 PyYAML>=6,<7
 pytest>=8,<10

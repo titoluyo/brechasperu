@@ -276,6 +276,20 @@ def test_avisa_si_pudieron_perderse_notas_entre_lecturas(red, con):
     assert "pudieron perderse" in leer(4, 5)
 
 
+def test_una_base_anterior_se_actualiza_sin_perder_notas(tmp_path):
+    ruta = tmp_path / "vieja.sqlite"
+    vieja = rc.sqlite3.connect(ruta)
+    vieja.executescript(rc.ESQUEMAS[0] + "PRAGMA user_version = 1; INSERT INTO notas VALUES"
+                        " (1, 'k', 'medio', 'https://medio.pe/a', 'Uno', NULL, 'h', NULL, 'rechaza', '2027-01-01', NULL);")
+    vieja.close()
+    for _ in range(2):
+        con = rc.abrir(ruta)
+        assert notas(con) == [("https://medio.pe/a", "Uno")]
+        assert con.execute("SELECT count(*) FROM filtros").fetchone() == (0,)
+        assert con.execute("PRAGMA user_version").fetchone() == (len(rc.ESQUEMAS),)
+        con.close()
+
+
 def test_una_base_de_otra_version_se_rechaza(con, tmp_path):
     con.execute("PRAGMA user_version = 9")
     con.close()
