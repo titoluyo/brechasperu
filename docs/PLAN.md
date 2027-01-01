@@ -102,6 +102,7 @@ Dos partes y un contrato de datos entre ellas.
 4. **No se guarda ni enlaza material filtrado**, ni muestras, ni identificadores de personas. No hay buscador por DNI.
 5. **Toda afirmación lleva fuente** con medio, título, fecha y URL.
 6. **Derecho a descargo**: la entidad puede enviar su versión y se publica en la ficha.
+7. **Toda afirmación se atribuye** a quien la hizo, siguiendo las reglas de la sección 11. Una etiqueta como «por confirmar» nunca sustituye a la atribución.
 
 ### 3.2 Contrato de datos (borrador; lo cierra el paquete F0-1)
 
@@ -247,7 +248,7 @@ Para «las más graves»: combinación de riesgo, escala y confianza. No se pres
 |---|---|---|
 | 1. Recolectar | Lee cada fuente según su método (RSS, sitemap, HTML, API). Deduplica por URL canónica y hash de contenido. | `articulos` |
 | 2. Filtrar | Palabras clave para descartar barato; luego un clasificador LLM: ¿describe una brecha o exposición de datos con entidad peruana o personas en Perú? | `relevante` sí/no con motivo |
-| 3. Extraer | LLM con salida estructurada al contrato 3.2. Cada campo lleva la cita textual que lo respalda; campo sin cita queda en null. | borrador de ficha |
+| 3. Extraer | LLM con salida estructurada al contrato 3.2. Cada campo lleva la cita textual que lo respalda y quién la dijo; campo sin cita queda en null. El resumen atribuye y no agrega valoraciones (sección 11). | borrador de ficha |
 | 4. Resolver entidad | Empareja con `data/entidades/` por nombre, alias y RUC; propone una entidad nueva si no existe. | `entidad` |
 | 5. Agrupar | ¿Es un incidente nuevo, una novedad de uno existente o un duplicado? Compara entidad, ventana de fechas y similitud del resumen. | candidato nuevo o actualización |
 | 6. Puntuar | Aplica la sección 4 y calcula la confianza desde las fuentes. | `puntajes` |
@@ -331,12 +332,12 @@ Ordenadas por relación entre valor y esfuerzo.
 
 Formato: **ID — nombre** · depende de · entregable · terminado cuando.
 
-### Fase 0 — Fundamentos (bloquea todo lo demás)
+### Fase 0 — Fundamentos (F0-1 bloquea todo lo demás)
 
 - **F0-1 — Contrato de datos.** Depende de: nada. Entrega: `schemas/*.json`, `data/taxonomias/*.yaml`, validador en CI, tres fichas de ejemplo. Terminado cuando el validador rechaza fichas mal formadas y acepta los ejemplos.
-- **F0-2 — Marco legal y editorial.** Depende de: nada. Entrega: `docs/criterios.md` y `docs/legal.md` con los puntos **[verificar]** resueltos contra texto oficial, política de qué se publica y qué no, procedimiento de descargo y de retiro. Terminado cuando cada afirmación legal cita la norma y el artículo.
+- **F0-2 — Criterios editoriales y datos legales de referencia.** Depende de: nada. No bloquea la Fase 0 ni el monitor; hace falta antes de publicar el sitio y de construir el reloj de 48 horas, las guías y las sanciones. Entrega: `docs/criterios.md` (qué se publica y qué no, reglas de la sección 11, procedimiento de descargo y rectificación) y una tabla corta de normas con los puntos **[verificar]** resueltos contra texto oficial. Terminado cuando cada afirmación legal cita la norma y el artículo.
 - **F0-3 — Especificación de puntajes.** Depende de: F0-1. Entrega: `docs/puntajes.md` y funciones puras con pruebas para riesgo, escala, comunicación y confianza. Terminado cuando hay casos de prueba para cada regla y los puntajes de los ejemplos coinciden a mano.
-- **F0-4 — Semilla histórica.** Depende de: F0-1, F0-2. Entrega: 30 a 50 brechas peruanas documentadas desde 2019, cargadas a mano con fuentes. Terminado cuando todas pasan el validador y cada una tiene al menos una fuente de nivel A o B. Sirve también de base para el conjunto de evaluación de B-7.
+- **F0-4 — Semilla histórica.** Depende de: F0-1 y las reglas de la sección 11. Entrega: 30 a 50 brechas peruanas documentadas desde 2019, cargadas a mano con fuentes. Terminado cuando todas pasan el validador y cada una tiene al menos una fuente de nivel A o B. Sirve también de base para el conjunto de evaluación de B-7.
 
 ### Parte A — Sitio
 
@@ -373,13 +374,15 @@ Formato: **ID — nombre** · depende de · entregable · terminado cuando.
 
 ```
 F0-1 ─┬─► F0-3 ─┬─► A-2 ─► A-5, A-6, A-8 ─► D-*
-F0-2 ─┤         └─► B-6
+      │         └─► B-6
       ├─► F0-4 ─► B-7
       ├─► A-1 ─► A-3, A-7
       └─► B-1 ─► B-2 ─► B-3 ─► B-4 ─► B-5 ─► B-6 ─► B-8, B-9
+
+F0-2 ─► A-3, A-4, A-7, D-3 y todo lanzamiento público
 ```
 
-Tras F0-1 y F0-2, las ramas A y B avanzan en paralelo. Primer hito visible: A-1 a A-3 con la semilla de F0-4 (sitio público con registro manual). Segundo hito: B-1 a B-6 (el monitor propone candidatos). Tercer hito: B-8 (el ciclo se cierra y las fuentes empiezan a puntuarse).
+Tras F0-1, las ramas A y B avanzan en paralelo; F0-2 corre aparte. Primer hito visible: A-1 a A-3 con la semilla de F0-4 (sitio público con registro manual). Segundo hito: B-1 a B-6 (el monitor propone candidatos). Tercer hito: B-8 (el ciclo se cierra y las fuentes empiezan a puntuarse).
 
 ---
 
@@ -406,3 +409,48 @@ Tras F0-1 y F0-2, las ramas A y B avanzan en paralelo. Primer hito visible: A-1 
 - **Costo de LLM**: prefiltro barato antes del modelo, caché por hash de contenido, tope de gasto diario.
 - **Carga de revisión**: una sola persona revisando. El PR debe poder aprobarse en menos de dos minutos, con las citas a la vista.
 - **Seguridad del propio sitio**: un registro de brechas es un blanco. Sitio estático, sin base de datos expuesta, sin datos personales que robar.
+
+---
+
+## 11. Reglas de redacción y su base legal
+
+No es asesoría legal. Un abogado debe revisar estas reglas, el índice de transparencia y los casos sin confirmar antes del lanzamiento.
+
+### 11.1 Qué dice la jurisprudencia
+
+Leído en el texto de las sentencias, salvo el Acuerdo Plenario, consultado a través de las resoluciones que lo transcriben.
+
+- **Acuerdo Plenario 3-2006/CJ-116, f. 12.** En el reportaje neutral la diligencia se cumple constatando que la declaración existió, no que sea verdadera. Exige persona «debidamente identificada», que no sea una fuente genérica, y ninguna opinión propia. Si el medio asume la información como suya, el deber de contrastar se exige «en todo su rigor». No se protege a quien transmite «como hechos verdaderos simples rumores carentes de toda constatación» ni las «insinuaciones insidiosas».
+- **TC, Exp. 00098-2022-PA/TC (Sentencia 268/2023), ff. 8 a 12.** Aplica la doctrina y exonera al medio, incluso de rectificar. Requisitos: declaraciones atribuidas a personas determinadas y medio como mero transmisor. Citando al TC español: si se reelabora la noticia, o si el medio la provoca (periodismo de investigación), no hay reportaje neutral. Un cumplimiento imperfecto reduce la protección de forma gradual.
+- **TC, Exp. 01708-2019-PA/TC (Sentencia 87/2022).** La demanda se declaró improcedente por la suma de votos individuales. El desarrollo más citado de la doctrina está en el voto de un magistrado. Conviene citar como apoyo principal la 00098-2022.
+
+### 11.2 Qué cubre y qué no cubre a este proyecto
+
+| Contenido | ¿Reportaje neutral? |
+|---|---|
+| «Según Gestión (fecha), la entidad X confirmó…», con enlace | Sí, si es fiel y sin valoración |
+| Resumen propio o de LLM que funde varias notas | Dudoso: es reelaboración. Cada hecho debe ir atribuido |
+| Afirmación de un atacante anónimo | Probablemente no: falta una persona identificada. Apoyarse en el medio o investigador identificado que la reportó |
+| Aviso de un lector | No: no publicar sin otra fuente |
+| Puntajes, índice de transparencia, «incumplió las 48 horas» | No: es contenido propio. Debe sostenerse en hechos verificados y metodología pública |
+| Investigación propia (pedidos de acceso a la información) | No: se exige contraste completo |
+
+### 11.3 «Presunto», «no confirmado», «por confirmar»
+
+No se encontró norma que los prohíba ni fallo peruano que los reconozca como eximente. Ayudan a no presentar un rumor como hecho, pero no reemplazan la fuente ni la diligencia.
+
+| Evitar | Usar |
+|---|---|
+| «Presunta filtración en X» sin más | «Gestión reportó el 3 de marzo una presunta filtración en X. La entidad no se ha pronunciado» |
+| «Por confirmar» como única advertencia | «Sin confirmación de la entidad ni de la ANPD al 5 de marzo» |
+| «X habría ocultado la brecha» | «No encontramos un comunicado de X al 5 de marzo» |
+| «X incumplió la ley» | «Pasaron 9 días entre la detección y el aviso, según las fechas citadas» |
+
+- La etiqueta de estado lleva **fecha** y **quién falta que confirme**, y se revisa a los 30 días. Un caso no queda «por confirmar» indefinidamente.
+- La advertencia va en el título y en la tarjeta del listado, no solo dentro de la ficha.
+- Un caso con una única fuente de nivel D o E no se publica en el registro principal.
+- Se registra qué se hizo para contrastar: fuentes consultadas, consulta a la entidad y fecha.
+
+### 11.4 Rectificación
+
+La Ley 26775, modificada por la Ley 26847, da 15 días naturales desde la publicación para pedirla (art. 2) y 7 días al medio diario para publicarla (art. 3) **[verificar vigencia: hubo un proyecto de reforma; y aplicación a medios digitales]**. El sitio atenderá todo pedido fundado aunque llegue fuera de plazo y dejará registro público del cambio.
