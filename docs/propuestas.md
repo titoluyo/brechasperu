@@ -40,7 +40,7 @@ Hay que activar **Settings → Actions → General → Workflow permissions → 
 ## Límites conocidos
 
 - **El repositorio es público, así que los PR también**, con borradores que nadie ha revisado. Cada uno lo advierte arriba. Cerrarlo no lo borra, y las copias que otros hagan tampoco.
-- GitHub no corre los flujos en un PR abierto por Actions. El monitor valida antes de abrirlo y dice el resultado. Los flujos corren cuando una persona sube un cambio.
+- GitHub deja los flujos de un PR abierto por Actions en espera, hasta que una persona los apruebe desde el PR. No hace falta para decidir: el monitor valida antes de abrirlo y dice el resultado.
 - Lo aceptado y lo rechazado se lee de los propios PR, por una marca oculta en el texto. No depende de la caché. Si se borra la marca, el caso se propone otra vez.
 - Cuando se agrega una nota a un caso nuevo, el título y el resumen siguen siendo los de la primera.
 - Las ramas `monitor/…` de los PR cerrados no se borran solas.
