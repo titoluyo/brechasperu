@@ -282,7 +282,7 @@ Formato: **ID — nombre** · depende de · entregable · terminado cuando.
 - **B-4 — Extractor.** Depende de: B-3, F0-1. Entrega: extracción al esquema con cita por campo y validación.
 - **B-5 — Resolución de entidades y agrupamiento.** Depende de: B-4. Entrega: emparejamiento con entidades existentes y decisión nuevo, novedad o duplicado.
 - **B-6 — Puntuación y generación de PR.** Depende de: B-5, F0-3. Entrega: PR automático con YAML, citas, puntajes y lista de verificación para quien revisa.
-- **B-7 — Evaluación.** Depende de: F0-4, B-3. Entrega: conjunto etiquetado, script de métricas, umbral en CI.
+- **B-7 — Evaluación.** *(En curso: falta aprobar las etiquetas y medir el modelo, ver [evaluacion.md](evaluacion.md).)* Depende de: F0-4, B-3. Entrega: conjunto etiquetado, script de métricas, umbral en CI.
 - **B-8 — Reputación y retroalimentación.** Depende de: B-6. Entrega: registro de veredictos, cálculo de reputación (5.3), descubrimiento de fuentes, ingreso de avisos de lectores como pistas.
 - **B-9 — Seguimiento de casos.** Depende de: B-5. Entrega: búsqueda dirigida de novedades de casos abiertos y revisiones a 30, 90 y 365 días.
 

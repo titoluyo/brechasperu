@@ -45,7 +45,9 @@ Además, cada corrida deja un resumen en su página de Actions, con enlaces. Es 
 
 ## Qué tan bien funciona
 
-- **Palabras clave.** Dejan pasar al menos 95 % de los titulares citados en el registro; una prueba lo exige. El 1 de enero de 2027 pasó cerca del 4 % de las notas recogidas. La cifra es optimista: la lista se ajustó con esos mismos titulares.
-- **Modelo.** Sin medir. Lo hará B-7, con las mismas clases que usa el filtro.
+Se mide con titulares etiquetados, ver [evaluacion.md](evaluacion.md).
+
+- **Palabras clave.** Dejan pasar los 79 titulares relevantes del conjunto. La cifra es optimista: la lista se ajustó con esos mismos titulares; antes del último ajuste perdía 3. El 1 de enero de 2027 pasó cerca del 4 % de las notas recogidas.
+- **Modelo.** Sin medir todavía.
 
 Límite conocido: una nota cuyo título y dirección no mencionan el incidente se pierde.

@@ -41,13 +41,13 @@ FUERTES = (
 )
 ACCIONES = (
     r"\b(?:filtr(?:a|an|ar|o|on|aron|ado|ados|ada|adas|acion|aciones|aria|arian)|expon\w*|expus\w*|expuest\w*|"
-    r"vulnera\w*|rob(?:a|an|o|aron|ar|ado|ados|ada|adas)|vend(?:e|en|ia|ian|ieron|er)|venta|fuga|sustra\w*|"
+    r"vulnera\w*|rob(?:a|an|o|aron|ar|ado|ados|ada|adas)|vend(?:e|en|ia|ian|ieron|er)|venta|ofrec\w*|ofert\w*|fuga|sustra\w*|"
     r"acces\w* (?:no autorizado|indebido|ilegal)\w*|uso indebido|intrusion|difund\w*|comprometi\w*|"
     r"expose[sd]?|stole|stolen)\b"
 )
 OBJETOS = (
-    r"\b(?:datos|bases? de datos|informacion|registros|dni|credenciales|contrasenas?|historias clinicas|expedientes|"
-    r"firmas|fotos|plataformas?|sistemas? informaticos?|servidor(?:es)?|data|records|credentials)\b"
+    r"\b(?:datos|bases? de datos|informacion|registros|dni|credenciales|contrasenas?|historias clinicas|expedientes|documentos|"
+    r"discos? duros?|laptops?|computadoras?|firmas|fotos|plataformas?|sistemas? informaticos?|servidor(?:es)?|data|records|credentials)\b"
 )
 VERSION = "palabras:" + hashlib.sha256((FUERTES + ACCIONES + OBJETOS).encode()).hexdigest()[:8]
 
@@ -155,6 +155,12 @@ def prefiltrar(con: sqlite3.Connection, tipos: dict[str, str]) -> Counter:
 # --- modelo --------------------------------------------------------------------
 
 
+def para_modelo(titulo: str, url: str | None, fecha: str | None, fuente: dict) -> dict:
+    """Todo lo que el modelo ve de una nota. monitor/evaluar.py usa lo mismo."""
+    return {"titular": titulo, "direccion": url, "medio": fuente.get("nombre", ""),
+            "tipo_de_medio": fuente.get("tipo", ""), "fecha": fecha}
+
+
 def preguntar(cliente, nota: dict) -> tuple[str | None, str]:
     """Clase y motivo. Sin clase si la respuesta no sirve; los errores de la API salen de aquí."""
     r = cliente.messages.create(
@@ -201,9 +207,8 @@ def clasificar(con: sqlite3.Connection, cliente, fuentes: dict[str, dict]) -> tu
         " WHERE f.resultado = 'candidata' GROUP BY f.hash ORDER BY min(n.id) DESC LIMIT ?", (MAX_LLAMADAS,)).fetchall()
 
     def tarea(n):
-        f = fuentes.get(n["fuente"], {})
-        return preguntar(cliente, {"titular": n["titulo"], "direccion": n["url"], "medio": f.get("nombre", n["fuente"]),
-                                   "tipo_de_medio": f.get("tipo", ""), "fecha": n["fecha"]})
+        fuente = {"nombre": n["fuente"], **fuentes.get(n["fuente"], {})}
+        return preguntar(cliente, para_modelo(n["titulo"], n["url"], n["fecha"], fuente))
 
     hechas, errores = 0, []
     with ThreadPoolExecutor(4) as hilos:
