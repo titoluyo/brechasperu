@@ -1,0 +1,63 @@
+version_esquema: 3
+id: registro-publico-de-infidelidad-en-el-peru-2025-12-05
+estado_editorial: borrador
+entidad: registro-publico-de-infidelidad-en-el-peru
+titulo: ANPD alerta sobre sitio que publica datos personales de miles de personas sin consentimiento
+resumen: >-
+  Según la ANPD, del Ministerio de Justicia y Derechos Humanos, el sitio web Registro Público de Infidelidad
+  en el Perú publica reportes con nombres, apellidos, edad, género, ubicación y testimonios de personas, sin
+  su consentimiento y sin verificación, y permite a otros usuarios consultar si alguien está registrado. La
+  ANPD encontró más de 10 000 reportes. Según la misma autoridad, la plataforma exige S/ 3.00 para eliminar un
+  nombre del listado mediante un código QR de Yape y coordina eliminaciones por WhatsApp. La ANPD indicó que
+  pondrá los hechos de naturaleza penal en conocimiento del Ministerio Público.
+fechas:
+  publicacion: 2025-12-05
+  incidente: null
+  deteccion: 2025-12-03
+  aviso_publico: 2025-12-05
+  aviso_afectados: null
+  aviso_anpd: null
+datos_expuestos:
+  - {tipo: nombre, respaldo: [f1.c2]}
+  - {tipo: perfil, respaldo: [f1.c2]}
+afectados:
+  - {cifra: 10000, unidad: registros, precision: minimo, respaldo: [f1.c2]}
+vector: null
+verificacion:
+  estado: confirmado_autoridad
+  fecha: 2027-01-01
+  respaldo: [f1.c1, f1.c2, f1.c3]
+cronologia:
+  - fecha: 2025-12-03
+    hecho: Según la ANPD, en sus verificaciones encontró más de 10 000 reportes de ciudadanos publicados en el sitio, sin verificación.
+    respaldo: [f1.c2]
+  - fecha: 2025-12-05
+    hecho: La ANPD alertó públicamente sobre el sitio web que publica información de ciudadanos sin autorización.
+    respaldo: [f1.c4]
+fuentes:
+  - id: f1
+    fuente: minjusdh
+    url: https://www.gob.pe/institucion/minjus/noticias/1304923-minjusdh-alerta-sobre-sitio-web-que-publica-informacion-de-ciudadanos-sin-autorizacion
+    titulo: "MINJUSDH alerta sobre sitio web que publica información de ciudadanos sin autorización"
+    fecha: 2025-12-05
+    citas:
+      - id: c1
+        texto: "se ha detectado un sitio web denominado “Registro Público de Infidelidad en el Perú”, a través del cual se publica información personal de miles de personas sin su consentimiento."
+        tipo: textual
+        postura: afirma
+        emisor: {rol: autoridad, nombre: 'Autoridad Nacional de Protección de Datos Personales (ANPD), del Ministerio de Justicia y Derechos Humanos'}
+      - id: c2
+        texto: "la ANPD encontró que este sitio web contiene más de 10 000 reportes de ciudadanos, donde cualquier usuario puede ingresar nombres, apellidos, edad, género, ubicación y testimonios, incluso adjuntando archivos PDF como supuesta “evidencia”."
+        tipo: textual
+        postura: afirma
+        emisor: {rol: autoridad, nombre: 'Autoridad Nacional de Protección de Datos Personales (ANPD), del Ministerio de Justicia y Derechos Humanos'}
+      - id: c3
+        texto: "se identificó que la plataforma exige el pago de S/ 3.00 para eliminar el nombre de una persona del listado."
+        tipo: textual
+        postura: afirma
+        emisor: {rol: autoridad, nombre: 'Autoridad Nacional de Protección de Datos Personales (ANPD), del Ministerio de Justicia y Derechos Humanos'}
+      - id: c4
+        texto: "MINJUSDH alerta sobre sitio web que publica información de ciudadanos sin autorización"
+        tipo: textual
+        postura: contexto
+        emisor: {rol: autoridad, nombre: Ministerio de Justicia y Derechos Humanos}
