@@ -1,0 +1,75 @@
+@import "@fontsource-variable/archivo/wght.css";
+
+/* Morado de maíz para la marca y rocoto solo para el riesgo. Nada más lleva color. */
+:root {
+  color-scheme: light dark;
+  --fondo: #f5f3f7;
+  --superficie: #ffffff;
+  --tinta: #21172a;
+  --tenue: #64586e;
+  --linea: #d8d0df;
+  --morado: #6b1c60;
+  --rocoto: #b92d1c;
+
+  --letra: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --t-chica: 0.875rem;
+  --t-base: 1.0625rem;
+  --t-media: 1.25rem;
+  --t-grande: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --t-portada: clamp(2.1rem, 1.5rem + 3vw, 3.75rem);
+
+  --e1: 0.25rem;
+  --e2: 0.5rem;
+  --e3: 1rem;
+  --e4: 1.5rem;
+  --e5: 2.5rem;
+  --e6: 4rem;
+  --ancho: 68rem;
+  --medida: 38rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #17111c;
+    --superficie: #211928;
+    --tinta: #efe9f3;
+    --tenue: #b5a8bf;
+    --linea: #43374d;
+    --morado: #e6a3d8;
+    --rocoto: #ff8b76;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 400 var(--t-base) / 1.55 var(--letra);
+  overflow-wrap: break-word;
+}
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; font-weight: 700; letter-spacing: -0.015em; }
+h2 { font-size: var(--t-grande); }
+p { text-wrap: pretty; max-width: var(--medida); }
+ul, ol, dl { padding: 0; list-style: none; }
+dd { margin: 0; }
+svg { display: block; }
+a { color: var(--morado); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--morado); outline-offset: 3px; }
+
+.contenedor { width: min(100% - 2rem, var(--ancho)); margin-inline: auto; }
+.tenue { color: var(--tenue); }
+.chica { font-size: var(--t-chica); line-height: 1.45; }
+.solo-lector {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* La línea lateral dice quién sostiene lo que se lee. Siempre acompaña a un texto que lo repite. */
+.trazo { border-inline-start: 4px solid var(--tinta); padding-inline-start: var(--e3); }
+.trazo-discontinuo { border-inline-start-style: dashed; }
+.trazo-punteado { border-inline-start-style: dotted; }
+.trazo-doble { border-inline-start-style: double; border-inline-start-width: 6px; }

@@ -1,0 +1,33 @@
+---
+// Barras llenas: confirmado. Barras con trama: potencial.
+import { NIVELES, textoRiesgo, type Riesgo } from "../lib/textos.ts";
+interface Props { riesgo: Riesgo }
+const { riesgo } = Astro.props;
+const firme = riesgo.confirmado ? NIVELES.indexOf(riesgo.confirmado) + 1 : 0;
+const posible = riesgo.potencial ? NIVELES.indexOf(riesgo.potencial) + 1 : 0;
+---
+<span class="riesgo">
+  <svg viewBox="0 0 38 16" width="38" height="16" aria-hidden="true">
+    {NIVELES.map((_, i) => {
+      const alto = 7 + i * 3;
+      const clase = i < firme ? "llena" : i < posible ? "trama" : "vacia";
+      const x = i * 10 + 0.75;
+      const y = 16 - alto + 0.75;
+      return (
+        <g class={clase}>
+          <rect x={x} y={y} width="6.5" height={alto - 1.5} />
+          {clase === "trama" && <path d={`M${x} ${y + 4.5}l6.5 -4M${x} ${15.25}l6.5 -4`} />}
+        </g>
+      );
+    })}
+  </svg>
+  <span>{textoRiesgo(riesgo)}</span>
+</span>
+
+<style>
+  .riesgo { display: inline-flex; gap: var(--e2); align-items: center; font-size: var(--t-chica); font-weight: 600; line-height: 1.3; }
+  svg { flex: none; }
+  rect, path { stroke: var(--rocoto); stroke-width: 1.5; fill: none; }
+  .llena rect { fill: var(--rocoto); }
+  .vacia rect { stroke: var(--linea); }
+</style>

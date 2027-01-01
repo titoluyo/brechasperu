@@ -1,0 +1,28 @@
+{
+  "name": "brechasperu-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "generar": "node scripts/generar.mjs",
+    "dev": "npm run generar && SITIO_BORRADORES=1 astro dev",
+    "build": "npm run generar && astro build",
+    "build:borradores": "npm run generar && SITIO_BORRADORES=1 astro build --outDir dist-borradores",
+    "check": "npm run generar && astro check",
+    "test": "node --test pruebas/*.test.ts",
+    "comprobar": "node scripts/comprobar.mjs dist && node scripts/comprobar.mjs dist-borradores --borradores"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.2",
+    "astro": "^7.5.8",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.8",
+    "json-schema-to-typescript": "^18.5.0",
+    "typescript": "^6.0.3"
+  }
+}

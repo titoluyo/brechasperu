@@ -1,0 +1,43 @@
+---
+// Muestrario de piezas para quien construya las páginas siguientes. Solo existe en la vista previa.
+import Cita from "../components/Cita.astro";
+import Comunicacion from "../components/Comunicacion.astro";
+import FilaCaso from "../components/FilaCaso.astro";
+import Leyenda from "../components/Leyenda.astro";
+import Riesgo from "../components/Riesgo.astro";
+import Base from "../layouts/Base.astro";
+import { casos } from "../lib/registro.ts";
+import { textoRiesgo } from "../lib/textos.ts";
+
+const colores = ["fondo", "superficie", "tinta", "tenue", "linea", "morado", "rocoto"];
+const unicos = <T,>(lista: T[], clave: (x: T) => string) => [...new Map(lista.map((x) => [clave(x), x])).values()];
+const riesgos = unicos(casos.map((c) => c.puntajes.riesgo), textoRiesgo);
+const estados = unicos(casos, (c) => c.ficha.verificacion.estado);
+const comunicaciones = unicos(casos.map((c) => c.puntajes.comunicacion), (c) => `${c.motivo} ${c.comparable}`);
+const citas = unicos(
+  casos.flatMap((c) => c.ficha.fuentes.flatMap((nota) => nota.citas.map((cita) => ({ nota, cita })))),
+  ({ cita }) => `${cita.emisor.rol} ${cita.postura === "niega"}`,
+);
+---
+<Base titulo="Sistema de diseño" descripcion="Piezas visuales del sitio.">
+  <h1>Sistema de diseño</h1>
+  <p>Las piezas se muestran con fichas reales. El morado es de la marca y los enlaces; el rocoto, solo del riesgo.</p>
+
+  <section><h2>Color</h2><ul class="colores chica">{colores.map((c) => <li><span class={`muestra m-${c}`}></span>{c}</li>)}</ul></section>
+  <section><h2>Quién lo sostiene</h2><Leyenda /></section>
+  <section><h2>Riesgo</h2><p class="tenue">Barras llenas: confirmado. Con trama: potencial.</p><ul class="pila">{riesgos.map((r) => <li><Riesgo riesgo={r} /></li>)}</ul></section>
+  <section><h2>Comunicación</h2><ul class="pila">{comunicaciones.map((c) => <li><Comunicacion comunicacion={c} /></li>)}</ul></section>
+  <section><h2>Citas</h2><ul class="pila">{citas.map((c) => <li><Cita {...c} /></li>)}</ul></section>
+  <section><h2>Caso en un listado</h2><ul class="pila">{estados.map((caso) => <li><FilaCaso caso={caso} /></li>)}</ul></section>
+</Base>
+
+<style>
+  h1 { font-size: var(--t-portada); font-weight: 800; margin-block: var(--e5) var(--e3); }
+  section { margin-top: var(--e6); }
+  h2 { margin-bottom: var(--e3); }
+  .pila { display: grid; gap: var(--e4); margin-top: var(--e3); }
+  .colores { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: var(--e3); }
+  .muestra { display: block; height: 4rem; margin-bottom: var(--e1); border: 1px solid var(--linea); }
+  .m-fondo { background: var(--fondo); } .m-superficie { background: var(--superficie); } .m-tinta { background: var(--tinta); }
+  .m-tenue { background: var(--tenue); } .m-linea { background: var(--linea); } .m-morado { background: var(--morado); } .m-rocoto { background: var(--rocoto); }
+</style>

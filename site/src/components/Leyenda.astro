@@ -1,0 +1,16 @@
+---
+const filas = [
+  ["firme", "Lo confirma la entidad o una autoridad"],
+  ["discontinuo", "Lo informa la prensa o sigue en verificación"],
+  ["punteado", "Solo lo afirma el atacante"],
+  ["doble", "La entidad lo niega"],
+] as const;
+---
+<ul class="chica">
+  {filas.map(([trazo, texto]) => <li class:list={["trazo", `trazo-${trazo}`]}>{texto}</li>)}
+</ul>
+
+<style>
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--e3) var(--e4); }
+  li { display: flex; align-items: center; min-height: 2.75rem; }
+</style>

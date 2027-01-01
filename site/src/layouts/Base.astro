@@ -1,0 +1,53 @@
+---
+import "../estilos/base.css";
+import { conBorradores } from "../lib/registro.ts";
+interface Props { titulo?: string; descripcion: string }
+const { titulo, descripcion } = Astro.props;
+---
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo ? `${titulo} · brechasperu` : "brechasperu: registro de brechas de datos en Perú"}</title>
+    <meta name="description" content={descripcion} />
+    {/* Se quita al lanzar, junto con X-Robots-Tag en public/_headers. */}
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f3f7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17111c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    {conBorradores && (
+      <p class="previa">
+        <span class="contenedor">Vista previa interna. Incluye fichas en borrador que nadie ha revisado todavía.</span>
+      </p>
+    )}
+    <header class="contenedor cabecera">
+      <a class="marca" href="/">
+        <svg viewBox="0 0 20 24" width="20" height="24" aria-hidden="true">
+          <path d="M3 0v24" /><path d="M10 0v24" stroke-dasharray="6 3" /><path d="M17 1.5v24" stroke-dasharray="3 3" />
+        </svg>
+        brechasperu
+      </a>
+      {conBorradores && <nav aria-label="Principal"><a href="/sistema/">Sistema de diseño</a></nav>}
+    </header>
+    <main id="contenido" class="contenedor"><slot /></main>
+    <footer class="contenedor pie chica tenue">
+      <p>No publicamos ni enlazamos datos filtrados, y no nombramos a personas afectadas.</p>
+      <p><a href="https://github.com/titoluyo/brechasperu">Código y datos en GitHub</a></p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .saltar { position: absolute; inset-inline-start: 1rem; top: -4rem; padding: var(--e2) var(--e3); background: var(--superficie); z-index: 1; }
+  .saltar:focus { top: 1rem; }
+  .previa { max-width: none; background: var(--morado); color: var(--fondo); font-size: var(--t-chica); font-weight: 600; padding-block: var(--e2); }
+  .previa span { display: block; }
+  .cabecera { display: flex; flex-wrap: wrap; gap: var(--e2) var(--e4); align-items: center; justify-content: space-between; padding-block: var(--e4); }
+  .marca { display: inline-flex; gap: var(--e2); align-items: center; color: var(--tinta); font-size: var(--t-media); font-weight: 750; letter-spacing: -0.02em; text-decoration: none; }
+  .marca path { stroke: var(--morado); stroke-width: 4; fill: none; }
+  .pie { display: flex; flex-wrap: wrap; gap: var(--e2) var(--e5); justify-content: space-between; margin-top: var(--e6); padding-block: var(--e4) var(--e5); border-top: 1px solid var(--linea); }
+</style>

@@ -1,0 +1,66 @@
+name: Sitio
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sitio-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: pip install -r ../requirements-dev.txt
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npm run build:borradores
+      - run: npm run comprobar
+      # Solo se guarda lo que se va a desplegar.
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && vars.CLOUDFLARE_ACCOUNT_ID != ''
+        with:
+          name: sitio
+          path: site/${{ vars.SITIO_BORRADORES == '1' && 'dist-borradores' || 'dist' }}
+          retention-days: 1
+
+  # Apagado hasta configurar Cloudflare. Ver site/README.md.
+  desplegar:
+    needs: construir
+    if: github.event_name == 'push' && vars.CLOUDFLARE_ACCOUNT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sitio
+          path: sitio
+      - run: npx --yes wrangler@4.177.0 pages deploy sitio --project-name=brechasperu --branch=vista-previa
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

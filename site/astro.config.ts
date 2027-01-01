@@ -1,0 +1,26 @@
+import { defineConfig } from "astro/config";
+
+const borradores = process.env.SITIO_BORRADORES === "1";
+
+export default defineConfig({
+  output: "static",
+  trailingSlash: "always",
+  // La política de seguridad (public/_headers) no permite estilos ni scripts en línea.
+  build: { inlineStylesheets: "never" },
+  devToolbar: { enabled: false },
+  vite: {
+    define: { __BORRADORES__: JSON.stringify(borradores) },
+    server: { fs: { allow: [".."] } }, // data/ está fuera de site/
+  },
+  integrations: [
+    {
+      name: "muestrario",
+      hooks: {
+        "astro:config:setup": ({ injectRoute }) => {
+          // Usa fichas reales como ejemplo: solo existe cuando se ven los borradores.
+          if (borradores) injectRoute({ pattern: "/sistema/", entrypoint: "./src/vistas/sistema.astro" });
+        },
+      },
+    },
+  ],
+});

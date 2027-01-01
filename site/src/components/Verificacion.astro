@@ -1,0 +1,17 @@
+---
+import type { Brecha } from "../generado/contrato.ts";
+import { termino } from "../lib/registro.ts";
+import { textoFalta } from "../lib/textos.ts";
+interface Props { verificacion: Brecha["verificacion"] }
+const { verificacion } = Astro.props;
+const falta = textoFalta(verificacion);
+---
+<span class="chica verificacion">
+  <strong>{termino("verificacion", verificacion.estado).nombre}</strong>
+  {falta && <span class="tenue">{falta}</span>}
+</span>
+
+<style>
+  .verificacion > * { display: block; }
+  strong { font-weight: 650; }
+</style>

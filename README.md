@@ -2,7 +2,7 @@
 
 Registro público de brechas de seguridad y exposición de datos personales en Perú, alimentado por un monitor automatizado de noticias.
 
-El proyecto está en construcción (Fase 0). El plan de alto nivel, con los paquetes de trabajo, está en [docs/PLAN.md](docs/PLAN.md).
+El proyecto está en construcción (la Fase 0 está casi completa y la base del sitio, construida). El plan de alto nivel, con los paquetes de trabajo, está en [docs/PLAN.md](docs/PLAN.md).
 
 ## Validar el registro
 
@@ -13,5 +13,9 @@ pip install -r requirements-dev.txt
 ```
 
 ```bash
-python scripts/validar.py & pytest -q
+python scripts/validar.py && pytest -q
 ```
+
+## Sitio
+
+Está en `site/`, hecho con Astro. Cómo ejecutarlo y desplegarlo: [site/README.md](site/README.md).
