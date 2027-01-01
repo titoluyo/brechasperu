@@ -1,0 +1,49 @@
+name: Reloj
+
+# Lanza el recolector sin depender del cron de GitHub, que se salta casi todas las corridas.
+# Espera en el entorno «reloj», que no ocupa una máquina, y al terminar se vuelve a lanzar.
+# Ver docs/recolector.md.
+on:
+  workflow_dispatch:
+  schedule:
+    # Solo para revivirlo si la cadena se corta.
+    - cron: "12,42 * * * *"
+
+permissions:
+  actions: write
+
+jobs:
+  lanzar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # La espera de 45 minutos se define en Settings > Environments > reloj > Wait timer.
+    environment:
+      name: reloj
+      deployment: false
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          FLUJOS: repos/${{ github.repository }}/actions/workflows
+          CORRIDA: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_ID: ${{ github.run_id }}
+          RAMA: ${{ github.event.repository.default_branch }}
+        run: |
+          # Freno: sin la espera, el flujo se lanzaría a sí mismo sin parar.
+          creada=$(gh api "$CORRIDA" --jq .created_at)
+          if [ $(( $(date +%s) - $(date -d "$creada" +%s) )) -lt 1800 ]; then
+            echo "::error::Falta la espera. En Settings > Environments > reloj, pon Wait timer en 45 minutos."
+            exit 1
+          fi
+          lanzar() {
+            for pausa in 10 30 60 0; do
+              gh api -X POST "$FLUJOS/$1/dispatches" -f ref="$RAMA" "${@:2}" && return
+              sleep "$pausa"
+            done
+            return 1
+          }
+          # Si el cron ya abrió otra más nueva, esa sigue la cadena. Así nunca hay dos.
+          nuevas=$(gh api "$FLUJOS/reloj.yml/runs?per_page=50" --jq "[.workflow_runs[] | select(.id > $RUN_ID and .status != \"completed\")] | length")
+          fallas=0
+          if [ "$nuevas" = 0 ]; then lanzar reloj.yml || fallas=1; else echo "Sigue otra corrida del reloj."; fi
+          lanzar recolector.yml -f "inputs[minutos]=85" || fallas=1
+          exit $fallas

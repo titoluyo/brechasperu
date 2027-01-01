@@ -36,10 +36,15 @@ Una base SQLite en `monitor/estado/`, fuera de git.
 
 ## Cuándo corre
 
-`.github/workflows/recolector.yml` se programa cada 15 minutos para leer cada fuente cada 90 o poco más. Si no toca leer nada, termina sin guardar.
+Lo lanza `.github/workflows/reloj.yml`, que espera 45 minutos, lanza el recolector y se vuelve a lanzar a sí mismo. Cada fuente se lee cada 90 minutos o poco más; si no toca leer ninguna, el recolector termina sin guardar.
 
-Hay tanto margen porque GitHub se salta corridas. El 1 de enero de 2027, programado cada 2 horas, corrió una sola vez en casi 12 horas; Andina y El Peruano ya no mostraban ninguna nota conocida, así que pudieron perderse algunas.
+No se usa el cron de GitHub porque se salta casi todas las corridas. El 1 de enero de 2027, programado cada 2 horas, corrió una vez en casi 12 horas; programado cada 15 minutos, ninguna en 2 horas. Andina y El Peruano ya no mostraban ninguna nota conocida, así que pudieron perderse algunas. El cron queda de respaldo en los dos flujos.
 
+**Para que funcione** hay que crear el entorno una vez: Settings → Environments → New environment, nombre `reloj`, **Wait timer** en 45 minutos, y guardar. La espera no ocupa una máquina ni gasta minutos. En el plan gratuito solo existe en repositorios públicos.
+
+- **Si falta la espera**, el reloj sale en rojo y no se vuelve a lanzar. Así no entra en un bucle.
+- **Si la cadena se corta**, la revive el cron cuando GitHub lo corra, o Actions → Reloj → Run workflow.
+- **Para detenerlo**, desactivar el flujo Reloj en Actions y cancelar la corrida que espera.
 - **El cron solo funciona en la rama por defecto.**
 - GitHub apaga los cron de un repositorio público tras 60 días sin actividad. Se reactivan desde Actions.
 - La corrida sale en rojo si fallan todas las fuentes, o una sola vez cuando una fuente llega a 12 fallas seguidas (cerca de un día). Las demás fallas solo se ven en el registro.
