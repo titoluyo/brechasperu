@@ -1,6 +1,6 @@
-# Puntajes, versión 1
+# Puntajes, versión 2
 
-Cómo se calculan los puntajes de cada ficha. El código está en `scripts/puntajes.py` y este documento es la base de la página pública de criterios. Cambiar un peso o un tramo cambia `VERSION`.
+Cómo se calculan los puntajes de cada ficha. El código está en `scripts/puntajes.py` y este documento es la base de la página pública `/puntajes/`. Cambiar un peso o un tramo cambia `VERSION`.
 
 Son una valoración editorial propia, no una calificación oficial. Tres reglas los sostienen:
 

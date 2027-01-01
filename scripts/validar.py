@@ -184,7 +184,16 @@ class Validador:
     def _brecha(self, donde: str, b: dict) -> None:
         if b["id"] != f"{b['entidad']}-{b['fechas']['publicacion']}":
             self._error(donde, "id debe ser <entidad>-<fechas.publicacion>")
-        self._existe(donde, "entidad", b["entidad"])
+        entidad = self._existe(donde, "entidad", b["entidad"])
+        if "retiro" in b and b["estado_editorial"] != "retirado":
+            self._error(donde, "lleva retiro, pero no está retirada")
+        if "retiro" in b and entidad:
+            # El motivo se publica: no puede repetir a quién se acusaba.
+            nombres = [b["entidad"], entidad["nombre"], *entidad.get("alias", [])]
+            if any(re.search(rf"\b{re.escape(n)}\b", b["retiro"]["motivo"], re.I) for n in nombres):
+                self._error(donde, "retiro.motivo no debe nombrar a la entidad")
+            if b["retiro"]["fecha"] > self.hoy.isoformat():
+                self._error(donde, "retiro.fecha está en el futuro")
         for r in b.get("entidades_relacionadas", []):
             self._existe(donde, "entidad", r["entidad"])
             self._termino(donde, "rol_relacion", r["rol"])

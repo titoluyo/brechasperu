@@ -1,4 +1,4 @@
-# Contrato de datos, versión 2
+# Contrato de datos, versión 3
 
 Lo que comparten el monitor y el sitio. Si cambia la forma de los archivos, cambia `version_esquema` y se actualizan el esquema, el validador, las fichas y este documento en el mismo commit.
 
@@ -64,5 +64,6 @@ El esquema de fuentes lleva su propia versión, hoy la 2. Cada fuente puede tene
 
 ## Cambios
 
+- **3:** una ficha retirada lleva `retiro`, con fecha y motivo. El motivo se publica, así que no nombra a la entidad.
 - **2:** cada cita lleva `postura`. Antes, la advertencia de un medio contaba como respaldo del hecho.
 - **1:** versión inicial.

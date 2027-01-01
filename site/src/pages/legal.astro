@@ -1,0 +1,33 @@
+---
+import Contacto from "../components/Contacto.astro";
+import { config } from "../config.ts";
+import Texto from "../layouts/Texto.astro";
+---
+<Texto titulo="Aviso legal y privacidad" descripcion="Quién responde por brechasperu, qué alcance tiene la información y qué datos de las visitas se tratan.">
+  <h2>Quién responde por el sitio</h2>
+  {config.responsable
+    ? <p>Dirige brechasperu {config.responsable.nombre}, con dirección en {config.responsable.direccion}.</p>
+    : <p><strong>Falta definir quién dirige el sitio y su dirección.</strong> La Ley 26775, artículo 2, pide mostrarlos. El sitio no se lanzará sin ellos.</p>}
+  <Contacto />
+
+  <h2>Qué es y qué no es</h2>
+  <ul>
+    <li>Es una recopilación independiente de información ya publicada. No pertenece a ninguna autoridad ni habla en su nombre.</li>
+    <li>Figurar en el registro no significa que una filtración esté confirmada ni que la entidad haya incumplido una norma. Cada caso indica quién lo sostiene.</li>
+    <li>El registro no está completo. Que una entidad no aparezca no significa que no haya tenido incidentes.</li>
+    <li>No es asesoría legal ni de seguridad.</li>
+  </ul>
+
+  <h2>Citas, marcas y enlaces</h2>
+  <p>Citamos fragmentos breves de medios y documentos para sostener cada dato, con su autor y un enlace al original. Esos textos pertenecen a sus autores. Los nombres de las entidades se usan solo para identificarlas.</p>
+  <p>Los enlaces llevan a sitios de terceros, que pueden cambiar o desaparecer. No enlazamos datos filtrados.</p>
+
+  <h2>Privacidad</h2>
+  <ul>
+    <li>No usamos cookies, analítica ni recursos de terceros.</li>
+    <li>Los filtros del listado funcionan en tu navegador y no nos envían lo que buscas.</li>
+    <li>El proveedor que aloja el sitio recibe tu dirección IP para entregarte las páginas, como en cualquier web.</li>
+    <li>Si nos escribes, usamos tus datos solo para responderte y dejar constancia del pedido.</li>
+  </ul>
+  <p>Puedes pedir acceso a tus datos, su rectificación o su supresión, u oponerte a su uso, por el mismo canal. Si no estás de acuerdo con la respuesta, puedes reclamar ante la Autoridad Nacional de Protección de Datos Personales (Ley 29733, artículo 24).</p>
+</Texto>

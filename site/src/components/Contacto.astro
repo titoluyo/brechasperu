@@ -1,0 +1,5 @@
+---
+import { config } from "../config.ts";
+---
+{config.contacto ? <p>Escribe a <a href={`mailto:${config.contacto}`}>{config.contacto}</a>{config.responsable && ` o a ${config.responsable.direccion}, a nombre de ${config.responsable.nombre}`}.</p>
+  : <p><strong>Falta definir el correo y la dirección.</strong> El sitio no se lanzará sin ellos.</p>}

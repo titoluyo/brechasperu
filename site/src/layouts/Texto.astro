@@ -1,0 +1,26 @@
+---
+// Páginas de lectura: criterios, método, avisos.
+import Base from "./Base.astro";
+interface Props { titulo: string; descripcion: string }
+---
+<Base {...Astro.props}>
+  <article>
+    <h1>{Astro.props.titulo}</h1>
+    <slot />
+  </article>
+</Base>
+
+<style is:global>
+  article > h1 { font-size: var(--t-portada); font-weight: 800; letter-spacing: -0.035em; max-width: 18ch; margin-block: var(--e4); }
+  article > h2 { margin-top: var(--e5); }
+  article > h3 { margin-top: var(--e4); font-size: var(--t-base); letter-spacing: 0; }
+  article > :is(p, ul, ol, dl, .tabla) { margin-top: var(--e3); }
+  article > :is(ul, ol):not([class]) { display: grid; gap: var(--e2); max-width: var(--medida); padding-inline-start: 1.2em; }
+  article > ul:not([class]) { list-style: disc; }
+  article > ol:not([class]) { list-style: decimal; }
+  article .tabla { overflow-x: auto; }
+  article table { border-collapse: collapse; width: 100%; max-width: 48rem; }
+  article :is(th, td) { padding: var(--e2) var(--e3) var(--e2) 0; border-bottom: 1px solid var(--linea); text-align: start; vertical-align: top; }
+  article th { font-weight: 650; }
+  article td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+</style>

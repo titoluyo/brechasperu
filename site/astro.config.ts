@@ -1,8 +1,13 @@
 import { defineConfig } from "astro/config";
+import { base, config, faltantes } from "./src/config.ts";
 
 const borradores = process.env.SITIO_BORRADORES === "1";
 
+const faltan = faltantes(config);
+if (config.lanzado && faltan.length) throw new Error(`No se puede lanzar: falta ${faltan.join(", ")} en src/config.ts`);
+
 export default defineConfig({
+  site: base,
   output: "static",
   trailingSlash: "always",
   // La política de seguridad (public/_headers) no permite estilos ni scripts en línea.

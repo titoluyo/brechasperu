@@ -208,6 +208,13 @@ def puntuar_registro(raiz: Path) -> dict:
     base = {s: v.tax["nivel_fuente"][f["nivel_base"]]["puntaje_base"] for s, f in v.datos["fuente"].items()}
     return {
         "version": VERSION,
+        # La página pública de método lee los pesos de aquí, para no repetirlos a mano.
+        "metodo": {
+            "pesos": PESOS,
+            "tramos_rapidez": TRAMOS_RAPIDEZ,
+            "cobertura_minima": COBERTURA_MINIMA,
+            "cobertura_comparable": COBERTURA_COMPARABLE,
+        },
         "brechas": {
             i: {"estado_editorial": b["estado_editorial"], **puntuar(b, v.tax, base)}
             for i, b in v.datos["brecha"].items()

@@ -1,0 +1,36 @@
+---
+import Contacto from "../components/Contacto.astro";
+import { config } from "../config.ts";
+import Texto from "../layouts/Texto.astro";
+const { acuse, respuesta } = config.plazos;
+---
+<Texto titulo="Pedir una corrección" descripcion="Cómo pedir la rectificación de una ficha o enviar el descargo de una entidad, y en qué plazo respondemos.">
+  <Contacto />
+  <p>No envíes datos filtrados ni documentos con datos de otras personas.</p>
+
+  <h2>Si algo es inexacto o te agravia</h2>
+  <p>Cualquier persona o entidad afectada puede pedir una rectificación. Incluye:</p>
+  <ul>
+    <li>el enlace a la ficha;</li>
+    <li>qué frase o dato está mal;</li>
+    <li>qué debería decir y en qué te apoyas;</li>
+    <li>tu nombre y, si representas a alguien, en qué calidad.</li>
+  </ul>
+  <p>Acusamos recibo en un máximo de {acuse} días. En un máximo de {respuesta} días desde tu solicitud publicamos la rectificación o te explicamos por escrito por qué no.</p>
+  <p>Si hay una duda seria sobre si el hecho ocurrió o a quién se atribuye, ocultamos la ficha mientras la revisamos.</p>
+
+  <h2>Si representas a la entidad</h2>
+  <p>Puedes enviar tu versión en cualquier momento, aunque no haya un error. Comprobamos que el mensaje venga de un canal de la entidad y la publicamos en la ficha, con su fecha y sin editarla. Si es larga, acordamos un extracto y enlazamos el original.</p>
+
+  <h2>Qué hacemos con cada cambio</h2>
+  <ul>
+    <li>La corrección queda en la misma ficha y en la <a href="/correcciones/">lista de correcciones</a>.</li>
+    <li>Un caso desmentido no se retira por eso: se muestra como desmentido.</li>
+    <li>Retiramos una ficha si no cumplía los criterios o resultó falsa.</li>
+  </ul>
+  <p>El historial del proyecto en GitHub es público y conserva las versiones anteriores, incluso de lo retirado.</p>
+
+  <h2>Qué dice la ley</h2>
+  <p>La Ley 26775, modificada por la <a href="https://docs.peru.justia.com/federales/leyes/26847-jul-23-1997.pdf">Ley 26847</a>, regula el derecho de rectificación. Da 15 días naturales desde la publicación para pedirla por vía notarial u otra que deje constancia. Como las fichas siguen en línea, también atendemos los pedidos posteriores.</p>
+  <p>La rectificación se limita a los hechos, sin opiniones (artículo 6). Si no la publicamos en el plazo legal, puedes presentar una demanda de amparo (artículo 7).</p>
+</Texto>

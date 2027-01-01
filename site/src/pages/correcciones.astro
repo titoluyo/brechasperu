@@ -1,0 +1,28 @@
+---
+import Texto from "../layouts/Texto.astro";
+import { fechaLarga } from "../lib/formato.ts";
+import { cambios } from "../lib/registro.ts";
+---
+<Texto titulo="Correcciones" descripcion="Errores corregidos y fichas retiradas del registro, con fecha y motivo.">
+  <p>Aquí queda cada error de hecho que corregimos y cada ficha que retiramos. Los cambios de redacción que no alteran los hechos no se anotan.</p>
+  {cambios.length === 0 ? <p>Todavía no hay correcciones ni retiros.</p> : (
+    <ol class="cambios">{cambios.map((c) => (
+      <li>
+        <time class="chica tenue" datetime={c.fecha}>{fechaLarga(c.fecha)}</time>
+        <div>
+          <h2>{c.caso ? <a href={`/brecha/${c.caso.id}/`}>{c.caso.titulo}</a> : "Ficha retirada"}</h2>
+          <p>{c.texto}</p>
+        </div>
+      </li>
+    ))}</ol>
+  )}
+  <p>De las fichas retiradas no decimos el nombre de la entidad, para no repetir una acusación que ya no sostenemos.</p>
+  <p><a href="/rectificacion/">Pedir una corrección</a></p>
+</Texto>
+
+<style>
+  .cambios { display: grid; max-width: 48rem; }
+  li { display: grid; gap: var(--e1) var(--e4); padding-block: var(--e3); border-top: 1px solid var(--linea); }
+  h2 { font-size: var(--t-base); line-height: 1.35; letter-spacing: 0; }
+  @media (min-width: 40rem) { li { grid-template-columns: 13rem minmax(0, 1fr); } }
+</style>

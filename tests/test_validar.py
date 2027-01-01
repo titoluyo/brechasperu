@@ -153,3 +153,25 @@ def test_yaml_no_convierte_fechas_ni_no():
 ])
 def test_recoleccion_de_fuentes(repo, cambio, esperado):
     assert esperado in "\n".join(editar(repo, cambio, "fuentes/rpp").errores)
+
+
+def retirar(**retiro):
+    def cambio(doc):
+        doc["estado_editorial"] = "retirado"
+        if retiro:
+            doc["retiro"] = {"fecha": "2026-12-31", "motivo": "La fuente se corrigió.", **retiro}
+    return cambio
+
+
+def test_retirar_una_ficha(repo):
+    assert editar(repo, retirar(fecha="2026-12-31")).errores == []
+
+
+@pytest.mark.parametrize("cambio, esperado", [
+    (retirar(), "'retiro' is a required property"),
+    (poner(["retiro"], {"fecha": "2026-12-31", "motivo": "x"}), "no está retirada"),
+    (retirar(motivo="Interbank lo desmintió."), "no debe nombrar a la entidad"),
+    (retirar(fecha="2027-01-02"), "retiro.fecha está en el futuro"),
+])
+def test_retiro_incompleto_o_que_acusa(repo, cambio, esperado):
+    assert esperado in "\n".join(editar(repo, cambio).errores)

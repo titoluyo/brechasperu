@@ -73,10 +73,13 @@ La puede pedir cualquier persona o entidad afectada por algo inexacto o agravian
 
 Se retira (`estado_editorial: retirado`) si el caso no cumplía los criterios o resultó falso. Un caso desmentido no se retira por eso: se muestra como desmentido.
 
-Lo retirado deja de verse, así que hace falta avisar de otra forma. A-3 debe incluir una página de correcciones con fecha y motivo, sin repetir la acusación. El historial de git es público y conserva la versión anterior; quien pida el retiro debe saberlo.
+La ficha lleva entonces `retiro`, con fecha y motivo. Deja de verse, y el motivo sale en `/correcciones/` y en el RSS sin decir de qué entidad se trata. El historial de git es público y conserva la versión anterior; quien pida el retiro debe saberlo.
 
 ## Falta para lanzar
 
+Los tres primeros datos van en `site/src/config.ts`. Con `lanzado: true`, el sitio no se construye si falta alguno.
+
+- **Dirección web** definitiva.
 - **Responsable y dirección.** La ley exige mostrar en lugar destacado el nombre de quien dirige el medio y su dirección. Sin eso no se publica.
 - **Canal de contacto** para descargos y rectificaciones, que no sea público como los issues de GitHub.
 - **Revisión de un abogado** de este documento, de `normas.md` y de los casos sin confirmar.
