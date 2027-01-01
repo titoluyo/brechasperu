@@ -5,7 +5,7 @@ nivel_base: a
 dominios: [www.gob.pe]
 recoleccion:
   metodo: api
-  endpoint: "https://www.gob.pe/busquedas.json?contenido[]=publicaciones&institucion[]=pcm&sort_by=recent&term=alerta+integrada+de+seguridad+digital"
+  endpoint: "https://www.gob.pe/busquedas.json?contenido%5B%5D=publicaciones&institucion%5B%5D=pcm&sort_by=recent&term=alerta+integrada+de+seguridad+digital"
   comprobado: 2027-01-01
   ia: sin_restriccion
   terminos:
