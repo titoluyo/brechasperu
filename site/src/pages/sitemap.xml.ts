@@ -4,7 +4,7 @@ import { actualizada } from "../lib/novedades.ts";
 import { casos, historiales } from "../lib/registro.ts";
 
 const paginas: [ruta: string, fecha?: string][] = [
-  ...["/", "/brechas/", "/guias/", "/solicitud/", "/criterios/", "/puntajes/", "/rectificacion/", "/correcciones/", "/legal/"].map((r): [string] => [r]),
+  ...["/", "/brechas/", "/mis-entidades/", "/guias/", "/solicitud/", "/criterios/", "/puntajes/", "/rectificacion/", "/correcciones/", "/legal/"].map((r): [string] => [r]),
   ...guias.map((g): [string] => [`/guia/${g.slug}/`]),
   ...casos.map(({ ficha }): [string, string] => [`/brecha/${ficha.id}/`, actualizada(ficha)]),
   ...historiales.map((h): [string] => [`/entidad/${h.entidad.slug}/`]),

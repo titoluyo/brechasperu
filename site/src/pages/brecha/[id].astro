@@ -8,6 +8,7 @@ import Base from "../../layouts/Base.astro";
 import { absoluta } from "../../config.ts";
 import { actualizada } from "../../lib/novedades.ts";
 import { guiasPara } from "../../lib/guias.ts";
+import { enlaceAgregar } from "../../lib/cruce.ts";
 import { enlaceSolicitud } from "../../lib/solicitud.ts";
 import { diasEntre, fechaLarga, numero } from "../../lib/formato.ts";
 import { buscarCita, casos, fuente, nombreEntidad, termino, type Caso } from "../../lib/registro.ts";
@@ -91,7 +92,7 @@ const datos = {
 
   <section aria-labelledby="que-hacer">
     <h2 id="que-hacer">Si crees que tus datos están aquí</h2>
-    <p>No podemos saberlo. Puedes <a href={enlaceSolicitud(entidad.nombre)}>preguntárselo a {entidad.nombre}</a>.</p>
+    <p>No podemos saberlo. Puedes <a href={enlaceSolicitud(entidad.nombre)}>preguntárselo a {entidad.nombre}</a> o <a href={enlaceAgregar(entidad.slug)}>cruzar este caso con los de otras entidades</a>.</p>
     {guias.length > 0 && (
       <>
         <p class="nota">Por precaución, mira qué hacer si se trata de:</p>

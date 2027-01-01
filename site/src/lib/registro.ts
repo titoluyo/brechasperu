@@ -3,6 +3,7 @@
 import { parse } from "yaml";
 import type { Brecha, Entidad, Fuente } from "../generado/contrato.ts";
 import puntajes from "../generado/puntajes.json";
+import { ROLES_CON_DATOS } from "./cruce.ts";
 import { novedades, type Novedad } from "./novedades.ts";
 import type { Nivel, Riesgo } from "./textos.ts";
 import { esVisible } from "./visibilidad.ts";
@@ -98,6 +99,12 @@ export const historiales: Historial[] = listaEntidades
     ),
   }))
   .filter((h) => h.propios.length || h.relacionados.length);
+
+/** Entidades cuyos datos se habrían expuesto en algún caso visible, por nombre. */
+export const entidadesConDatos: Entidad[] = historiales
+  .filter((h) => h.propios.length || h.relacionados.some((r) => ROLES_CON_DATOS.includes(r.rol)))
+  .map((h) => h.entidad)
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
 
 export const nombreEntidad = (slug: string): string => exigir(entidadesPorSlug.get(slug), `la entidad ${slug}`).nombre;
 
