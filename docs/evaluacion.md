@@ -54,13 +54,14 @@ Se exige más a la primera porque una brecha perdida no se ve, mientras que una 
 |---|---|---|---|---|
 | 2027-01-01 | [Instrucciones de B-3](https://github.com/titoluyo/brechasperu/actions/runs/53184266435) | 73 de 79 (92,4 %) | 58 de 64 (90,6 %) | 27 de 27 y 19 de 21 |
 | 2027-01-01 | [Reglas para multas, cuentas de redes y país](https://github.com/titoluyo/brechasperu/actions/runs/53184431603) | 79 de 79 (100 %) | 62 de 64 (96,9 %) | 27 de 27 y 21 de 21 |
+| 2027-01-01 | [Lo mismo, repetido al activarlo](https://github.com/titoluyo/brechasperu/actions/runs/53184818535) | 78 de 79 (98,7 %) | 61 de 64 (95,3 %) | 26 de 27 y 20 de 21 |
 
 Cómo leerlos:
 
-- **100 % no significa que no pierda nada.** Con 79 casos, el valor real puede estar cerca de 95 %.
+- **El 100 % no se sostuvo.** Al repetir la medición se perdió un titular. Con 79 casos, el valor real puede estar cerca de 93 %.
 - **La reserva no es del todo ajena.** La primera medición mostró sus dos errores antes de que el informe los ocultara. Eran del mismo tipo que los de ajuste.
 - **Predomina lo que ya se conocía.** 58 titulares vienen del registro, que se armó buscando brechas. Una nota con un título poco claro puede fallar más.
-- Cada titular se preguntó una vez por corrida; el modelo puede variar un poco entre corridas.
+- Cada titular se pregunta una vez por corrida y el modelo varía: con las mismas instrucciones, la segunda medición y la tercera difieren en dos titulares. Una diferencia así no indica mejora ni retroceso.
 
 ## Agregar un caso
 

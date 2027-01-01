@@ -48,6 +48,6 @@ Además, cada corrida deja un resumen en su página de Actions, con enlaces. Es 
 Se mide con titulares etiquetados, ver [evaluacion.md](evaluacion.md).
 
 - **Palabras clave.** Dejan pasar los 79 titulares relevantes del conjunto. La cifra es optimista: la lista se ajustó con esos mismos titulares; antes del último ajuste perdía 3. El 1 de enero de 2027 pasó cerca del 4 % de las notas recogidas.
-- **Filtro completo.** El 1 de enero de 2027 dejó pasar 79 de 79 relevantes y descartó 62 de 64 del resto.
+- **Filtro completo.** El 1 de enero de 2027 dejó pasar 78 o 79 de 79 relevantes, según la corrida, y descartó 61 o 62 de 64 del resto.
 
 Límite conocido: una nota cuyo título y dirección no mencionan el incidente se pierde.
