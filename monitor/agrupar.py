@@ -41,7 +41,9 @@ SANCION = re.compile(r"\b(?:multa|multad|multo|sancion|infraccion)")
 
 def palabras(t: str) -> list[str]:
     t = re.sub(r"(?<=\b\w)\.", "", t)  # «S.A.A.» es una palabra
-    return [p for p in re.sub(r"[^a-z0-9]+", " ", rc.normalizar(t)).split() if p not in RELLENO]
+    t = re.sub(r"[^a-z0-9]+", " ", rc.normalizar(t))
+    t = re.sub(r"\bmunicipalidad (?:distrital|provincial|metropolitana)\b", "municipalidad", t)  # la prensa suele omitirlo
+    return [p for p in t.split() if p not in RELLENO]
 
 
 # --- entidades -----------------------------------------------------------------
@@ -87,14 +89,20 @@ def proponer(nombre: str) -> dict:
     e = {"slug": ex.slug(sigla[1] if sigla else limpio), "nombre": limpio, "tipo": None, "sector": None}
     if sigla:
         e["alias"] = [sigla[1]]
-    for patron, tipo, sector in ((r"^(ministerio|municipalidad|gobierno regional|superintendencia|presidencia|congreso)\b", "publica", "gobierno"),
-                                 (r"^(hospital|clinica|essalud|diresa)\b", None, "salud"),
-                                 (r"^(poder judicial|corte|fiscalia|ministerio publico)\b", "publica", "justicia"),
-                                 (r"^(universidad|colegio|instituto|ugel)\b", None, "educacion"),
-                                 (r"^(banco|caja|cooperativa|financiera)\b", None, "banca"),
-                                 (r"^(ejercito|marina|fuerza aerea|comando conjunto)\b", "publica", "seguridad_defensa")):
+    for patron, tipo, sector, nivel in (
+            (r"^ministerio\b", "publica", "gobierno", "nacional"),
+            (r"^municipalidad\b", "publica", "gobierno", "local"),
+            (r"^gobierno regional\b", "publica", "gobierno", "regional"),
+            (r"^(superintendencia|presidencia|congreso)\b", "publica", "gobierno", None),
+            (r"^(hospital|clinica|essalud|diresa)\b", None, "salud", None),
+            (r"^(poder judicial|corte|fiscalia|ministerio publico)\b", "publica", "justicia", "autonomo"),
+            (r"^(universidad|colegio|instituto|ugel)\b", None, "educacion", None),
+            (r"^(banco|caja|cooperativa|financiera)\b", None, "banca", None),
+            (r"^(ejercito|marina|fuerza aerea|comando conjunto)\b", "publica", "seguridad_defensa", "nacional")):
         if re.search(patron, rc.normalizar(nombre)):
             e["tipo"], e["sector"] = tipo, sector  # «ministerio publico» cae después en justicia
+            if tipo == "publica":
+                e["nivel_gobierno"] = nivel  # obligatorio en las públicas
     return e
 
 
@@ -260,7 +268,7 @@ def agrupar(borradores: list[tuple[int, int, str, dict]], entidades: list[dict],
     salida = []
     for nota, orden, nombre, ficha in borradores:
         slug, seguro = resolutor.resolver(nombre)
-        fila = {"nota": nota, "orden": orden, "nombre": nombre, "entidad": slug, "propuesta": None}
+        fila = {"nota": nota, "orden": orden, "nombre": nombre, "entidad": slug, "segura": seguro, "propuesta": None}
         salida.append(fila)
         if SIN_NOMBRE.search(rc.normalizar(nombre)) or not palabras(nombre):
             fila["decision"] = Decision("revisar", None, "la nota no dice de qué entidad salieron los datos")
@@ -293,10 +301,16 @@ def agrupar(borradores: list[tuple[int, int, str, dict]], entidades: list[dict],
     return salida
 
 
-def leer(con: sqlite3.Connection) -> list[tuple[int, int, str, dict]]:
+def clave(ficha: dict, orden: int) -> str:
+    """Identifica un borrador en los PR. Una nota puede contar varios casos, y cada uno va aparte."""
+    return ficha["fuentes"][0]["url"] + (f"#caso-{orden + 1}" if orden else "")
+
+
+def leer(con: sqlite3.Connection, excluir: frozenset[str] | set[str] = frozenset()) -> list[tuple[int, int, str, dict]]:
+    """excluir: claves de los borradores que ya se aceptaron en un PR."""
     return [(nota, i, c["entidad"], c["ficha"])
             for nota, datos in con.execute("SELECT nota, datos FROM extracciones WHERE datos IS NOT NULL ORDER BY nota")
-            for i, c in enumerate(json.loads(datos)) if c["ficha"]]
+            for i, c in enumerate(json.loads(datos)) if c["ficha"] and clave(c["ficha"], i) not in excluir]
 
 
 def correr(con: sqlite3.Connection) -> int:

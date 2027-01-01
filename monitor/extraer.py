@@ -314,6 +314,14 @@ def verificacion(caso: dict) -> tuple[str, list[str]]:
     return ("afirmado_por_atacante", de("atacante", "afirma")) if afirman == {"atacante"} else ("reportado", [])
 
 
+def bloque_verificacion(estado: str, respaldo: list[str], fecha: str) -> dict:
+    v = {"estado": estado, "fecha": fecha}
+    if estado not in va.ESTADOS_RESUELTOS:
+        v |= {"falta_confirmar": ["entidad", "autoridad"],
+              "proxima_revision": (date.fromisoformat(fecha) + timedelta(days=va.DIAS_MAX_REVISION)).isoformat()}
+    return v | ({"respaldo": respaldo} if respaldo else {})
+
+
 def a_ficha(caso: dict, nota: dict, entidad: str, hoy: date) -> dict:
     """Borrador con la forma de data/brechas/. La entidad definitiva la pone B-5."""
     def r(ids: list[str]) -> list[str]:
@@ -331,12 +339,6 @@ def a_ficha(caso: dict, nota: dict, entidad: str, hoy: date) -> dict:
     if not hechos:
         hechos.append({"fecha": publicada, "hecho": f"{nota['medio']} publica la nota.", "respaldo": r([caso["citas"][0]["id"]])})
     estado, sostienen = verificacion(caso)
-    v = {"estado": estado, "fecha": hoy.isoformat()}
-    if sostienen:
-        v["respaldo"] = r(sostienen)
-    if estado not in va.ESTADOS_RESUELTOS:
-        v |= {"falta_confirmar": ["entidad", "autoridad"],
-              "proxima_revision": (hoy + timedelta(days=va.DIAS_MAX_REVISION)).isoformat()}
     ficha = {
         "version_esquema": 3, "id": f"{entidad}-{publicada}", "estado_editorial": "borrador", "entidad": entidad,
         "titulo": " ".join(caso["titulo"].split()), "resumen": " ".join(caso["resumen"].split()),
@@ -344,7 +346,7 @@ def a_ficha(caso: dict, nota: dict, entidad: str, hoy: date) -> dict:
         "datos_expuestos": [{"tipo": d["tipo"], "respaldo": r(d["respaldo"])} for d in caso["datos_expuestos"]],
         "afectados": [{k: a[k] for k in ("cifra", "unidad", "precision")} | {"respaldo": r(a["respaldo"])} for a in caso["afectados"]],
         "vector": {"tipo": caso["vector"]["tipo"], "respaldo": r(caso["vector"]["respaldo"])} if caso["vector"] else None,
-        "verificacion": v,
+        "verificacion": bloque_verificacion(estado, r(sostienen), hoy.isoformat()),
         "cronologia": sorted(hechos, key=lambda h: h["fecha"]),
         "fuentes": [{"id": "f1", "fuente": nota["fuente"], "url": nota["url"], "titulo": nota["titulo"], "fecha": publicada,
                      "citas": [{**{k: c[k] for k in ("texto", "tipo", "postura", "emisor")}, "id": nuevo[c["id"]]} for c in caso["citas"]]}],

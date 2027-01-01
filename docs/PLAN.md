@@ -281,7 +281,7 @@ Formato: **ID — nombre** · depende de · entregable · terminado cuando.
 - **B-3 — Filtro de relevancia.** *(Hecho, ver [filtro.md](filtro.md); su calidad la mide B-7.)* Depende de: B-2. Entrega: prefiltro por palabras clave y clasificador LLM con motivo. Las fuentes con `ia: rechaza` usan solo palabras clave y pasan a una persona.
 - **B-4 — Extractor.** *(Hecho: usa Haiku, que cumple los mínimos sin recurrir a un modelo mayor; ver [extractor.md](extractor.md).)* Depende de: B-3, F0-1. Entrega: extracción al esquema con cita por campo y validación.
 - **B-5 — Resolución de entidades y agrupamiento.** *(Hecho con reglas, sin modelo; ver [agrupacion.md](agrupacion.md).)* Depende de: B-4. Entrega: emparejamiento con entidades existentes y decisión nuevo, novedad o duplicado.
-- **B-6 — Puntuación y generación de PR.** Depende de: B-5, F0-3. Entrega: PR automático con YAML, citas, puntajes y lista de verificación para quien revisa.
+- **B-6 — Puntuación y generación de PR.** *(Hecho; ver [propuestas.md](propuestas.md).)* Depende de: B-5, F0-3. Entrega: PR automático con YAML, citas, puntajes y lista de verificación para quien revisa.
 - **B-7 — Evaluación.** *(Hecho, ver [evaluacion.md](evaluacion.md).)* Depende de: F0-4, B-3. Entrega: conjunto etiquetado, script de métricas, umbral en CI.
 - **B-8 — Reputación y retroalimentación.** Depende de: B-6. Entrega: registro de veredictos, cálculo de reputación (5.3), descubrimiento de fuentes, ingreso de avisos de lectores como pistas.
 - **B-9 — Seguimiento de casos.** Depende de: B-5. Entrega: búsqueda dirigida de novedades de casos abiertos y revisiones a 30, 90 y 365 días.

@@ -11,7 +11,7 @@ Recalcula todo en cada corrida, así que si se agrega o corrige una ficha, las d
 
 ## De qué entidad se habla
 
-Compara el nombre que usa la nota con el nombre y los alias de `data/entidades/`, sin tildes ni «del Perú» ni «S.A.C.».
+Compara el nombre que usa la nota con el nombre y los alias de `data/entidades/`, sin tildes ni «del Perú» ni «S.A.C.». «Municipalidad Distrital de Comas» y «Municipalidad de Comas» son la misma.
 
 | Nombre en la nota | Resultado |
 |---|---|
@@ -19,7 +19,7 @@ Compara el nombre que usa la nota con el nombre y los alias de `data/entidades/`
 | «Hospital Dos de Mayo del Minsa», «BBVA España» | Se parece a una, pero puede ser otra: `revisar` |
 | «Reniec y Sunarp» | Dos entidades: `revisar` |
 | «Diversas entidades públicas» | No dice cuál: `revisar` |
-| Cualquier otro | Entidad nueva. Propone nombre y slug; tipo y sector solo si el nombre los dice |
+| Cualquier otro | Entidad nueva. Propone nombre y slug; tipo, sector y nivel de gobierno solo si el nombre los dice |
 
 No usa el RUC que pedía el plan, porque las notas casi nunca lo dan y el extractor no lo saca.
 

@@ -45,6 +45,7 @@ def test_una_entidad_desconocida_es_nueva(nombre):
 def test_propone_la_entidad_sin_inventar_lo_que_no_sabe():
     assert ag.proponer("Organismo de Ejemplo (ODE)") == {"slug": "ode", "nombre": "Organismo de Ejemplo", "tipo": None, "sector": None, "alias": ["ODE"]}
     assert (ag.proponer("Ministerio Público")["sector"], ag.proponer("Ministerio de Cultura")["sector"]) == ("justicia", "gobierno")
+    assert [ag.proponer(n).get("nivel_gobierno", "no va") for n in ("Municipalidad de Comas", "Ministerio Público", "Congreso", "Clínica X")] == ["local", "autonomo", None, "no va"]
     assert ag.proponer("Banco Ejemplo")["tipo"] is None  # hay bancos públicos
 
 
@@ -73,6 +74,12 @@ def test_dos_notas_de_una_entidad_nueva_forman_un_solo_caso():
     assert d == [("nuevo", caso), ("novedad", caso), ("duplicado", caso), ("nuevo", "clinica-ejemplo-2024-01-05")]
     assert filas[1]["decision"].aporta == ["cifra 5000"]
     assert filas[0]["propuesta"]["sector"] == "salud" and all(f["propuesta"] is None for f in filas[1:])
+
+
+def test_el_tipo_de_municipalidad_no_separa_el_caso():
+    a, b = ag.palabras("Municipalidad Distrital de Comas"), ag.palabras("Municipalidad de Comas")
+    assert a == b != ag.palabras("Municipalidad de Lima")
+    assert ag.palabras("Dirección Provincial de Salud") == ["direccion", "provincial", "salud"]
 
 
 def test_la_misma_nota_de_una_ficha_es_duplicada():

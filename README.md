@@ -48,10 +48,16 @@ Y el [extractor](docs/extractor.md) abre esas notas y prepara un borrador con un
 python monitor/extraer.py
 ```
 
-Por último, la [agrupación](docs/agrupacion.md) decide si cada borrador es un caso nuevo o uno del registro:
+Luego, la [agrupación](docs/agrupacion.md) decide si cada borrador es un caso nuevo o uno del registro:
 
 ```bash
 python monitor/agrupar.py
+```
+
+Cada caso llega a revisión en un [pull request](docs/propuestas.md) con sus citas y puntajes. Nada se publica sin que una persona lo acepte. Para ver las propuestas sin abrir ninguna:
+
+```bash
+python monitor/proponer.py --ensayo carpeta
 ```
 
 ## Sitio

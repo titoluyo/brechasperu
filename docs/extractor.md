@@ -46,7 +46,7 @@ Quedan en la tabla `extracciones`:
 
 - El texto de la nota no se guarda. Solo quedan las citas, de 500 letras como máximo.
 - El registro de la corrida dice qué nota se leyó y cuántos datos se quitaron, no qué se sacó.
-- El artefacto `monitor-estado` lo puede descargar cualquiera con cuenta de GitHub, así que va **sin los borradores**. Estos quedan en la caché, para B-5 y B-6.
+- El artefacto `monitor-estado` lo puede descargar cualquiera con cuenta de GitHub, así que va **sin los borradores**. Estos quedan en la caché y se ven recién en los [PR](propuestas.md).
 
 ## Gasto
 

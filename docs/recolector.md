@@ -47,7 +47,7 @@ Hay tanto margen porque GitHub se salta corridas. El 1 de enero de 2027, program
 
 ## Dónde queda la base entre corridas
 
-En la caché de GitHub Actions, con una copia descargable de 7 días en cada corrida (artefacto `monitor-estado`, sin los borradores del [extractor](extractor.md)). Así el flujo no necesita permiso de escritura ni llena el repositorio de versiones.
+En la caché de GitHub Actions, con una copia descargable de 7 días en cada corrida (artefacto `monitor-estado`, sin los borradores del [extractor](extractor.md)). Así no se llena el repositorio de versiones. Solo el trabajo que abre los [PR](propuestas.md) puede escribir.
 
 La caché puede perderse. Entonces la siguiente corrida empieza de cero y vuelve a dar por nuevo lo que muestren los feeds. Hoy se tolera, pero **B-8 no puede guardar veredictos ahí** sin cambiar esto antes.
 
