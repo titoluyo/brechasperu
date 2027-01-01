@@ -65,8 +65,8 @@ que sepas del caso por otro lado.
 # casos
 Un caso es un incidente de una organización que opera en Perú, o con datos de personas en Perú, en el que alguien dice \
 que se extrajeron, expusieron, consultaron sin permiso u ofrecieron datos o documentos. Entran los casos que la \
-organización niega. Da un caso por organización, solo si la nota aporta algo más que nombrarla de pasada. Si no hay \
-ninguno, devuelve casos vacío. No son casos: consejos, estafas, vulnerabilidades de productos, incidentes de otros \
+organización niega. Da un caso por cada organización de la que la nota diga que tuvo un incidente, aunque le dedique \
+una sola frase. Si no hay ninguno, devuelve casos vacío. No son casos: consejos, estafas, vulnerabilidades de productos, incidentes de otros \
 países ni caídas de servicio sin datos expuestos.
 
 # citas
@@ -80,12 +80,18 @@ es el atacante, no la prensa.
 una persona.
 - postura, sobre si el incidente ocurrió: afirma si sostiene que ocurrió o que los datos salieron; niega si sostiene que \
 no; contexto para lo demás: medidas, avisos, fechas, una investigación abierta, algo posible o sin verificar.
-- Incluye siempre la cita donde cada parte afirma o niega el hecho. Evita citas con nombres de personas, correos, \
+- Una autoridad que solo avisa de que alguien publicó u ofrece los datos no confirma el incidente: quien afirma es el \
+atacante, y la cita de la autoridad es contexto. Solo afirma si ella misma lo da por ocurrido o lo comprobó.
+- Incluye siempre la cita donde cada parte afirma o niega el hecho: la entidad, la autoridad, el atacante y el medio. Evita citas con nombres de personas, correos, \
 teléfonos o números de documento.
 
 # datos
-- entidad: nombre de la organización de donde salieron los datos, como la llama la nota.
-- datos_expuestos: {_lista(TIPOS)}. Solo los que la nota menciona. No deduzcas uno de otro.
+- entidad: nombre de la organización responsable del acceso o del sistema por donde salieron los datos, como la llama la \
+nota. Si alguien usó el acceso que una organización tenía a la base de otra, el caso es de la que tenía el acceso, no de \
+la dueña de la base.
+- datos_expuestos: {_lista(TIPOS)}. Solo los que la nota menciona. No deduzcas uno de otro. perfil es \
+cualquier dato de la persona sin término propio: género, familiares, número de póliza, código de estudiante. Usa \
+datos_menores además de los otros si son de alumnos de un colegio o de otros menores.
 - afectados: cada cifra de personas o de registros, aunque se contradigan. «Registros», archivos o cuentas son \
 registros. precision: minimo para «más de», maximo para «hasta», aproximada o exacta.
 - vector: cómo ocurrió, si la nota lo dice. {_lista(VECTORES)}; desconocido si no lo dice.
@@ -193,13 +199,14 @@ def preguntar(cliente, nota: dict, modelo: str = MODELO) -> tuple[list[dict] | N
     """Casos propuestos, sin revisar. None si la respuesta no sirve; los errores de la API salen de aquí."""
     r = cliente.messages.create(
         model=modelo,
-        max_tokens=12_000,  # incluye lo que piense antes de responder
+        max_tokens=20_000,  # incluye lo que piense antes de responder
         system=INSTRUCCIONES,
         output_config={"effort": "medium", "format": FORMATO},
         messages=[{"role": "user", "content": json.dumps(nota, ensure_ascii=False)}],
     )
     if r.stop_reason != "end_turn":
-        return None, f"el modelo no terminó ({r.stop_reason})"
+        letras = sum(len(b.text) for b in r.content if b.type == "text")
+        return None, f"el modelo no terminó ({r.stop_reason}, {letras} letras de respuesta)"
     try:
         datos = json.loads("".join(b.text for b in r.content if b.type == "text"))
         if RESPUESTA.is_valid(datos):
@@ -475,7 +482,7 @@ def main() -> int:
         return 0
     con = rc.abrir(a.base)
     try:
-        return correr(con, {f["slug"]: f for f in rc.cargar_fuentes()}, anthropic.Anthropic(timeout=180), Paginas(), a.maximo)
+        return correr(con, {f["slug"]: f for f in rc.cargar_fuentes()}, anthropic.Anthropic(timeout=300), Paginas(), a.maximo)
     finally:
         con.close()
 

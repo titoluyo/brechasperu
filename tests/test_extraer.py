@@ -345,6 +345,12 @@ def test_comparar_da_todo_bien_si_sale_lo_de_la_ficha():
     assert nada["medidas"]["casos"] == (0, 1) and not ee.cumple(ee.sumar([nada]))
 
 
+@pytest.mark.parametrize("nombre, es", [("Policía Nacional", True), ("la PNP", True), ("Policía Nacional del Perú (PNP)", True),
+                                        ("Policía", False), ("Policía Municipal", False), ("Perú", False)])
+def test_reconoce_la_entidad_por_su_nombre(nombre, es):
+    assert ee.es_entidad(nombre, {"nombre": "Policía Nacional del Perú", "alias": ["PNP"]}) == es
+
+
 def test_elegir_no_usa_fuentes_que_rechazan_la_ia():
     pares = ee.elegir(FUENTES, 99)
     assert len(pares) > 30 and all(FUENTES[f["fuente"]]["recoleccion"]["ia"] != "rechaza" for _, f in pares)
