@@ -1,0 +1,70 @@
+version_esquema: 1
+id: pnp-2026-08-17
+estado_editorial: borrador
+entidad: pnp
+titulo: Datos de inteligencia policial y de ciudadanos venezolanos circularon en Telegram; su origen no se estableció
+resumen: >-
+  El programa Punto Final revisó archivos difundidos en junio de 2026 en un grupo abierto de Telegram:
+  capturas atribuidas a la dirección de inteligencia de la Policía y una base de ciudadanos venezolanos con,
+  según el atacante, millón y medio de registros. Una muestra incluía a personas refugiadas y menores de
+  edad. El origen de esa base no quedó establecido. La Policía y Migraciones no dieron su versión; la
+  Presidencia del Consejo de Ministros negó intrusiones en sus sistemas en 2026.
+fechas:
+  publicacion: 2026-08-17
+  incidente: null
+  deteccion: null
+  aviso_publico: null
+  aviso_afectados: null
+  aviso_anpd: null
+datos_expuestos:
+  - {tipo: direccion, respaldo: [f1.c1]}
+  - {tipo: telefono, respaldo: [f1.c1]}
+  - {tipo: correo, respaldo: [f1.c1]}
+  - {tipo: perfil, respaldo: [f1.c1]}
+  - {tipo: datos_menores, respaldo: [f1.c2]}
+afectados:
+  - {cifra: 1500000, unidad: registros, precision: aproximada, respaldo: [f1.c1]}
+vector: null
+verificacion:
+  estado: reportado
+  fecha: 2027-01-01
+  falta_confirmar: [entidad, autoridad]
+  proxima_revision: 2027-01-31
+  respaldo: [f1.c2, f1.c3]
+respuesta_entidad:
+  comunicado_publico: {valor: ausente, respaldo: [f1.c4]}
+cronologia:
+  - fecha: 2026-06
+    hecho: Los archivos aparecen en un grupo de Telegram.
+    respaldo: [f1.c5]
+  - fecha: 2026-08-17
+    hecho: Infobae recoge el informe de Punto Final.
+    respaldo: [f1.c2, f1.c4]
+fuentes:
+  - id: f1
+    fuente: infobae-peru
+    url: https://www.infobae.com/peru/2026/08/17/filtracion-expone-datos-de-inteligencia-policial-operativos-con-drones-y-miles-de-registros-de-ciudadanos-venezolanos-en-telegram/
+    titulo: "Filtración expone datos de inteligencia policial, operativos con drones y miles de registros de ciudadanos venezolanos en Telegram"
+    fecha: 2026-08-17
+    nota: Se registra en la PNP porque las capturas se atribuyen a su dirección de inteligencia. La nota menciona una posible relación de la base con Migraciones, sin establecerla.
+    citas:
+      - id: c1
+        texto: "La publicación atribuye al conjunto una cantidad de un millón y medio de registros, con información sobre direcciones, coordenadas GPS, teléfonos, correos electrónicos, estado migratorio e historial."
+        tipo: parafrasis
+        emisor: {rol: atacante, nombre: "Autor de la publicación, citado por Infobae"}
+      - id: c2
+        texto: "Entre los datos aparecen 31 personas con condición de refugiado, más de 400 con calidad humanitaria y cientos de menores de edad."
+        tipo: parafrasis
+        emisor: {rol: prensa, nombre: "Punto Final, citado por Infobae"}
+      - id: c3
+        texto: "El origen exacto de esta base no quedó establecido."
+        tipo: textual
+        emisor: {rol: prensa, nombre: Infobae}
+      - id: c4
+        texto: "La Policía Nacional del Perú no respondió a las solicitudes de entrevista realizadas para conocer su posición sobre el contenido de la filtración."
+        tipo: textual
+        emisor: {rol: prensa, nombre: Infobae}
+      - id: c5
+        texto: "La información apareció en junio de 2026 en un grupo abierto de Telegram."
+        tipo: textual
+        emisor: {rol: prensa, nombre: Infobae}

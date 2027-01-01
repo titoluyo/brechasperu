@@ -1,0 +1,81 @@
+version_esquema: 1
+id: reniec-2022-05-20
+estado_editorial: borrador
+entidad: reniec
+entidades_relacionadas:
+  - {entidad: sunarp, rol: coafectada, respaldo: [f2.c1]}
+titulo: Una plataforma ofreció datos de Reniec y otras entidades; la autoridad señaló cuentas de entidades públicas
+resumen: >-
+  En mayo de 2022 la Asociación de Bancos advirtió al Gobierno de una plataforma que ofrecía datos
+  administrados por entidades públicas como Reniec y Sunarp. La Autoridad Nacional de Protección de Datos
+  Personales inició una fiscalización y dijo haber detectado que se estarían usando cuentas asignadas a
+  diversas entidades públicas para vender datos de identificación. No precisó qué entidades. Las fuentes
+  citadas no recogen una versión de Reniec ni una cifra de personas afectadas. El caso se registra en Reniec
+  como titular del banco de datos; eso no indica que la extracción se originara allí.
+fechas:
+  publicacion: 2022-05-20
+  incidente: null
+  deteccion: null
+  aviso_publico: null
+  aviso_afectados: null
+  aviso_anpd: null
+datos_expuestos:
+  - {tipo: fecha_nacimiento, respaldo: [f2.c2]}
+  - {tipo: direccion, respaldo: [f2.c2]}
+  - {tipo: telefono, respaldo: [f2.c3]}
+  - {tipo: placa_vehicular, respaldo: [f2.c4]}
+  - {tipo: nombre, respaldo: [f2.c4]}
+  - {tipo: laboral_educativo, respaldo: [f2.c5]}
+afectados: []
+vector: {tipo: uso_indebido_credenciales, respaldo: [f1.c1]}
+verificacion:
+  estado: en_verificacion
+  fecha: 2027-01-01
+  falta_confirmar: [entidad, autoridad]
+  proxima_revision: 2027-01-31
+  respaldo: [f1.c1]
+cronologia:
+  - fecha: 2022-05-20
+    hecho: La autoridad de datos personales informa que inició una fiscalización.
+    respaldo: [f1.c1]
+fuentes:
+  - id: f1
+    fuente: minjusdh
+    url: https://www.gob.pe/institucion/minjus/noticias/608291-autoridad-nacional-de-proteccion-de-datos-personales-inicia-investigacion-y-advierte-que-filtracion-de-datos-es-infraccion-muy-grave
+    titulo: "Autoridad Nacional de Protección de Datos Personales inicia investigación y advierte que filtración de datos es infracción muy grave"
+    fecha: 2022-05-20
+    citas:
+      - id: c1
+        texto: "La Autoridad ha detectado que se estarían utilizando las cuentas asignadas a diversas entidades públicas para comercializar los datos de identificación de las personas"
+        tipo: textual
+        emisor: {rol: autoridad, nombre: Autoridad Nacional de Protección de Datos Personales}
+      - id: c2
+        texto: "contenidos en los bancos de datos personales de titularidad del Reniec y otras entidades"
+        tipo: textual
+        emisor: {rol: autoridad, nombre: Autoridad Nacional de Protección de Datos Personales}
+  - id: f2
+    fuente: infobae-peru
+    url: https://www.infobae.com/america/peru/2022/05/20/zorrito-run-run-la-plataforma-que-filtra-y-oferta-los-datos-personales-de-los-peruanos/
+    titulo: "‘Zorrito Run Run’: Esta es la plataforma que filtró y ofertó los datos personales de los peruanos"
+    fecha: 2022-05-20
+    citas:
+      - id: c1
+        texto: "sobre la filtración de datos personales que es administrada por entidades del sector público, tales como Reniec y Sunarp"
+        tipo: parafrasis
+        emisor: {rol: investigador, nombre: "Asociación de Bancos del Perú, citada por Infobae"}
+      - id: c2
+        texto: "Ficha Reniec (fecha de nacimiento, edad, sexo, estado civil, padres y dirección)"
+        tipo: parafrasis
+        emisor: {rol: prensa, nombre: "Infobae, que cita a El Comercio"}
+      - id: c3
+        texto: "Teléfonos (número, operador, si está activo o no)"
+        tipo: parafrasis
+        emisor: {rol: prensa, nombre: "Infobae, que cita a El Comercio"}
+      - id: c4
+        texto: "Vehículos (placa, marca, modelo, color, motor, serie y nombre del titular)"
+        tipo: parafrasis
+        emisor: {rol: prensa, nombre: "Infobae, que cita a El Comercio"}
+      - id: c5
+        texto: "Datos de trabajo (RUC, denominación, situación, fecha de ingreso)"
+        tipo: parafrasis
+        emisor: {rol: prensa, nombre: "Infobae, que cita a El Comercio"}

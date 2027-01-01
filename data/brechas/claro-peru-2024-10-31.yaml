@@ -1,0 +1,64 @@
+version_esquema: 1
+id: claro-peru-2024-10-31
+estado_editorial: borrador
+entidad: claro-peru
+titulo: Claro negó que una base de 15 millones de números difundida en un foro fuera suya
+resumen: >-
+  El 31 de octubre de 2024 un usuario de un foro difundió una supuesta base de 15 millones de números de
+  teléfono atribuida a Claro Perú. La empresa dijo que accedió a esa base y que no coincide, en formato ni
+  en contenido, con la suya, y que los datos tenían cerca de un año de antigüedad. Afirmó que no detectó
+  ninguna vulneración y que continuaba la revisión.
+fechas:
+  publicacion: 2024-10-31
+  incidente: null
+  deteccion: null
+  aviso_publico: 2024-10-31
+  aviso_afectados: null
+  aviso_anpd: null
+datos_expuestos:
+  - {tipo: telefono, respaldo: [f1.c1]}
+afectados:
+  - {cifra: 15000000, unidad: registros, precision: aproximada, respaldo: [f1.c1]}
+vector: null
+verificacion:
+  estado: desmentido
+  fecha: 2027-01-01
+  falta_confirmar: [autoridad]
+  respaldo: [f2.c1, f2.c2]
+respuesta_entidad:
+  comunicado_publico: {valor: hecho, respaldo: [f2.c2]}
+  medidas: {valor: parcial, respaldo: [f2.c3]}
+cronologia:
+  - fecha: 2024-10-31
+    hecho: Un usuario de un foro difunde la base y Claro emite un comunicado.
+    respaldo: [f1.c1, f2.c1]
+fuentes:
+  - id: f1
+    fuente: el-comercio
+    url: https://elcomercio.pe/lima/nueva-filtracion-de-datos-alcanzaria-a-reniec-y-topitop-lo-que-se-sabe-de-la-supuesta-difusion-en-breachforums-interbank-plin-miraflores-datos-personales-expuestos-ciberseguridad-hacker-noticia/
+    titulo: "Nueva filtración de datos alcanzaría a Reniec, Sistemas PNP y Topitop: todo sobre supuesta difusión en BreachForums"
+    fecha: 2024-10-31
+    nota: La página muestra la fecha de la última actualización; aquí va la de primera publicación, tomada de sus metadatos.
+    citas:
+      - id: c1
+        texto: "difundió una supuesta base de datos con 15 millones de números de teléfono de la Claro Perú"
+        tipo: parafrasis
+        emisor: {rol: atacante, nombre: "Usuario de un foro, citado por El Comercio"}
+  - id: f2
+    fuente: infobae-peru
+    url: https://www.infobae.com/peru/2024/10/31/claro-sobre-supuesta-filtracion-de-los-datos-de-sus-clientes-no-hemos-detectado-ninguna-vulneracion/
+    titulo: "Claro sobre supuesta filtración de los datos de sus clientes: “No hemos detectado ninguna vulneración”"
+    fecha: 2024-10-31
+    citas:
+      - id: c1
+        texto: "dicha información no coincide, ni en formato ni en contenido, con la que maneja Claro"
+        tipo: parafrasis
+        emisor: {rol: entidad, nombre: Claro Perú}
+      - id: c2
+        texto: "hasta el momento no se ha detectado ninguna vulneración"
+        tipo: textual
+        emisor: {rol: entidad, nombre: Claro Perú}
+      - id: c3
+        texto: "continuamos realizando una revisión exhaustiva para asegurar la tranquilidad y la continuidad del servicio para nuestros clientes"
+        tipo: textual
+        emisor: {rol: entidad, nombre: Claro Perú}

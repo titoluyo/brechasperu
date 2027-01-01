@@ -1,0 +1,56 @@
+version_esquema: 1
+id: topitop-2024-10-31
+estado_editorial: borrador
+entidad: topitop
+titulo: Un usuario de un foro afirmó tener datos de 1,8 millones de clientes de Topitop
+resumen: >-
+  El Comercio informó el 31 de octubre de 2024 que un usuario de un foro afirmó haber difundido datos de 1
+  810 084 clientes de la cadena Topitop: nombres, identificaciones, correos y teléfonos, entre otros. Las
+  notas citadas no recogen una respuesta de la empresa ni una confirmación de una autoridad.
+fechas:
+  publicacion: 2024-10-31
+  incidente: null
+  deteccion: null
+  aviso_publico: null
+  aviso_afectados: null
+  aviso_anpd: null
+datos_expuestos:
+  - {tipo: nombre, respaldo: [f1.c1]}
+  - {tipo: correo, respaldo: [f1.c1]}
+  - {tipo: telefono, respaldo: [f1.c1]}
+afectados:
+  - {cifra: 1810084, unidad: personas, precision: exacta, respaldo: [f1.c1]}
+vector: null
+verificacion:
+  estado: afirmado_por_atacante
+  fecha: 2027-01-01
+  falta_confirmar: [entidad, autoridad]
+  proxima_revision: 2027-01-31
+  respaldo: [f1.c1]
+cronologia:
+  - fecha: 2024-10-31
+    hecho: El Comercio informa de la publicación en el foro.
+    respaldo: [f1.c1]
+fuentes:
+  - id: f1
+    fuente: el-comercio
+    url: https://elcomercio.pe/lima/nueva-filtracion-de-datos-alcanzaria-a-reniec-y-topitop-lo-que-se-sabe-de-la-supuesta-difusion-en-breachforums-interbank-plin-miraflores-datos-personales-expuestos-ciberseguridad-hacker-noticia/
+    titulo: "Nueva filtración de datos alcanzaría a Reniec, Sistemas PNP y Topitop: todo sobre supuesta difusión en BreachForums"
+    fecha: 2024-10-31
+    nota: La página muestra la fecha de la última actualización; aquí va la de primera publicación, tomada de sus metadatos.
+    citas:
+      - id: c1
+        texto: "información sobre 1′810.084 clientes, que abarcan detalles como nombres, identificaciones, direcciones de correo electrónico, números de teléfono y más"
+        tipo: textual
+        emisor: {rol: atacante, nombre: "Usuario de un foro, citado por El Comercio"}
+  - id: f2
+    fuente: el-comercio
+    url: https://elcomercio.pe/lima/sucesos/a-la-filtracion-de-datos-en-interbank-se-suman-claro-topitop-y-pnp-que-hacer-tras-supuesta-fuga-de-informacion-masiva-noticia/
+    titulo: "Interbank y Plin: lo que debes hacer si eres cliente y la supuesta “negociación” con el hacker"
+    fecha: 2024-11-03
+    nota: Es la fecha que muestra la página. El texto habla de «este jueves», 31 de octubre, así que la primera versión puede ser anterior.
+    citas:
+      - id: c1
+        texto: "habría publicado supuesta información de 1 millón 800 mil clientes de la cadena de tiendas Topitop"
+        tipo: parafrasis
+        emisor: {rol: atacante, nombre: "Usuario de un foro, citado por El Comercio"}

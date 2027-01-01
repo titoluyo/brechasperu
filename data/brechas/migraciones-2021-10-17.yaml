@@ -1,0 +1,72 @@
+version_esquema: 1
+id: migraciones-2021-10-17
+estado_editorial: borrador
+entidad: migraciones
+titulo: La autoridad de datos sancionó a Migraciones por difusión de datos de viajeros en grupos de WhatsApp
+resumen: >-
+  Un reportaje del 17 de octubre de 2021 denunció la difusión de datos de viajeros desde el control
+  migratorio del aeropuerto Jorge Chávez. La Autoridad Nacional de Protección de Datos Personales fiscalizó
+  a Migraciones y en febrero de 2022 informó una multa de 171 644 soles en primera instancia. Según la
+  autoridad, los datos se compartían en grupos de WhatsApp desde teléfonos de trabajadores del área, y el
+  sistema no restringía la generación de copias. Las fuentes citadas no precisan cuántas personas fueron
+  afectadas.
+fechas:
+  publicacion: 2021-10-17
+  incidente: null
+  deteccion: null
+  aviso_publico: null
+  aviso_afectados: null
+  aviso_anpd: null
+datos_expuestos: []
+afectados: []
+vector: {tipo: filtracion_interna, respaldo: [f2.c1]}
+verificacion:
+  estado: confirmado_autoridad
+  fecha: 2027-01-01
+  respaldo: [f2.c1]
+sanciones:
+  - autoridad: Autoridad Nacional de Protección de Datos Personales
+    fecha: 2022-02-16
+    monto_soles: 171644
+    estado: impuesta
+    respaldo: [f2.c2]
+cronologia:
+  - fecha: 2021-10-17
+    hecho: Un reportaje periodístico denuncia la difusión de datos desde el aeropuerto.
+    respaldo: [f1.c1]
+  - fecha: 2021-10-18
+    hecho: La autoridad de datos personales informa que inició una fiscalización de oficio.
+    respaldo: [f1.c1]
+  - fecha: 2022-02-16
+    hecho: El Ministerio de Justicia informa la multa en primera instancia, en plazo de apelación.
+    respaldo: [f2.c2, f2.c3]
+fuentes:
+  - id: f1
+    fuente: minjusdh
+    url: https://www.gob.pe/institucion/minjus/noticias/546481-anpd-inicio-de-oficio-fiscalizacion-para-determinar-presuntas-infracciones-a-la-ley-de-proteccion-de-datos-personales-en-migraciones
+    titulo: "ANPD inició de oficio fiscalización para determinar presuntas infracciones a la Ley de Protección de Datos Personales en Migraciones"
+    fecha: 2021-10-18
+    citas:
+      - id: c1
+        texto: "A través de un reportaje periodístico emitido la noche de ayer domingo 17 de octubre se ha tomado conocimiento de la presunta filtración de datos personales que se habría realizado desde la sede del aeropuerto internacional Jorge Chávez"
+        tipo: textual
+        emisor: {rol: autoridad, nombre: Ministerio de Justicia y Derechos Humanos}
+  - id: f2
+    fuente: minjusdh
+    url: https://www.gob.pe/institucion/minjus/noticias/584225-anpd-sanciona-a-la-superintendencia-nacional-de-migraciones-por-filtracion-de-datos-personales
+    titulo: "ANPD sanciona a la Superintendencia Nacional de Migraciones por filtración de datos personales"
+    fecha: 2022-02-16
+    nota: El comunicado no detalla qué tipos de dato se compartieron.
+    citas:
+      - id: c1
+        texto: "no garantizó la confidencialidad de los datos de las personas que ingresan y salen del país, debido a que estos eran compartidos a través de grupos de WhatsApp desde los teléfonos móviles personales de los trabajadores del área de control migratorio"
+        tipo: textual
+        emisor: {rol: autoridad, nombre: Autoridad Nacional de Protección de Datos Personales}
+      - id: c2
+        texto: "ha sancionado en primera instancia a la Superintendencia Nacional de Migraciones por filtración de datos personales con una multa ascendente a 171 644 soles"
+        tipo: textual
+        emisor: {rol: autoridad, nombre: Ministerio de Justicia y Derechos Humanos}
+      - id: c3
+        texto: "La resolución emitida por la Dirección de Protección de Datos Personales se encuentra en plazo para ser apelada"
+        tipo: textual
+        emisor: {rol: autoridad, nombre: Ministerio de Justicia y Derechos Humanos}

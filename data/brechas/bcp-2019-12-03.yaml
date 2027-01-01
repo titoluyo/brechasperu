@@ -1,0 +1,100 @@
+version_esquema: 1
+id: bcp-2019-12-03
+estado_editorial: borrador
+entidad: bcp
+titulo: BCP reconoció que terceros accedieron en 2018 a datos de un grupo de clientes
+resumen: >-
+  El 3 de diciembre de 2019 el BCP comunicó que un ataque de 2018 permitió a terceros acceder a datos de
+  identificación de un grupo de clientes y, en algunos casos, a números de tarjetas, cuentas y saldos. Dijo
+  que no se sustrajeron claves y que la brecha ya fue cerrada. Gestión informó que el aviso llegó tras
+  circular parte de esa información en redes sociales. Según el Ministerio de Justicia, el banco había
+  comunicado el hecho a la autoridad de datos personales el 26 de julio y el 23 de noviembre de 2018. En
+  setiembre de 2020 esa autoridad informó una multa de 40 UIT en primera instancia.
+fechas:
+  publicacion: 2019-12-03
+  incidente: "2018"
+  deteccion: null
+  aviso_publico: 2019-12-03
+  aviso_afectados: null
+  aviso_anpd: 2018-07-26
+datos_expuestos:
+  - {tipo: cuenta_bancaria, respaldo: [f1.c1, f3.c1]}
+  - {tipo: movimientos_financieros, respaldo: [f1.c1, f3.c1]}
+afectados: []
+vector: {tipo: acceso_no_autorizado, respaldo: [f1.c1]}
+verificacion:
+  estado: confirmado_entidad
+  fecha: 2027-01-01
+  respaldo: [f1.c1]
+respuesta_entidad:
+  comunicado_publico: {valor: hecho, respaldo: [f1.c1]}
+  aviso_directo_afectados: {valor: parcial, respaldo: [f1.c3]}
+  detalle: {valor: parcial, respaldo: [f1.c1]}
+  medidas: {valor: hecho, respaldo: [f1.c2]}
+sanciones:
+  - autoridad: Autoridad Nacional de Protección de Datos Personales
+    fecha: 2020-09-17
+    monto_uit: 40
+    monto_soles: 166000
+    estado: impuesta
+    respaldo: [f3.c2]
+cronologia:
+  - fecha: "2018"
+    hecho: Terceros acceden a datos de un grupo de clientes, según el banco.
+    respaldo: [f1.c1]
+  - fecha: 2018-07-26
+    hecho: El BCP comunica el hecho a la autoridad de datos personales, según esta. Hace una segunda comunicación el 23 de noviembre.
+    respaldo: [f3.c1]
+  - fecha: 2019-12-03
+    hecho: El BCP reconoce el ataque en un comunicado.
+    respaldo: [f1.c1]
+  - fecha: 2019-12-04
+    hecho: El Ministerio de Justicia informa del inicio de un procedimiento sancionador.
+    respaldo: [f2.c1]
+  - fecha: 2020-09-17
+    hecho: La autoridad informa una multa de 40 UIT en primera instancia.
+    respaldo: [f3.c2]
+fuentes:
+  - id: f1
+    fuente: gestion
+    url: https://gestion.pe/tu-dinero/bcp-reconoce-que-se-filtro-informacion-de-clientes-en-un-ataque-cibernetico-de-2018-nndc-noticia/
+    titulo: "BCP reconoce que se filtró información de clientes en un ataque cibernético de 2018"
+    fecha: 2019-12-03
+    nota: No se registra «tarjeta_pago» porque el banco habla solo de números de tarjeta y dice que no se sustrajeron claves.
+    citas:
+      - id: c1
+        texto: "permitió a terceros acceder a datos de identificación personal de un grupo de clientes y, en algunos casos, números de tarjetas, cuentas y saldos"
+        tipo: textual
+        emisor: {rol: entidad, nombre: BCP}
+      - id: c2
+        texto: "la brecha de seguridad que permitió el ataque en 2018 ya fue cerrada"
+        tipo: parafrasis
+        emisor: {rol: entidad, nombre: BCP}
+      - id: c3
+        texto: "se encuentra en proceso de contactar a sus clientes para informarle de la situación"
+        tipo: parafrasis
+        emisor: {rol: entidad, nombre: BCP}
+  - id: f2
+    fuente: minjusdh
+    url: https://www.gob.pe/institucion/minjus/noticias/70447-el-minjusdh-inicia-proceso-administrativo-sancionador-al-bcp
+    titulo: "El MINJUSDH inicia proceso administrativo sancionador al BCP"
+    fecha: 2019-12-04
+    citas:
+      - id: c1
+        texto: "ha iniciado un procedimiento administrativo sancionador a la entidad financiera BCP debido a una presunta violación a su sistema de seguridad"
+        tipo: textual
+        emisor: {rol: autoridad, nombre: Ministerio de Justicia y Derechos Humanos}
+  - id: f3
+    fuente: minjusdh
+    url: https://www.gob.pe/institucion/minjus/noticias/303011-anpd-sanciona-a-entidad-bancaria-con-s-166-mil-40-uits-por-no-resguardar-la-confidencialidad-de-los-datos-personales-de-sus-clientes
+    titulo: "ANPD sanciona a entidad bancaria con S/ 166 mil (40 UITs) por no resguardar la confidencialidad de los datos personales de sus clientes"
+    fecha: 2020-09-17
+    citas:
+      - id: c1
+        texto: "El 26 de julio y 23 de noviembre de 2018, el BCP comunicó a la ANPD que sufrió un ataque cibernético en el que terceros accedieron a datos financieros personales de un grupo de clientes referidos a números de tarjetas, cuentas y saldos"
+        tipo: textual
+        emisor: {rol: autoridad, nombre: Autoridad Nacional de Protección de Datos Personales}
+      - id: c2
+        texto: "emitió un pronunciamiento en primera instancia sancionando al Banco de Crédito del Perú S.A. (BCP) con una multa ascendente a S/ 166 000 (40 UITs) por no garantizar la confidencialidad de los datos personales de sus clientes"
+        tipo: textual
+        emisor: {rol: autoridad, nombre: Autoridad Nacional de Protección de Datos Personales}

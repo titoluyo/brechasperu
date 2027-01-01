@@ -1,0 +1,73 @@
+version_esquema: 1
+id: ucv-2025-10-21
+estado_editorial: borrador
+entidad: ucv
+titulo: La Universidad César Vallejo investigó la difusión de datos de alumnos y docentes
+resumen: >-
+  Cutivalú, que cita a Noticias Trujillo, informó el 21 de octubre de 2025 que un grupo publicó en Telegram
+  información de la Universidad César Vallejo: nombres, códigos de estudiante, documentos y fotografías.
+  Personal de la universidad dijo a ese medio que el caso estaba bajo investigación y que no se había
+  confirmado impacto en los sistemas críticos. Infobae recogió en noviembre la declaración del atacante de
+  que el acceso le tomó una hora.
+fechas:
+  publicacion: 2025-10-21
+  incidente: null
+  deteccion: null
+  aviso_publico: null
+  aviso_afectados: null
+  aviso_anpd: null
+datos_expuestos:
+  - {tipo: nombre, respaldo: [f1.c1]}
+  - {tipo: laboral_educativo, respaldo: [f1.c1]}
+  - {tipo: fotografia, respaldo: [f1.c1]}
+afectados: []
+vector: null
+verificacion:
+  estado: en_verificacion
+  fecha: 2027-01-01
+  falta_confirmar: [entidad, autoridad]
+  proxima_revision: 2027-01-31
+  respaldo: [f1.c1, f1.c2]
+respuesta_entidad:
+  comunicado_publico: {valor: ausente, respaldo: [f1.c2]}
+  medidas: {valor: parcial, respaldo: [f1.c4]}
+cronologia:
+  - fecha: 2025-10-21
+    hecho: Cutivalú informa del caso y de la respuesta de la universidad.
+    respaldo: [f1.c1, f1.c2]
+  - fecha: 2025-11-10
+    hecho: Infobae publica declaraciones del atacante.
+    respaldo: [f2.c1]
+fuentes:
+  - id: f1
+    fuente: cutivalu
+    url: https://www.cutivalu.pe/otra-vez-hackean-base-de-datos-de-la-universidad-cesar-vallejo-y-filtran-informacion-de-miles-de-estudiantes/
+    titulo: "Otra vez: Hackean base de datos de la Universidad César Vallejo y filtran información de miles de estudiantes"
+    fecha: 2025-10-21
+    citas:
+      - id: c1
+        texto: "los atacantes han logrado tener acceso a nombres completos, códigos de estudiantes, documentos internos, fotografías y más información personal de alumnos y docentes de la UCV"
+        tipo: parafrasis
+        emisor: {rol: prensa, nombre: "Noticias Trujillo, citado por Cutivalú"}
+      - id: c2
+        texto: "No hay un comunicado oficial aún, dado que es un caso que se encuentra bajo investigación por parte de nuestro equipo especializado en coordinación con expertos externos."
+        tipo: textual
+        emisor: {rol: entidad, nombre: "Universidad César Vallejo, citada por Cutivalú"}
+      - id: c3
+        texto: "no se ha confirmado ningún impacto sobre los sistemas académicos ni administrativos críticos"
+        tipo: textual
+        emisor: {rol: entidad, nombre: "Universidad César Vallejo, citada por Cutivalú"}
+      - id: c4
+        texto: "se están realizando acciones preventivas de refuerzo en la infraestructura tecnológica"
+        tipo: textual
+        emisor: {rol: entidad, nombre: "Universidad César Vallejo, citada por Cutivalú"}
+  - id: f2
+    fuente: infobae-peru
+    url: https://www.infobae.com/peru/2025/11/10/hacker-vende-datos-de-la-dini-y-la-base-de-denuncias-de-la-pnp-por-hasta-1000-soles-no-me-importa/
+    titulo: "Hacker vende datos de la DINI y la base de denuncias de la PNP por hasta 1.000 soles: “No me importa”"
+    fecha: 2025-11-10
+    citas:
+      - id: c1
+        texto: "Otra intervención reciente tuvo lugar en los servidores de la Universidad César Vallejo (UCV)."
+        tipo: parafrasis
+        emisor: {rol: atacante, nombre: "Atacante entrevistado por Hildebrandt en sus Trece, citado por Infobae"}

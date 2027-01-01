@@ -1,0 +1,70 @@
+version_esquema: 1
+id: mininter-2022-04-29
+estado_editorial: borrador
+entidad: mininter
+titulo: Un grupo de extorsión afirmó tener documentos de la dirección de inteligencia del Mininter
+resumen: >-
+  La República informó el 29 de abril de 2022, con base en un reportaje de Sudaca, que un grupo de extorsión
+  exigía un pago para no divulgar documentos de la Dirección General de Inteligencia del Ministerio del
+  Interior. RPP informó el 15 de mayo que el grupo dijo haber obtenido la información de dos correos de esa
+  dirección, y que en los mensajes aparecían nombres de sus trabajadores y datos de personas a las que se
+  hacía seguimiento. RPP señaló que las entidades involucradas no habían emitido ninguna comunicación.
+fechas:
+  publicacion: 2022-04-29
+  incidente: null
+  deteccion: null
+  aviso_publico: null
+  aviso_afectados: null
+  aviso_anpd: null
+datos_expuestos:
+  - {tipo: nombre, respaldo: [f2.c2]}
+afectados: []
+vector: {tipo: acceso_no_autorizado, respaldo: [f1.c1, f2.c1]}
+verificacion:
+  estado: reportado
+  fecha: 2027-01-01
+  falta_confirmar: [entidad, autoridad]
+  proxima_revision: 2027-01-31
+  respaldo: [f2.c2]
+respuesta_entidad:
+  comunicado_publico: {valor: ausente, respaldo: [f2.c3]}
+cronologia:
+  - fecha: 2022-04-29
+    hecho: La República informa de la exigencia de pago.
+    respaldo: [f1.c1, f1.c2]
+  - fecha: 2022-05-15
+    hecho: RPP informa del contenido de los correos y de la falta de comunicación de las entidades.
+    respaldo: [f2.c2, f2.c3]
+fuentes:
+  - id: f1
+    fuente: la-republica
+    url: https://larepublica.pe/politica/2022/04/29/hackers-rusos-exigen-pago-millonario-al-ministerio-del-interior-ministerio-del-interior-pedro-castillo-mdga
+    titulo: "Hackers rusos exigen pago millonario al Ministerio del Interior"
+    fecha: 2022-04-29
+    citas:
+      - id: c1
+        texto: "Los cibercriminales afirman haber accedido a los sistemas de la Dirección General de Inteligencia (Digimin) del Ministerio del Interior"
+        tipo: parafrasis
+        emisor: {rol: atacante, nombre: "Grupo de extorsión, citado por La República"}
+      - id: c2
+        texto: "exige un pago millonario al Gobierno peruano a cambio de no divulgar información sensible"
+        tipo: parafrasis
+        emisor: {rol: atacante, nombre: "Grupo de extorsión, citado por La República"}
+  - id: f2
+    fuente: rpp
+    url: https://rpp.pe/tecnologia/mas-tecnologia/hackers-rusos-atacan-al-servicio-de-inteligencia-peruano-y-exigen-millonaria-recompensa-noticia-1405437
+    titulo: "Hackers rusos atacan al servicio de inteligencia peruano y exigen millonaria recompensa"
+    fecha: 2022-05-15
+    citas:
+      - id: c1
+        texto: "la información fue obtenida solo al atacar 2 correos de la DIGIMIN, los cuales marcaron los más de 300 mensajes bajo la etiqueta “secreto”"
+        tipo: parafrasis
+        emisor: {rol: atacante, nombre: "Grupo de extorsión, citado por RPP"}
+      - id: c2
+        texto: "en los correos se revelan los nombres de trabajadores de la propia DIGIMIN, así como los datos privados de las personas a seguir"
+        tipo: textual
+        emisor: {rol: prensa, nombre: RPP}
+      - id: c3
+        texto: "No ha habido ninguna comunicación por parte de las entidades involucradas."
+        tipo: textual
+        emisor: {rol: prensa, nombre: RPP}

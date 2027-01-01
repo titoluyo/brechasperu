@@ -1,0 +1,84 @@
+version_esquema: 1
+id: interseguro-2026-10-11
+estado_editorial: borrador
+entidad: interseguro
+titulo: Interseguro informó un acceso no autorizado a datos de clientes
+resumen: >-
+  Interseguro informó que el 7 de octubre de 2026 detectó un acceso no autorizado a sus sistemas y que avisó
+  a los clientes cuyos datos pudieron verse comprometidos y a las autoridades. Según Infobae, los clientes
+  recibieron el correo el domingo 11. La empresa precisó que eran principalmente datos de identificación, de
+  contacto y números de póliza, y que no podía decir aún cuántos clientes ni desde cuándo. Un grupo de
+  extorsión afirmó tener 2,5 terabytes, con DNI y datos financieros; la empresa no comentó esa afirmación.
+fechas:
+  publicacion: 2026-10-11
+  incidente: null
+  deteccion: 2026-10-07
+  aviso_publico: 2026-10-13
+  aviso_afectados: 2026-10-11
+  aviso_anpd: null
+datos_expuestos:
+  - {tipo: perfil, respaldo: [f1.c2]}
+  - {tipo: dni, respaldo: [f2.c2]}
+afectados: []
+vector: {tipo: acceso_no_autorizado, respaldo: [f1.c1]}
+verificacion:
+  estado: confirmado_entidad
+  fecha: 2027-01-01
+  respaldo: [f1.c1, f1.c2]
+respuesta_entidad:
+  comunicado_publico: {valor: hecho, respaldo: [f1.c1]}
+  aviso_directo_afectados: {valor: hecho, respaldo: [f1.c3]}
+  detalle: {valor: parcial, respaldo: [f1.c2, f1.c5]}
+  medidas: {valor: hecho, respaldo: [f1.c4]}
+cronologia:
+  - fecha: 2026-10-07
+    hecho: Interseguro detecta el acceso no autorizado, según su comunicado.
+    respaldo: [f1.c1]
+  - fecha: 2026-10-11
+    hecho: Clientes reciben un correo de la empresa, según Infobae.
+    respaldo: [f2.c1]
+  - fecha: 2026-10-13
+    hecho: Interseguro comparte un comunicado con El Comercio.
+    respaldo: [f1.c1, f1.c2]
+fuentes:
+  - id: f1
+    fuente: el-comercio
+    url: https://elcomercio.pe/economia/interseguro-reporta-acceso-no-autorizado-a-sus-sistemas-y-notifica-a-clientes-por-posible-filtracion-de-datos-ultimas-noticia/
+    titulo: "Interseguro sobre incidente de ciberseguridad: “El 7 de octubre detectamos el acceso no autorizado del ciberdelincuente”"
+    fecha: 2026-10-13
+    nota: La empresa no enumera los datos «de identificación» ni «de contacto»; por eso se registran como otros datos de perfil.
+    citas:
+      - id: c1
+        texto: "el 7 de octubre detectó que un ciberdelincuente accedió de manera indebida a información almacenada en sus sistemas"
+        tipo: parafrasis
+        emisor: {rol: entidad, nombre: Interseguro}
+      - id: c2
+        texto: "la información involucrada corresponde principalmente a datos de identificación, datos de contacto y números de póliza"
+        tipo: parafrasis
+        emisor: {rol: entidad, nombre: Interseguro}
+      - id: c3
+        texto: "informó a las autoridades competentes y notificó a los clientes cuyos datos pudieron verse comprometidos"
+        tipo: parafrasis
+        emisor: {rol: entidad, nombre: Interseguro}
+      - id: c4
+        texto: "el bloqueo de los accesos comprometidos, la renovación masiva de credenciales y llaves de seguridad, y el fortalecimiento de los controles de protección de su infraestructura tecnológica"
+        tipo: parafrasis
+        emisor: {rol: entidad, nombre: Interseguro}
+      - id: c5
+        texto: "aún no puede precisar la cantidad de clientes afectados o cómo se produjo el fallo"
+        tipo: parafrasis
+        emisor: {rol: entidad, nombre: Interseguro}
+  - id: f2
+    fuente: infobae-peru
+    url: https://www.infobae.com/peru/2026/10/13/interseguro-enfrenta-una-alerta-por-presunta-filtracion-de-datos-reportan-dni-informacion-financiera-y-archivos-internos-en-la-dark-web/
+    titulo: "Interseguro enfrenta una alerta por presunta filtración de datos: reportan DNI, información financiera y archivos internos en la dark web"
+    fecha: 2026-10-13
+    citas:
+      - id: c1
+        texto: "varios usuarios reportaran la recepción de un correo electrónico atribuido a Interseguro el domingo previo al reporte"
+        tipo: textual
+        emisor: {rol: prensa, nombre: Infobae}
+      - id: c2
+        texto: "También se señala la posible presencia de documentos nacionales de identidad (DNI), información relacionada con el Seguro Obligatorio de Accidentes de Tránsito (SOAT) y datos financieros."
+        tipo: parafrasis
+        emisor: {rol: atacante, nombre: "Grupo de extorsión, citado por Infobae"}

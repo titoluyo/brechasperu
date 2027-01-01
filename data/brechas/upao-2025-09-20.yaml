@@ -1,0 +1,67 @@
+version_esquema: 1
+id: upao-2025-09-20
+estado_editorial: borrador
+entidad: upao
+titulo: Se filtraron más de 27 mil fotos de alumnos y docentes de la UPAO
+resumen: >-
+  Medios regionales informaron el 20 de setiembre de 2025 de la difusión de fotografías de estudiantes,
+  exalumnos y docentes de la Universidad Privada Antenor Orrego, de Trujillo. Infobae informó que eran más
+  de 27 mil y que podían provenir del campus virtual. La universidad comunicó de manera interna que no se
+  comprometieron otros datos personales distintos a las imágenes. Al publicar Infobae, no había un
+  pronunciamiento en sus canales públicos.
+fechas:
+  publicacion: 2025-09-20
+  incidente: null
+  deteccion: null
+  aviso_publico: null
+  aviso_afectados: null
+  aviso_anpd: null
+datos_expuestos:
+  - {tipo: fotografia, respaldo: [f1.c1, f1.c2]}
+afectados:
+  - {cifra: 27000, unidad: registros, precision: minimo, respaldo: [f1.c2]}
+vector: null
+verificacion:
+  estado: confirmado_entidad
+  fecha: 2027-01-01
+  respaldo: [f1.c1]
+respuesta_entidad:
+  comunicado_publico: {valor: ausente, respaldo: [f1.c3]}
+  aviso_directo_afectados: {valor: parcial, respaldo: [f1.c1]}
+  detalle: {valor: parcial, respaldo: [f1.c1]}
+cronologia:
+  - fecha: 2025-09-20
+    hecho: Noticias Trujillo informa del caso, según Cutivalú.
+    respaldo: [f2.c1]
+  - fecha: 2025-09-23
+    hecho: Infobae informa de la comunicación interna de la universidad.
+    respaldo: [f1.c1, f1.c3]
+fuentes:
+  - id: f1
+    fuente: infobae-peru
+    url: https://www.infobae.com/peru/2025/09/23/hackean-a-la-upao-trujillo-filtran-mas-de-27-mil-fotos-de-alumnos-y-docentes/
+    titulo: "Hackean a la UPAO Trujillo: filtran más de 27 mil fotos de alumnos y docentes"
+    fecha: 2025-09-23
+    citas:
+      - id: c1
+        texto: "no se vieron comprometidos otros datos personales distintos a las imágenes"
+        tipo: textual
+        emisor: {rol: entidad, nombre: "UPAO, en comunicación interna citada por Infobae"}
+      - id: c2
+        texto: "la filtración de más de 27 mil fotografías de estudiantes, exalumnos y docentes en foros de internet"
+        tipo: textual
+        emisor: {rol: prensa, nombre: Infobae}
+      - id: c3
+        texto: "Hasta el momento no se ha publicado un pronunciamiento oficial en los canales públicos de la universidad"
+        tipo: textual
+        emisor: {rol: prensa, nombre: Infobae}
+  - id: f2
+    fuente: cutivalu
+    url: https://www.cutivalu.pe/otra-vez-hackean-base-de-datos-de-la-universidad-cesar-vallejo-y-filtran-informacion-de-miles-de-estudiantes/
+    titulo: "Otra vez: Hackean base de datos de la Universidad César Vallejo y filtran información de miles de estudiantes"
+    fecha: 2025-10-21
+    citas:
+      - id: c1
+        texto: "El pasado 20 de septiembre, la Unidad de Investigación de Noticias Trujillo reportó el hackeo a la Universidad Privada Antenor Orrego"
+        tipo: parafrasis
+        emisor: {rol: prensa, nombre: "Noticias Trujillo, citado por Cutivalú"}

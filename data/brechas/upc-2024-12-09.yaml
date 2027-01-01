@@ -1,0 +1,84 @@
+version_esquema: 1
+id: upc-2024-12-09
+estado_editorial: borrador
+entidad: upc
+titulo: La UPC investigó la difusión de datos de estudiantes en un foro
+resumen: >-
+  El 9 de diciembre de 2024 un usuario de un foro afirmó haber filtrado 25 gigabytes de información de la
+  Universidad Peruana de Ciencias Aplicadas: nombres, códigos, correos, teléfonos y fotos de estudiantes. La
+  universidad comunicó el día 10 que investigaba lo sucedido. Según Infobae, el día 13 informó que aplicaría
+  correcciones para prevenir nuevos accesos no autorizados. No se conoce una cifra de personas afectadas.
+fechas:
+  publicacion: 2024-12-09
+  incidente: null
+  deteccion: null
+  aviso_publico: 2024-12-10
+  aviso_afectados: null
+  aviso_anpd: null
+datos_expuestos:
+  - {tipo: nombre, respaldo: [f2.c1]}
+  - {tipo: laboral_educativo, respaldo: [f2.c1]}
+  - {tipo: correo, respaldo: [f2.c1]}
+  - {tipo: telefono, respaldo: [f2.c1]}
+  - {tipo: fotografia, respaldo: [f2.c1]}
+afectados: []
+vector: {tipo: acceso_no_autorizado, respaldo: [f3.c1]}
+verificacion:
+  estado: confirmado_entidad
+  fecha: 2027-01-01
+  respaldo: [f3.c1]
+respuesta_entidad:
+  comunicado_publico: {valor: hecho, respaldo: [f1.c2]}
+  medidas: {valor: hecho, respaldo: [f3.c1]}
+  seguimiento: {valor: hecho, respaldo: [f3.c1]}
+cronologia:
+  - fecha: 2024-12-09
+    hecho: Un usuario de un foro publica la información.
+    respaldo: [f1.c1]
+  - fecha: 2024-12-10
+    hecho: La universidad comunica que investiga el caso.
+    respaldo: [f1.c2]
+  - fecha: 2024-12-13
+    hecho: La universidad actualiza su comunicado, según Infobae.
+    respaldo: [f3.c1]
+fuentes:
+  - id: f1
+    fuente: infobae-peru
+    url: https://www.infobae.com/peru/2024/12/11/nombres-fotos-y-codigos-hacker-habria-filtrado-25gb-de-datos-sensibles-de-la-upc/
+    titulo: "Nombres, fotos y códigos: Hacker habría filtrado 25gb de datos sensibles de la UPC"
+    fecha: 2024-12-11
+    citas:
+      - id: c1
+        texto: "afirmó haber filtrado 25 gigabytes de información sensible perteneciente a la Universidad Peruana de Ciencias Aplicadas (UPC) en BreachForums"
+        tipo: parafrasis
+        emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Infobae"}
+      - id: c2
+        texto: "confirmó estar al tanto de los comentarios sobre la presunta filtración y señaló que ha tomado acciones inmediatas para investigar lo sucedido"
+        tipo: parafrasis
+        emisor: {rol: entidad, nombre: UPC}
+  - id: f2
+    fuente: el-comercio
+    url: https://elcomercio.pe/lima/sucesos/filtracion-de-datos-en-upc-continua-la-fuga-de-informacion-privada-en-el-peru-hackers-universidad-peruana-de-ciencias-aplicadas-breachforums-exkase20-hackeo-noticia/
+    titulo: "Filtración de datos de la UPC: continúa la fuga de información privada en el Perú"
+    fecha: 2024-12-11
+    nota: La página muestra la fecha de la última actualización; aquí va la de primera publicación, tomada de sus metadatos.
+    citas:
+      - id: c1
+        texto: "nombres completos, códigos de estudiantes, direcciones de correo electrónico personales y de la universidad, números de teléfono personales, fotos de estudiantes (incluyendo del carne universitario)"
+        tipo: parafrasis
+        emisor: {rol: atacante, nombre: "Usuario de un foro, citado por El Comercio"}
+  - id: f3
+    fuente: infobae-peru
+    url: https://www.infobae.com/peru/2024/12/14/upc-confirmo-hackeo-y-filtracion-de-datos-de-estudiantes-tras-ataque-cibernetico/
+    titulo: "UPC confirmó hackeo y filtración de datos de estudiantes tras ataque cibernético"
+    fecha: 2024-12-14
+    nota: El titular dice que la UPC confirmó la filtración. El comunicado citado habla de prevenir «nuevos accesos no autorizados»; no precisa qué datos salieron.
+    citas:
+      - id: c1
+        texto: "tras el ataque, se aplicarán protocolos correctivos que han demostrado ser efectivos para prevenir nuevos accesos no autorizados"
+        tipo: parafrasis
+        emisor: {rol: entidad, nombre: UPC}
+      - id: c2
+        texto: "mantendremos a la comunidad informada a través de nuestros canales oficiales"
+        tipo: textual
+        emisor: {rol: entidad, nombre: UPC}

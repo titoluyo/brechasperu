@@ -1,0 +1,69 @@
+version_esquema: 1
+id: cineplanet-2025-09-26
+estado_editorial: borrador
+entidad: cineplanet
+titulo: Cineplanet negó una filtración de datos de dos millones de clientes anunciada en un foro
+resumen: >-
+  Un usuario de un foro afirmó en setiembre de 2025 haber filtrado datos de más de dos millones de clientes
+  de Cineplanet, entre ellos tarjetas con código de seguridad. La empresa comunicó que su base de datos no
+  fue vulnerada, según su auditoría, y que no almacena el número completo, el código ni la fecha de
+  expiración de las tarjetas.
+fechas:
+  publicacion: 2025-09-26
+  incidente: null
+  deteccion: null
+  aviso_publico: null
+  aviso_afectados: null
+  aviso_anpd: null
+datos_expuestos:
+  - {tipo: nombre, respaldo: [f1.c2]}
+  - {tipo: dni, respaldo: [f1.c2]}
+  - {tipo: correo, respaldo: [f1.c2]}
+  - {tipo: tarjeta_pago, respaldo: [f1.c2]}
+afectados:
+  - {cifra: 2000000, unidad: personas, precision: minimo, respaldo: [f1.c1]}
+vector: null
+verificacion:
+  estado: desmentido
+  fecha: 2027-01-01
+  falta_confirmar: [autoridad]
+  respaldo: [f2.c1]
+respuesta_entidad:
+  comunicado_publico: {valor: hecho, respaldo: [f2.c1]}
+  detalle: {valor: parcial, respaldo: [f2.c2]}
+cronologia:
+  - fecha: 2025-09-26
+    hecho: Infobae informa de la publicación en el foro.
+    respaldo: [f1.c1]
+  - fecha: 2025-09-27
+    hecho: Infobae publica el comunicado de la empresa.
+    respaldo: [f2.c1]
+fuentes:
+  - id: f1
+    fuente: infobae-peru
+    url: https://www.infobae.com/peru/2025/09/26/hackean-a-cineplanet-y-filtran-datos-en-la-dark-web-dos-millones-de-dnis-correos-y-tarjetas-en-riesgo/
+    titulo: "Hackean a Cineplanet y filtran datos en la dark web: dos millones de DNIs, correos y tarjetas en riesgo"
+    fecha: 2025-09-26
+    citas:
+      - id: c1
+        texto: "asegura haber filtrado una base de datos con información de más de 2 millones de clientes de la empresa Cineplanet en Perú"
+        tipo: parafrasis
+        emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Infobae"}
+      - id: c2
+        texto: "los archivos contendrían nombres completos, números de DNI, direcciones de correo electrónico y datos de tarjetas bancarias con CVV"
+        tipo: parafrasis
+        emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Infobae"}
+  - id: f2
+    fuente: infobae-peru
+    url: https://www.infobae.com/peru/2025/09/27/cineplanet-sobre-filtracion-de-datos-la-base-de-datos-no-ha-sido-vulnerada/
+    titulo: "Cineplanet sobre filtración de información: “La base de datos no ha sido vulnerada”"
+    fecha: 2025-09-27
+    citas:
+      - id: c1
+        texto: "podemos asegurar que la base de datos de Cineplanet no ha sido vulnerada, según nuestra auditoría de seguridad de datos"
+        tipo: textual
+        emisor: {rol: entidad, nombre: Cineplanet}
+      - id: c2
+        texto: "no almacena datos sensibles de tarjetas como: número completo, CVV, fecha de expiración"
+        tipo: textual
+        emisor: {rol: entidad, nombre: Cineplanet}

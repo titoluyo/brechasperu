@@ -1,0 +1,86 @@
+version_esquema: 1
+id: municipalidad-miraflores-2023-05-04
+estado_editorial: borrador
+entidad: municipalidad-miraflores
+titulo: Un enlace del portal de Miraflores permitía ver datos de usuarios; la autoridad sancionó al municipio
+resumen: >-
+  En mayo de 2023 La Encerrona reveló que un enlace público de la plataforma de trámites de la Municipalidad
+  de Miraflores permitía ver los datos registrados por sus usuarios. El Comercio informó que la Autoridad
+  Nacional de Protección de Datos Personales abrió una investigación el 4 de mayo. Según La República, el
+  enlace mostraba celulares y contraseñas. En agosto de 2025 Infobae, que cita a La Encerrona, informó una
+  sanción de más de 44 UIT y el rechazo de los recursos del municipio. Las fuentes citadas no precisan
+  cuántas personas fueron afectadas.
+fechas:
+  publicacion: 2023-05-04
+  incidente: null
+  deteccion: null
+  aviso_publico: null
+  aviso_afectados: null
+  aviso_anpd: null
+datos_expuestos:
+  - {tipo: telefono, respaldo: [f2.c1]}
+  - {tipo: contrasena, respaldo: [f2.c1]}
+afectados: []
+vector: {tipo: exposicion_accidental, respaldo: [f1.c1]}
+verificacion:
+  estado: confirmado_autoridad
+  fecha: 2027-01-01
+  respaldo: [f1.c3]
+sanciones:
+  - autoridad: Autoridad Nacional de Protección de Datos Personales
+    fecha: 2025-08-19
+    monto_uit: 44
+    estado: impuesta
+    respaldo: [f3.c1]
+cronologia:
+  - fecha: 2023-05-04
+    hecho: La autoridad de datos personales inicia una investigación tras la denuncia periodística.
+    respaldo: [f1.c2]
+  - fecha: 2025-08-19
+    hecho: La autoridad sanciona al municipio con más de 44 UIT, según La Encerrona, citada por Infobae.
+    respaldo: [f3.c1]
+fuentes:
+  - id: f1
+    fuente: el-comercio
+    url: https://elcomercio.pe/lima/miraflores-segunda-filtracion-masiva-de-datos-en-miraflores-datos-personales-de-mas-de-82-mil-vecinos-esta-en-riesgo-filtracion-de-datos-ciberseguridad-noticia/
+    titulo: "Segunda filtración masiva en Miraflores: Datos de 82 mil vecinos están expuestos"
+    fecha: 2024-10-12
+    nota: La página muestra la fecha de la última actualización; aquí va la de primera publicación, tomada de sus metadatos.
+    citas:
+      - id: c1
+        texto: "la falla detectada permitía ver los datos registrados por todos los usuarios en esta plataforma digital a través de un hipervínculo y un código"
+        tipo: textual
+        emisor: {rol: prensa, nombre: El Comercio}
+      - id: c2
+        texto: "inició una investigación en relación a esta denuncia el 4 de mayo del 2023"
+        tipo: parafrasis
+        emisor: {rol: autoridad, nombre: "Autoridad Nacional de Protección de Datos Personales, citada por El Comercio"}
+      - id: c3
+        texto: "no se cumplió con el deber de confidencialidad ni con implementar medidas de seguridad para el tratamiento de los datos"
+        tipo: parafrasis
+        emisor: {rol: autoridad, nombre: "Autoridad Nacional de Protección de Datos Personales, citada por El Comercio"}
+  - id: f2
+    fuente: la-republica
+    url: https://larepublica.pe/sociedad/2026/02/10/reportan-que-municipalidad-de-miraflores-expuso-datos-personales-de-vecinos-en-la-web-comuna-anuncio-proceso-de-esclarecimiento-113690
+    titulo: "Reportan que Municipalidad de Miraflores expuso datos personales de vecinos en la web: comuna anunció proceso de esclarecimiento"
+    fecha: 2026-02-10
+    citas:
+      - id: c1
+        texto: "detectó un primer enlace en su página web que revelaba información como números de celular y contraseñas de correos electrónicos"
+        tipo: parafrasis
+        emisor: {rol: prensa, nombre: "La Encerrona, citada por La República"}
+  - id: f3
+    fuente: infobae-peru
+    url: https://www.infobae.com/peru/2025/08/20/hackean-otra-vez-a-la-municipalidad-de-miraflores-el-mismo-dia-que-fue-sancionada-por-filtracion-de-datos-del-2023/
+    titulo: "Hackean otra vez a la Municipalidad de Miraflores el mismo día que fue sancionada por filtración de datos del 2023"
+    fecha: 2025-08-20
+    nota: Se registra 44 UIT; la nota dice «más de 44». Falta ubicar la resolución para fijar el monto y si quedó firme.
+    citas:
+      - id: c1
+        texto: "la Autoridad Nacional de Protección de Datos Personales la sancionaba con más de 44 UIT de multa por el hackeo ocurrido en 2023, según lo revelado por La Encerrona"
+        tipo: parafrasis
+        emisor: {rol: autoridad, nombre: "Autoridad Nacional de Protección de Datos Personales, citada por Infobae"}
+      - id: c2
+        texto: "Los recursos de reconsideración y apelación presentados por la municipalidad fueron rechazados"
+        tipo: parafrasis
+        emisor: {rol: prensa, nombre: Infobae}
