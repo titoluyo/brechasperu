@@ -1,15 +1,13 @@
 name: Evaluación del extractor
 
-# Cuesta unos centavos de la API: corre solo si cambia el extractor. Ver docs/extractor.md.
-# No corre en pull requests: los que vienen de un fork no reciben el secreto.
+# Cuesta unos 11 centavos por cada 24 notas, así que solo se lanza a mano. Hay que correrla antes de
+# aceptar un cambio de instrucciones o de modelo. Ver docs/extractor.md.
 on:
-  push:
-    paths:
-      - monitor/extraer.py
-      - monitor/texto.py
-      - monitor/evaluar_extraccion.py
-      - .github/workflows/extraccion.yml
   workflow_dispatch:
+    inputs:
+      maximo: {description: "Notas", default: "24"}
+      desde: {description: "Saltar las primeras (24 para usar solo las reservadas)", default: "0"}
+      tope: {description: "Tope en USD", default: "0.15"}
 
 permissions:
   contents: read
@@ -32,6 +30,9 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-dev.txt
       - run: pip install -r requirements-dev.txt
-      - run: python monitor/evaluar_extraccion.py --tope 0.14
+      - run: python monitor/evaluar_extraccion.py --maximo "$MAXIMO" --desde "$DESDE" --tope "$TOPE"
         env:
+          MAXIMO: ${{ inputs.maximo }}
+          DESDE: ${{ inputs.desde }}
+          TOPE: ${{ inputs.tope }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

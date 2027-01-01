@@ -23,6 +23,7 @@ El modelo propone los casos, las citas y los datos. El código decide qué queda
 |---|---|
 | La cita está en la nota, palabra por palabra. Solo se toleran diferencias de comillas, guiones, espacios y mayúsculas | Se quita la cita y todo dato que dependía solo de ella |
 | La cifra aparece en su cita, también como «18,5 millones» o «un millón y medio» | Se quita la cifra |
+| `tarjeta_pago` solo si la cita nombra el CVV o el vencimiento; el número de tarjeta solo no permite pagar | Se quita el tipo |
 | La fecha existe y no es posterior a la nota | Se quita la fecha |
 | No hay correos, DNI, celulares, cuentas ni enlaces `.onion` | En una cita, se quita. En texto del modelo, se descarta el caso entero |
 | El borrador cumple el esquema y las reglas de `scripts/validar.py` | Queda en `revisar` |
@@ -49,7 +50,7 @@ Quedan en la tabla `extracciones`:
 
 ## Gasto
 
-Abre 15 notas por corrida y 40 por día como máximo, y cada nota una sola vez.
+Abre 15 notas por corrida y 40 por día como máximo, y cada nota una sola vez. Con Haiku cuesta cerca de medio centavo de dólar por nota, la mayor parte en razonamiento: 20 centavos al día si se llegara al tope.
 
 ## Cómo se mide
 
@@ -61,7 +62,24 @@ Abre 15 notas por corrida y 40 por día como máximo, y cada nota una sola vez.
 | Citas | 90 % | Citas del modelo que están de verdad en la nota |
 | Válidos | 80 % | Casos cuyo borrador pasa todas las reglas |
 
-También informa tipos de dato, cifras, posturas y estado, sin mínimo por ahora. Una diferencia no siempre es un error: la ficha se escribió con varias notas y a veces deja fuera algo que una de ellas sí dice.
+Los aprobó el responsable del proyecto el 1 de enero de 2027. También informa tipos de dato, cifras, posturas y estado, sin mínimo por ahora. El estado se compara con el que dan las citas de la ficha en esa misma nota, porque el de la ficha puede venir de otra fuente. Una diferencia no siempre es un error: la ficha se escribió con varias notas y a veces deja fuera algo que una de ellas sí dice.
+
+El flujo `Evaluación del extractor` se lanza a mano desde Actions. Hay que correrlo antes de aceptar un cambio de instrucciones o de modelo.
+
+### Resultados
+
+Con Haiku, sobre las mismas 24 notas. Las otras 15 del registro están reservadas: las instrucciones se ajustaron mirando estas 24, así que el segundo resultado es optimista.
+
+| Fecha | Cambio | Casos | Citas | Válidos | Tipos | Cifras | Estado | Costo |
+|---|---|---|---|---|---|---|---|---|
+| 2027-01-01 | [Primera versión](https://github.com/titoluyo/brechasperu/actions/runs/53186665421) | 15 de 24 | 175 de 175 | 30 de 30 | 27 de 46 | 8 de 12 | no comparable | 0,10 USD |
+| 2027-01-01 | [De quién es el caso, qué no confirma una autoridad, más espacio para responder](https://github.com/titoluyo/brechasperu/actions/runs/53187439182) | 22 de 24 | 217 de 219 | 49 de 49 | 42 de 46 | 11 de 12 | 16 de 22 | 0,11 USD |
+
+- Parte de la mejora es del medidor: en la primera corrida no reconocía «Movistar» ni «Policía Nacional». Con esa corrección habrían sido 17 de 24.
+- Las dos citas rechazadas eran la misma y estaba bien copiada: la página cierra las comillas con «″». Ya se reconoce.
+- En BCP 2019 tomó «números de tarjetas» por tarjetas que permiten pagar. De ahí la regla del CVV.
+- En Minsa 2022 da por confirmado por una autoridad un aviso sobre una venta en un foro. Es el error que más debe vigilar quien revisa.
+- Estos dos últimos arreglos, las comillas y las tarjetas, son posteriores y aún no se han medido con el modelo.
 
 ## Límites conocidos
 

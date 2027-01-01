@@ -38,6 +38,8 @@ MAX_INTENTOS = 5
 MIN_TEXTO = 400  # con menos, la página no trajo la nota
 MAX_TEXTO = 60_000
 MAX_CITA = 500
+# El número solo no permite pagar, y este tipo lleva el riesgo al máximo: la cita debe nombrar lo que falta.
+PERMITE_PAGAR = re.compile(r"\b(?:cvv2?|cvc)\b|c[óo]digos? de (?:seguridad|verificaci[óo]n)|vencimiento|expiraci[óo]n|caducidad", re.I)
 PDF = re.compile(r'https://cdn\.www\.gob\.pe/[^"\'<>\s?]+\.pdf')
 
 
@@ -91,7 +93,8 @@ nota. Si alguien usó el acceso que una organización tenía a la base de otra, 
 la dueña de la base.
 - datos_expuestos: {_lista(TIPOS)}. Solo los que la nota menciona. No deduzcas uno de otro. perfil es \
 cualquier dato de la persona sin término propio: género, familiares, número de póliza, código de estudiante. Usa \
-datos_menores además de los otros si son de alumnos de un colegio o de otros menores.
+datos_menores además de los otros si son de alumnos de un colegio o de otros menores. \
+tarjeta_pago solo si la nota habla del CVV o de la fecha de vencimiento; el número de tarjeta solo es cuenta_bancaria.
 - afectados: cada cifra de personas o de registros, aunque se contradigan. «Registros», archivos o cuentas son \
 registros. precision: minimo para «más de», maximo para «hasta», aproximada o exacta.
 - vector: cómo ocurrió, si la nota lo dice. {_lista(VECTORES)}; desconocido si no lo dice.
@@ -262,6 +265,9 @@ def revisar(caso: dict, texto: str, publicada: date) -> tuple[dict, list[str]]:
         if any(d["tipo"] == y["tipo"] for y in limpio["datos_expuestos"]):
             continue
         if x := con_respaldo(f"dato {d['tipo']}", d):
+            if d["tipo"] == "tarjeta_pago" and not any(PERMITE_PAGAR.search(citas[i]["texto"]) for i in x["respaldo"]):
+                quitado.append("tarjeta_pago sin CVV ni vencimiento en su cita")
+                continue
             limpio["datos_expuestos"].append(x)
     limpio["afectados"] = []
     for a in caso["afectados"]:

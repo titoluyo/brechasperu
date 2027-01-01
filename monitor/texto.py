@@ -12,7 +12,7 @@ BLOQUES = {"p", "h1", "h2", "h3", "h4", "li", "blockquote", "td", "div", "sectio
 OMITIR = {"script", "style", "noscript", "nav", "header", "footer", "aside", "form", "button", "svg", "iframe", "template", "select"}
 VACIOS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 MIN_PARRAFO = 40  # menos que esto suele ser un botón, un crédito o un enlace
-COMILLAS = str.maketrans({"“": '"', "”": '"', "„": '"', "«": '"', "»": '"', "‘": "'", "’": "'", "´": "'", "`": "'",
+COMILLAS = str.maketrans({"“": '"', "”": '"', "„": '"', "«": '"', "»": '"', "‘": "'", "’": "'", "´": "'", "`": "'", "′": "'", "″": '"',
                           "–": "-", "—": "-", "‑": "-", "…": "...", "\u00ad": "", "\u200b": "", "\ufeff": ""})
 
 
@@ -97,7 +97,7 @@ def de_html(cuerpo: bytes) -> str:
 
 def plano(t: str) -> str:
     """Para comparar: sin diferencias de comillas, guiones, espacios ni mayúsculas. Las tildes y las cifras sí cuentan."""
-    return " ".join(unicodedata.normalize("NFC", unicodedata.normalize("NFKC", t).translate(COMILLAS)).casefold().split())
+    return " ".join(unicodedata.normalize("NFKC", t.translate(COMILLAS)).casefold().split())
 
 
 def contiene(texto: str, cita: str) -> bool:

@@ -101,6 +101,10 @@ def test_lee_cifras(texto, cifra):
     assert cifra in tx.cifras(texto)
 
 
+def test_una_cita_tolera_comillas_hechas_con_primas():
+    assert tx.contiene("El usuario “Equis20″ afirma tener 1′810.084 datos", 'El usuario "Equis20" afirma tener 1\'810.084 datos')
+
+
 def test_las_cifras_del_registro_se_leen_de_sus_citas():
     for b in ee.cargar("brechas"):
         citas = {f"{f['id']}.{c['id']}": c["texto"] for f in b["fuentes"] for c in f["citas"]}
@@ -157,6 +161,22 @@ def test_una_cita_inventada_con_dato_personal_tampoco():
     c = caso()
     c["citas"][1]["texto"] = "el DNI 45678912 estaba a la venta"
     assert "45678912" not in json.dumps(sacar(c))
+
+
+def test_un_numero_de_tarjeta_no_es_una_tarjeta_que_permite_pagar():
+    def tipos(texto):
+        c = caso(datos_expuestos=[{"tipo": "tarjeta_pago", "respaldo": ["a"]}])
+        c["citas"][0]["texto"] = texto
+        return [d["tipo"] for d in sacar(c, texto=TEXTO + "\n" + texto)["casos"][0]["ficha"]["datos_expuestos"]]
+    assert tipos("se vieron números de tarjetas, cuentas y saldos") == []
+    assert tipos("se vieron tarjetas bancarias con CVV") == ["tarjeta_pago"]
+
+
+def test_el_registro_cumple_la_regla_de_las_tarjetas():
+    for b in ee.cargar("brechas"):
+        citas = {f"{f['id']}.{c['id']}": c["texto"] for f in b["fuentes"] for c in f["citas"]}
+        for d in b["datos_expuestos"]:
+            assert d["tipo"] != "tarjeta_pago" or any(ex.PERMITE_PAGAR.search(citas[r]) for r in d["respaldo"]), b["id"]
 
 
 def test_fechas_imposibles_o_posteriores_a_la_nota_se_quitan():
