@@ -278,11 +278,11 @@ Formato: **ID — nombre** · depende de · entregable · terminado cuando.
 
 - **B-1 — Inventario de fuentes.** *(Hecho: 31 automáticas y 7 manuales.)* Depende de: F0-1. Entrega: `data/fuentes/*.yaml` con al menos 25 fuentes, método de recolección comprobado y nota sobre términos de uso.
 - **B-2 — Recolector.** *(Hecho: lee las 31 fuentes cada 2 horas o menos, si GitHub no se salta corridas; ver [recolector.md](recolector.md).)* Depende de: B-1. Entrega: adaptadores RSS, sitemap y HTML; deduplicación; almacenamiento en SQLite; respeto de `robots.txt` y límites de frecuencia. Terminado cuando corre programado y es idempotente. Debe cumplir las reglas de [fuentes.md](fuentes.md): corre al menos cada 3 horas y no guarda el texto de las notas en el repositorio.
-- **B-3 — Filtro de relevancia.** *(Hecho; la calidad del modelo la mide B-7, ver [filtro.md](filtro.md).)* Depende de: B-2. Entrega: prefiltro por palabras clave y clasificador LLM con motivo. Las fuentes con `ia: rechaza` usan solo palabras clave y pasan a una persona.
+- **B-3 — Filtro de relevancia.** *(Hecho, ver [filtro.md](filtro.md); su calidad la mide B-7.)* Depende de: B-2. Entrega: prefiltro por palabras clave y clasificador LLM con motivo. Las fuentes con `ia: rechaza` usan solo palabras clave y pasan a una persona.
 - **B-4 — Extractor.** Depende de: B-3, F0-1. Entrega: extracción al esquema con cita por campo y validación.
 - **B-5 — Resolución de entidades y agrupamiento.** Depende de: B-4. Entrega: emparejamiento con entidades existentes y decisión nuevo, novedad o duplicado.
 - **B-6 — Puntuación y generación de PR.** Depende de: B-5, F0-3. Entrega: PR automático con YAML, citas, puntajes y lista de verificación para quien revisa.
-- **B-7 — Evaluación.** *(En curso: falta aprobar las etiquetas y medir el modelo, ver [evaluacion.md](evaluacion.md).)* Depende de: F0-4, B-3. Entrega: conjunto etiquetado, script de métricas, umbral en CI.
+- **B-7 — Evaluación.** *(Hecho, ver [evaluacion.md](evaluacion.md).)* Depende de: F0-4, B-3. Entrega: conjunto etiquetado, script de métricas, umbral en CI.
 - **B-8 — Reputación y retroalimentación.** Depende de: B-6. Entrega: registro de veredictos, cálculo de reputación (5.3), descubrimiento de fuentes, ingreso de avisos de lectores como pistas.
 - **B-9 — Seguimiento de casos.** Depende de: B-5. Entrega: búsqueda dirigida de novedades de casos abiertos y revisiones a 30, 90 y 365 días.
 

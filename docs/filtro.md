@@ -28,7 +28,7 @@ Reglas por fuente:
 - **ANPD:** pasan todas sus notas al modelo. Son unas 20 al año y sus títulos no siempre dicen el asunto.
 - **Atacantes:** tampoco llegan al modelo. De RansomLook, que es mundial, solo queda lo que nombra a Perú, a una entidad del registro o a un dominio `.pe`.
 
-Lo descartado se vuelve a mirar si la nota cambia de título o si cambian las palabras clave. Lo que ya es relevante no se descarta por un cambio de título.
+Lo descartado se vuelve a mirar si la nota cambia de título o si cambian las palabras clave. Lo que ya es relevante no se descarta por un cambio de título. Lo que descartó el modelo no se vuelve a preguntar si solo cambian las instrucciones.
 
 ## La clave del modelo
 
@@ -48,6 +48,6 @@ Además, cada corrida deja un resumen en su página de Actions, con enlaces. Es 
 Se mide con titulares etiquetados, ver [evaluacion.md](evaluacion.md).
 
 - **Palabras clave.** Dejan pasar los 79 titulares relevantes del conjunto. La cifra es optimista: la lista se ajustó con esos mismos titulares; antes del último ajuste perdía 3. El 1 de enero de 2027 pasó cerca del 4 % de las notas recogidas.
-- **Modelo.** Sin medir todavía.
+- **Filtro completo.** El 1 de enero de 2027 dejó pasar 79 de 79 relevantes y descartó 62 de 64 del resto.
 
 Límite conocido: una nota cuyo título y dirección no mencionan el incidente se pierde.

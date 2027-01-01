@@ -19,7 +19,7 @@ python monitor/evaluar.py                # completo; necesita ANTHROPIC_API_KEY 
 
 - **Origen:** 58 vienen del registro, 36 de la primera corrida del filtro y 47 de búsquedas hechas para B-7. Dos son inventados y traen una orden para el modelo, para comprobar que no la obedece.
 - **Fuentes:** ninguna rechaza la IA, porque evaluar también envía el título al modelo.
-- **Reserva:** un tercio de los casos, elegido al azar, no se mira al ajustar las instrucciones. Si «ajuste» mejora y «reserva» no, el cambio solo memorizó ejemplos.
+- **Reserva:** un tercio de los casos, elegido al azar, no se usa al ajustar las instrucciones. El informe solo dice cuántos errores tuvo; para verlos hay que pedir `--ver-reserva`. Si «ajuste» mejora y «reserva» no, el cambio solo memorizó ejemplos.
 
 Las etiquetas se decidieron con el titular y los [criterios](criterios.md). Las aprobó el responsable del proyecto el 1 de enero de 2027.
 
@@ -43,6 +43,24 @@ Se exige más a la primera porque una brecha perdida no se ve, mientras que una 
 
 - El informe da un intervalo junto a cada porcentaje. Con 64 a 79 casos, una diferencia de dos o tres titulares puede ser azar.
 - Si la API falla, la evaluación sale como incompleta. No cuenta como error del filtro.
+
+## Cuándo corre
+
+`.github/workflows/evaluacion.yml` mide el filtro completo cuando cambian `filtrar.py`, `evaluar.py` o los titulares, en cualquier rama, y sale en rojo si no llega a los mínimos. Cada corrida cuesta unos 3 centavos de dólar. Las palabras clave se comprueban además con las pruebas de siempre, sin costo.
+
+## Resultados
+
+| Fecha | Cambio | Recuperadas | Descartadas | Solo reserva |
+|---|---|---|---|---|
+| 2027-01-01 | [Instrucciones de B-3](https://github.com/titoluyo/brechasperu/actions/runs/53184266435) | 73 de 79 (92,4 %) | 58 de 64 (90,6 %) | 27 de 27 y 19 de 21 |
+| 2027-01-01 | [Reglas para multas, cuentas de redes y país](https://github.com/titoluyo/brechasperu/actions/runs/53184431603) | 79 de 79 (100 %) | 62 de 64 (96,9 %) | 27 de 27 y 21 de 21 |
+
+Cómo leerlos:
+
+- **100 % no significa que no pierda nada.** Con 79 casos, el valor real puede estar cerca de 95 %.
+- **La reserva no es del todo ajena.** La primera medición mostró sus dos errores antes de que el informe los ocultara. Eran del mismo tipo que los de ajuste.
+- **Predomina lo que ya se conocía.** 58 titulares vienen del registro, que se armó buscando brechas. Una nota con un título poco claro puede fallar más.
+- Cada titular se preguntó una vez por corrida; el modelo puede variar un poco entre corridas.
 
 ## Agregar un caso
 
