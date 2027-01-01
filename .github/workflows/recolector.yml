@@ -17,7 +17,7 @@ concurrency:
 jobs:
   recolectar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,15 +42,25 @@ jobs:
         timeout-minutes: 5
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # Abre las notas relevantes y saca los datos con sus citas. Ver docs/extractor.md.
+      - run: python monitor/extraer.py
+        if: (success() || failure()) && steps.leer.outputs.leidas != '0'
+        timeout-minutes: 8
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       # Se guarda aunque haya fallas: lo leído hasta ahí vale y las fallas se cuentan.
       - uses: actions/cache/save@v4
         if: always() && steps.leer.outputs.leidas != '0'
         with:
           path: monitor/estado
           key: monitor-estado-${{ github.run_id }}-${{ github.run_attempt }}
-      - uses: actions/upload-artifact@v4
+      # El artefacto lo puede descargar cualquiera: va sin los borradores, que nadie ha revisado.
+      - run: python monitor/extraer.py --copia publico/monitor.sqlite
+        id: copia
         if: always() && steps.leer.outputs.leidas != '0'
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.copia.outcome == 'success'
         with:
           name: monitor-estado
-          path: monitor/estado
+          path: publico
           retention-days: 7

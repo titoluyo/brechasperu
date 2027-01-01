@@ -42,6 +42,12 @@ Después, el [filtro de relevancia](docs/filtro.md) separa las que pueden hablar
 python monitor/filtrar.py
 ```
 
+Y el [extractor](docs/extractor.md) abre esas notas y prepara un borrador con una cita por dato:
+
+```bash
+python monitor/extraer.py
+```
+
 ## Sitio
 
 Está en `site/`, hecho con Astro. Cómo ejecutarlo y desplegarlo: [site/README.md](site/README.md).

@@ -86,6 +86,17 @@ CREATE TABLE filtros (                        -- veredicto de monitor/filtrar.py
 );
 CREATE INDEX filtros_resultado ON filtros(resultado);
 CREATE INDEX filtros_hash ON filtros(hash);
+""", """
+CREATE TABLE extracciones (                   -- lo que sacó monitor/extraer.py; el texto de la nota no se guarda
+    nota     INTEGER PRIMARY KEY REFERENCES notas(id),
+    estado   TEXT NOT NULL CHECK (estado IN ('lista', 'revisar', 'sin_caso', 'pendiente', 'fallida')),
+    datos    TEXT,                            -- casos con sus citas, en JSON
+    detalle  TEXT NOT NULL DEFAULT '',        -- por qué no está lista
+    intentos INTEGER NOT NULL DEFAULT 1,
+    por      TEXT NOT NULL,                   -- modelo
+    extraida TEXT NOT NULL                    -- último intento, en UTC
+);
+CREATE INDEX extracciones_estado ON extracciones(estado);
 """]
 
 
