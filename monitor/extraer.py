@@ -303,6 +303,9 @@ def verificacion(caso: dict) -> tuple[str, list[str]]:
     def de(rol: str, postura: str) -> list[str]:
         return [c["id"] for c in caso["citas"] if c["emisor"]["rol"] == rol and c["postura"] == postura]
 
+    si, no = de("entidad", "afirma"), de("entidad", "niega")
+    if si and no and not de("autoridad", "afirma"):  # reconoce una parte y niega otra: lo resuelve una persona
+        return "en_verificacion", si + no
     for estado, rol, postura in (("confirmado_entidad", "entidad", "afirma"), ("confirmado_autoridad", "autoridad", "afirma"),
                                  ("desmentido", "entidad", "niega")):
         if r := de(rol, postura):

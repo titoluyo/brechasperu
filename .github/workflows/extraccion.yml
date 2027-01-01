@@ -3,9 +3,6 @@ name: Evaluación del extractor
 # Cuesta unos 11 centavos por cada 24 notas, así que solo se lanza a mano. Hay que correrla antes de
 # aceptar un cambio de instrucciones o de modelo. Ver docs/extractor.md.
 on:
-  push:  # temporal: medir las notas reservadas
-    branches: [claude/amazing-heisenberg-vjbuxt]
-    paths: [.github/workflows/extraccion.yml]
   workflow_dispatch:
     inputs:
       maximo: {description: "Notas", default: "24"}
@@ -35,7 +32,7 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: python monitor/evaluar_extraccion.py --maximo "$MAXIMO" --desde "$DESDE" --tope "$TOPE"
         env:
-          MAXIMO: ${{ inputs.maximo || '15' }}
-          DESDE: ${{ inputs.desde || '24' }}
-          TOPE: ${{ inputs.tope || '0.10' }}
+          MAXIMO: ${{ inputs.maximo }}
+          DESDE: ${{ inputs.desde }}
+          TOPE: ${{ inputs.tope }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

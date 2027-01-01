@@ -196,6 +196,7 @@ def test_sin_citas_validas_no_hay_ficha():
 
 @pytest.mark.parametrize("posturas, estado", [
     ([("entidad", "afirma"), ("atacante", "afirma")], "confirmado_entidad"), ([("autoridad", "afirma"), ("entidad", "niega")], "confirmado_autoridad"),
+    ([("entidad", "afirma"), ("entidad", "niega")], "en_verificacion"),
     ([("entidad", "niega"), ("atacante", "afirma")], "desmentido"), ([("atacante", "afirma"), ("entidad", "contexto")], "afirmado_por_atacante"),
     ([("atacante", "afirma"), ("prensa", "afirma")], "reportado"), ([("prensa", "contexto")], "reportado")])
 def test_el_estado_sale_de_quien_afirma_y_siempre_valida(posturas, estado):

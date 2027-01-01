@@ -28,7 +28,7 @@ El modelo propone los casos, las citas y los datos. El código decide qué queda
 | No hay correos, DNI, celulares, cuentas ni enlaces `.onion` | En una cita, se quita. En texto del modelo, se descarta el caso entero |
 | El borrador cumple el esquema y las reglas de `scripts/validar.py` | Queda en `revisar` |
 
-El **estado de verificación** tampoco lo elige el modelo. Sale de quién afirma y quién niega en las citas: entidad, autoridad, desmentido, solo el atacante o reportado. El código no puede comprobar que el modelo haya elegido bien quién habla; eso lo mira quien revisa.
+El **estado de verificación** tampoco lo elige el modelo. Sale de quién afirma y quién niega en las citas: entidad, autoridad, desmentido, solo el atacante o reportado. Si la entidad reconoce una parte y niega otra, queda en verificación. El código no puede comprobar que el modelo haya elegido bien quién habla; eso lo mira quien revisa.
 
 ## Resultados
 
@@ -68,18 +68,20 @@ El flujo `Evaluación del extractor` se lanza a mano desde Actions. Hay que corr
 
 ### Resultados
 
-Con Haiku, sobre las mismas 24 notas. Las otras 15 del registro están reservadas: las instrucciones se ajustaron mirando estas 24, así que el segundo resultado es optimista.
+Con Haiku. Las dos primeras corridas usan las mismas 24 notas, con las que se ajustaron las instrucciones. La tercera usa las otras 15 del registro, que no se habían mirado: **es la que dice cómo funciona con notas nuevas**. Si un ajuste futuro se hace mirando esas 15, dejan de servir como comprobación.
 
 | Fecha | Cambio | Casos | Citas | Válidos | Tipos | Cifras | Estado | Costo |
 |---|---|---|---|---|---|---|---|---|
 | 2027-01-01 | [Primera versión](https://github.com/titoluyo/brechasperu/actions/runs/53186665421) | 15 de 24 | 175 de 175 | 30 de 30 | 27 de 46 | 8 de 12 | no comparable | 0,10 USD |
 | 2027-01-01 | [De quién es el caso, qué no confirma una autoridad, más espacio para responder](https://github.com/titoluyo/brechasperu/actions/runs/53187439182) | 22 de 24 | 217 de 219 | 49 de 49 | 42 de 46 | 11 de 12 | 16 de 22 | 0,11 USD |
+| 2027-01-01 | [Notas reservadas, con las reglas de tarjetas y comillas](https://github.com/titoluyo/brechasperu/actions/runs/53188410778) | 14 de 15 | 132 de 134 | 24 de 24 | 33 de 41 | 5 de 5 | 10 de 14 | 0,07 USD |
 
 - Parte de la mejora es del medidor: en la primera corrida no reconocía «Movistar» ni «Policía Nacional». Con esa corrección habrían sido 17 de 24.
 - Las dos citas rechazadas eran la misma y estaba bien copiada: la página cierra las comillas con «″». Ya se reconoce.
 - En BCP 2019 tomó «números de tarjetas» por tarjetas que permiten pagar. De ahí la regla del CVV.
 - En Minsa 2022 da por confirmado por una autoridad un aviso sobre una venta en un foro. Es el error que más debe vigilar quien revisa.
-- Estos dos últimos arreglos, las comillas y las tarjetas, son posteriores y aún no se han medido con el modelo.
+- En Miraflores 2026 la entidad reconoció una vulneración y negó haber expuesto datos, y salió como confirmado. De ahí la regla de dejarlo en verificación, posterior a la tercera corrida.
+- El estado es lo menos fiable: acierta unas 7 de cada 10 veces. Quien revisa debe mirar siempre quién afirma.
 
 ## Límites conocidos
 
