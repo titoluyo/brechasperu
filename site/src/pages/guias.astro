@@ -1,0 +1,22 @@
+---
+import Texto from "../layouts/Texto.astro";
+import { guias } from "../lib/guias.ts";
+import { termino } from "../lib/registro.ts";
+---
+<Texto titulo="Qué hacer si filtraron tus datos" descripcion="Pasos concretos según el dato que se filtró, con enlaces a los trámites oficiales en Perú.">
+  <p>Elige el dato que te preocupa. Si no sabes cuáles fueron, <a href="/solicitud/">pregúntaselo a la entidad</a>: tiene la obligación de responderte.</p>
+  <ul class="guias">{guias.map((g) => (
+    <li>
+      <h2><a href={`/guia/${g.slug}/`}>{g.titulo}</a></h2>
+      <p class="chica tenue">{g.tipos.map((t) => termino("tipo_dato", t).nombre).join(" · ")}</p>
+    </li>
+  ))}</ul>
+  <p>Si te están amenazando o extorsionando ahora, llama al 105.</p>
+</Texto>
+
+<style>
+  .guias { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); column-gap: var(--e5); }
+  li { padding-block: var(--e3); border-top: 1px solid var(--linea); }
+  h2 { font-size: var(--t-media); }
+  li p { margin-top: var(--e1); }
+</style>

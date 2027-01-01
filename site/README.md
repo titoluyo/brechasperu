@@ -41,6 +41,8 @@ npm run dev
 | `/brechas/` | Todos los casos, con filtros. Su estado va tras `#` en la dirección: se puede compartir y no llega al servidor |
 | `/brecha/<id>/` | Ficha: verificación, riesgo y comunicación, y cada dato con enlace a su cita |
 | `/entidad/<slug>/` | Casos de una entidad. Solo existe si tiene alguno visible |
+| `/guias/`, `/guia/<slug>/` | Qué hacer según el dato expuesto. Se editan en `src/lib/guias.ts` |
+| `/solicitud/` | Prepara una solicitud de acceso en el navegador, sin enviar nada |
 | `/criterios/`, `/puntajes/` | Resumen público de `docs/criterios.md` y `docs/puntajes.md`. Los pesos y niveles se leen de los datos; el resto del texto se actualiza a mano |
 | `/rectificacion/`, `/correcciones/` | Cómo pedir un cambio, y qué se corrigió o retiró |
 | `/legal/` | Responsable, alcance y privacidad |
@@ -52,6 +54,12 @@ La confianza de `puntajes.py` no se muestra: junto a «sin confirmación», un n
 ## Diseño
 
 La línea lateral dice quién sostiene lo que se lee: continua si lo confirma la entidad o una autoridad, discontinua si lo informa la prensa, punteada si solo lo afirma el atacante y doble si la entidad lo niega. Siempre va con un texto que lo repite. El rocoto se reserva para el riesgo.
+
+## Guías
+
+Cada tipo de dato de la taxonomía pertenece a una sola guía; si agregas un tipo, las pruebas piden asignarlo. Un paso que describe un trámite lleva `fuente` con su página oficial. Al releer esas páginas, actualiza `REVISADAS`. Conviene hacerlo cada seis meses.
+
+El texto de la solicitud sigue el artículo 64 del reglamento de la Ley 29733 (ver `docs/normas.md`).
 
 ## Lanzar
 

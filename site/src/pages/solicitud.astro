@@ -1,0 +1,71 @@
+---
+import Texto from "../layouts/Texto.astro";
+import { redactar, VACIA } from "../lib/solicitud.ts";
+---
+<Texto titulo="Pregunta qué datos tuyos tienen" descripcion="Prepara una solicitud de acceso a tus datos personales según la Ley 29733. Se escribe en tu navegador y no se envía a nadie.">
+  <p>Toda entidad, pública o privada, debe decirte qué datos tuyos tiene. Completa el texto, fírmalo y envíalo tú.</p>
+
+  <form id="datos" data-con-guion hidden autocomplete="off">
+    <p class="ancho chica tenue">Lo que escribes no sale de tu navegador ni se guarda.</p>
+    <label class="ancho">Entidad<input name="entidad" maxlength="150" /></label>
+    <label class="ancho">Tu nombre completo<input name="nombre" autocomplete="name" maxlength="150" /></label>
+    <label>Documento
+      <select name="documento"><option>DNI</option><option>Carné de extranjería</option><option>Pasaporte</option></select>
+    </label>
+    <label>Número<input name="numero" maxlength="20" /></label>
+    <label class="ancho">Correo o dirección para la respuesta<input name="respuesta" maxlength="200" /></label>
+    <label class="ancho">Algo que ayude a ubicar tus datos (opcional)<input name="referencia" maxlength="300" aria-describedby="ejemplo" /></label>
+    <p class="ancho chica tenue" id="ejemplo">Por ejemplo: soy cliente desde 2020. No pongas contraseñas ni números de tarjeta.</p>
+    <label class="ancho casilla"><input type="checkbox" name="incidente" checked />Preguntar también si mis datos resultaron afectados por un incidente</label>
+  </form>
+
+  <h2 id="tu-solicitud">Tu solicitud</h2>
+  <div id="carta" role="region" aria-labelledby="tu-solicitud">{redactar(VACIA)}</div>
+  <div class="botones" data-con-guion hidden>
+    <button type="button" id="imprimir">Imprimir o guardar en PDF</button>
+    <button type="button" id="copiar">Copiar el texto</button>
+    <p id="aviso" class="chica" role="status"></p>
+  </div>
+
+  <h2>Cómo enviarla</h2>
+  <ol>
+    <li>Busca en la web de la entidad su política de privacidad o de datos personales. Ahí suele figurar el correo o el formulario. Si no lo encuentras, entrégala en mesa de partes o atención al cliente.</li>
+    <li>Fírmala y adjunta una copia de tu documento. Escribe sobre la copia para qué es. Con firma digital, la copia no hace falta.</li>
+    <li>Guarda una constancia: el cargo sellado, el correo enviado o el número de trámite. La necesitarás para reclamar.</li>
+  </ol>
+  <p>Si actúas por otra persona, adjunta también tu documento y el que acredite que la representas.</p>
+
+  <h2>Cuándo deben responder</h2>
+  <ul>
+    <li>Tienen 20 días hábiles. Pueden ampliarlos una vez, hasta por otros 20, si lo justifican antes de que venzan.</li>
+    <li>Si falta algún requisito, deben avisarte en 5 días hábiles. Tendrás otros 5 para completarlo.</li>
+    <li>Deben contestar aunque no tengan datos tuyos.</li>
+    <li>Las entidades privadas no pueden cobrarte, salvo que una norma especial lo permita. Una entidad pública puede cobrar si ya lo tenía previsto.</li>
+  </ul>
+
+  <h2>Si no responden o se niegan</h2>
+  <p>Puedes <a href="https://www.gob.pe/9269" rel="noopener">reclamar ante la Autoridad Nacional de Protección de Datos Personales</a>, por internet o en persona. Te pedirán su formulario, la copia de tu solicitud y la respuesta, si la hubo.</p>
+  <p>También puedes acudir a un juez mediante una demanda de hábeas data (Ley 29733, artículo 24).</p>
+
+  <p class="chica tenue">Basado en la Ley 29733 y en los artículos 63 a 78 y 88 a 89 de <a href="https://www.gob.pe/institucion/anpd/normas-legales/6554453-16-2024-jus" rel="noopener">su reglamento</a>. No es asesoría legal.</p>
+  <script>import "../guiones/solicitud.ts";</script>
+</Texto>
+
+<style>
+  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: var(--e3); max-width: 38rem; margin-top: var(--e4); }
+  form[hidden], .botones[hidden] { display: none; }
+  label { display: grid; gap: var(--e1); font-size: var(--t-chica); font-weight: 650; align-content: start; }
+  .ancho { grid-column: 1 / -1; }
+  #ejemplo { margin-top: calc(-1 * var(--e2)); }
+  input:not([type="checkbox"]), select { width: 100%; min-height: 2.75rem; padding: var(--e2); font: inherit; font-size: 1rem; font-weight: 400; color: var(--tinta); background: var(--superficie); border: 1px solid var(--tenue); border-radius: 0; }
+  .casilla { grid-template-columns: auto 1fr; gap: var(--e2); align-items: center; min-height: 2.75rem; }
+  .casilla input { width: 1.25rem; height: 1.25rem; accent-color: var(--morado); }
+  #carta { max-width: 44rem; margin-top: var(--e3); padding: var(--e4); white-space: pre-wrap; background: var(--superficie); border: 1px solid var(--linea); }
+  .botones { display: flex; flex-wrap: wrap; gap: var(--e3); align-items: center; margin-top: var(--e3); }
+  button { min-height: 2.75rem; padding: var(--e2) var(--e3); font: inherit; font-weight: 650; color: var(--morado); background: none; border: 1px solid currentColor; cursor: pointer; }
+  /* Al imprimir sale solo la carta. */
+  @media print {
+    :global(body > :not(main)), :global(article > :not(#carta)) { display: none !important; }
+    #carta { margin: 0; padding: 0; border: 0; max-width: none; color: #000; background: none; }
+  }
+</style>

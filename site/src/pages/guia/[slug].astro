@@ -1,0 +1,34 @@
+---
+import Pasos from "../../components/Pasos.astro";
+import Texto from "../../layouts/Texto.astro";
+import { fechaLarga } from "../../lib/formato.ts";
+import { guias, REVISADAS, type Guia } from "../../lib/guias.ts";
+import { casos, termino } from "../../lib/registro.ts";
+
+export const getStaticPaths = () => guias.map((guia) => ({ params: { slug: guia.slug }, props: { guia } }));
+interface Props { guia: Guia }
+const { guia } = Astro.props;
+const conCasos = guia.tipos.filter((t) => casos.some((c) => c.ficha.datos_expuestos.some((d) => d.tipo === t)));
+---
+<Texto titulo={guia.titulo} descripcion={`Qué hacer si se filtró: ${guia.tipos.map((t) => termino("tipo_dato", t).nombre).join(", ")}. Pasos y trámites oficiales en Perú.`}>
+  <p>{guia.riesgo}</p>
+
+  <h2>Qué hacer ahora</h2>
+  <Pasos pasos={guia.ahora} numerados />
+
+  <h2>Si ya pasó algo</h2>
+  <Pasos pasos={guia.siPaso} />
+
+  <h2>Pide explicaciones a la entidad</h2>
+  <p>Puedes preguntarle qué datos tuyos tiene y si resultaron afectados. <a href="/solicitud/">Prepara la solicitud aquí</a>.</p>
+  <p>Si crees que usó mal tus datos o no los protegió, también puedes <a href="https://www.gob.pe/9271" rel="noopener">denunciarla ante la Autoridad de Protección de Datos Personales</a>.</p>
+
+  {conCasos.length > 0 && (
+    <>
+      <h2>Casos que mencionan estos datos</h2>
+      <ul>{conCasos.map((t) => <li><a href={`/brechas/#dato=${t}`}>{termino("tipo_dato", t).nombre}</a></li>)}</ul>
+    </>
+  )}
+
+  <p class="chica tenue">Los pasos con enlace resumen trámites oficiales, leídos el {fechaLarga(REVISADAS)}. Los demás son recomendaciones nuestras. <a href="/guias/">Ver todas las guías</a></p>
+</Texto>

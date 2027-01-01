@@ -1,9 +1,11 @@
 import { absoluta } from "../config.ts";
+import { guias } from "../lib/guias.ts";
 import { actualizada } from "../lib/novedades.ts";
 import { casos, historiales } from "../lib/registro.ts";
 
 const paginas: [ruta: string, fecha?: string][] = [
-  ...["/", "/brechas/", "/criterios/", "/puntajes/", "/rectificacion/", "/correcciones/", "/legal/"].map((r): [string] => [r]),
+  ...["/", "/brechas/", "/guias/", "/solicitud/", "/criterios/", "/puntajes/", "/rectificacion/", "/correcciones/", "/legal/"].map((r): [string] => [r]),
+  ...guias.map((g): [string] => [`/guia/${g.slug}/`]),
   ...casos.map(({ ficha }): [string, string] => [`/brecha/${ficha.id}/`, actualizada(ficha)]),
   ...historiales.map((h): [string] => [`/entidad/${h.entidad.slug}/`]),
 ];
