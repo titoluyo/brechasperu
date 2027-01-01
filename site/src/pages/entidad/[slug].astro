@@ -1,7 +1,8 @@
 ---
 import FilaCaso from "../../components/FilaCaso.astro";
 import Base from "../../layouts/Base.astro";
-import { historiales, nombreTipo, termino, type Historial } from "../../lib/registro.ts";
+import { enlaceAgregar } from "../../lib/cruce.ts";
+import { entidadesConDatos, historiales, nombreTipo, termino, type Historial } from "../../lib/registro.ts";
 export const getStaticPaths = () => historiales.map((h) => ({ params: { slug: h.entidad.slug }, props: h }));
 type Props = Historial;
 const { entidad, propios, relacionados } = Astro.props;
@@ -16,6 +17,7 @@ const datos = [
   <h1>{entidad.nombre}</h1>
   {entidad.alias && <p>También: {entidad.alias.join(", ")}</p>}
   <p class="tenue">{datos.join(" · ")}</p>
+  {entidadesConDatos.includes(entidad) && <p class="agregar">¿Tiene tus datos? <a href={enlaceAgregar(entidad.slug)}>Agrégala a tus entidades</a></p>}
 
   {propios.length > 0 && (
     <section aria-labelledby="casos">
@@ -37,5 +39,6 @@ const datos = [
   section { margin-top: var(--e5); }
   section > p { margin-top: var(--e2); }
   ol { display: grid; gap: var(--e2); margin-top: var(--e3); }
+  .agregar { margin-top: var(--e3); }
   .rol { font-weight: 650; margin-bottom: var(--e1); }
 </style>

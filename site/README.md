@@ -41,6 +41,7 @@ npm run dev
 | `/brechas/` | Todos los casos, con filtros. Su estado va tras `#` en la dirección: se puede compartir y no llega al servidor |
 | `/brecha/<id>/` | Ficha: verificación, riesgo y comunicación, y cada dato con enlace a su cita |
 | `/entidad/<slug>/` | Casos de una entidad. Solo existe si tiene alguno visible |
+| `/mis-entidades/` | Cruza los casos de las entidades elegidas. La lista vive en `localStorage`; la lógica está en `src/lib/cruce.ts` |
 | `/guias/`, `/guia/<slug>/` | Qué hacer según el dato expuesto. Se editan en `src/lib/guias.ts` |
 | `/solicitud/` | Prepara una solicitud de acceso en el navegador, sin enviar nada |
 | `/criterios/`, `/puntajes/` | Resumen público de `docs/criterios.md` y `docs/puntajes.md`. Los pesos y niveles se leen de los datos; el resto del texto se actualiza a mano |

@@ -1,0 +1,122 @@
+---
+import FilaCaso from "../components/FilaCaso.astro";
+import Texto from "../layouts/Texto.astro";
+import { IDENTIFICADORES, ROLES_CON_DATOS } from "../lib/cruce.ts";
+import { normalizar } from "../lib/filtros.ts";
+import { fechaCorta } from "../lib/formato.ts";
+import { guias } from "../lib/guias.ts";
+import { buscarCita, casos, entidadesConDatos, nombreEntidad, terminos } from "../lib/registro.ts";
+import { enlaceSolicitud } from "../lib/solicitud.ts";
+import { trazoDato } from "../lib/textos.ts";
+
+const filas = casos.map((caso) => ({
+  caso,
+  entidades: [caso.ficha.entidad, ...(caso.ficha.entidades_relacionadas ?? []).filter((r) => ROLES_CON_DATOS.includes(r.rol)).map((r) => r.entidad)],
+  tipos: caso.ficha.datos_expuestos.map((d) => d.tipo),
+  desmentido: caso.ficha.verificacion.estado === "desmentido",
+}));
+const QUIEN = { firme: "Lo confirma la entidad o una autoridad", discontinuo: "Lo informa la prensa o un investigador", punteado: "Solo lo afirma el atacante", doble: "La entidad lo niega" };
+const datos = terminos("tipo_dato")
+  .map((t) => ({
+    ...t,
+    en: filas.filter((f) => !f.desmentido).flatMap(({ caso: { ficha } }) => {
+      const dato = ficha.datos_expuestos.find((d) => d.tipo === t.id);
+      return dato ? [{ ficha, trazo: trazoDato(dato.respaldo.map((r) => buscarCita(ficha, r).cita.emisor.rol)) }] : [];
+    }),
+  }))
+  .filter((t) => t.en.length);
+---
+<Texto titulo="Mis entidades" descripcion="Elige las entidades que tienen tus datos y mira qué podría juntar alguien con los casos del registro. La lista se queda en tu navegador.">
+  <p>Elige dónde tienen tus datos: tu banco, tu operadora, tu universidad. Te mostramos qué podría juntar alguien con los casos del registro.</p>
+  {casos.length === 0 ? <p>Todavía no hay casos publicados.</p> : (
+    <>
+      <noscript><p>Esta página necesita JavaScript, porque el cruce se hace en tu navegador. Sin él, puedes ver <a href="/brechas/">todos los casos</a>.</p></noscript>
+      <div id="herramienta" hidden>
+        <p class="chica tenue">La lista se guarda solo en este navegador y no nos llega. Quien use este equipo podría verla.</p>
+        <p id="sin-guardar" class="chica" hidden>Tu navegador no permite guardar la lista. Se perderá al cerrar la página.</p>
+
+        <fieldset id="entidades">
+          <legend>Entidades del registro</legend>
+          <label class="chica busca">Buscar<input type="search" id="buscar" autocomplete="off" /></label>
+          <ul>{entidadesConDatos.map((e) => (
+            <li data-texto={normalizar([e.nombre, ...(e.alias ?? [])].join(" "))}><label><input type="checkbox" value={e.slug} autocomplete="off" /><span>{e.nombre}{e.alias && <span class="tenue"> ({e.alias.join(", ")})</span>}</span></label></li>
+          ))}</ul>
+          <p id="ninguna" hidden>No está en el registro. Eso no significa que no haya tenido una filtración.</p>
+        </fieldset>
+        <div class="barra">
+          <p id="resumen" role="status"></p>
+          <button type="button" id="borrar" hidden>Borrar mi lista</button>
+        </div>
+
+        <div id="resultado" hidden>
+          <p class="trazo">No sabemos si tus datos están en estos casos. Esto es lo que alguien podría juntar si lo estuvieran.</p>
+
+          <div id="con-datos">
+            <section id="juntar" aria-labelledby="t-juntar">
+              <h2 id="t-juntar">Qué permitiría unirlos</h2>
+              <ul id="unen">{datos.filter((t) => IDENTIFICADORES.includes(t.id)).map((t) => (
+                <li data-tipo={t.id}><strong>{t.nombre}</strong> aparece en <span data-n></span> casos. Como suele ser de una sola persona, serviría para juntar lo que se expuso en cada uno.</li>
+              ))}</ul>
+            </section>
+            <section aria-labelledby="t-datos">
+              <h2 id="t-datos">Datos que se mencionan</h2>
+              <ul id="mis-datos">{datos.map((t) => (
+                <li data-tipo={t.id}>
+                  <h3>{t.nombre}</h3>
+                  <ul>{t.en.map(({ ficha, trazo }) => (
+                    <li data-en={ficha.id} class={`trazo trazo-${trazo}`}>
+                      <a href={`/brecha/${ficha.id}/#datos`}>{nombreEntidad(ficha.entidad)}, {fechaCorta(ficha.fechas.publicacion)}</a>
+                      <span class="chica tenue">{QUIEN[trazo]}</span>
+                    </li>
+                  ))}</ul>
+                </li>
+              ))}</ul>
+            </section>
+            <section aria-labelledby="t-guias">
+              <h2 id="t-guias">Qué hacer</h2>
+              <ul id="mis-guias">{guias.map((g) => <li data-tipos={g.tipos.join(" ")}><a href={`/guia/${g.slug}/`}>{g.titulo}</a></li>)}</ul>
+            </section>
+          </div>
+          <p id="sin-datos" hidden>Las fuentes de estos casos no precisan qué datos se expusieron, o la entidad los desmintió.</p>
+
+          <section aria-labelledby="t-preguntar">
+            <h2 id="t-preguntar">Pregunta si tus datos están incluidos</h2>
+            <p>Prepara una solicitud para:</p>
+            <ul id="preguntar">{entidadesConDatos.map((e) => <li data-entidad={e.slug}><a href={enlaceSolicitud(e.nombre)}>{e.nombre}</a></li>)}</ul>
+          </section>
+          <section aria-labelledby="t-casos">
+            <h2 id="t-casos">Casos</h2>
+            <p>Los desmentidos aparecen aquí, pero no cuentan en la lista de datos.</p>
+            <ol id="mis-casos">{filas.map(({ caso, entidades, tipos, desmentido }) => (
+              <li data-caso={caso.ficha.id} data-entidades={entidades.join(" ")} data-tipos={tipos.join(" ")} data-desmentido={desmentido}><FilaCaso caso={caso} /></li>
+            ))}</ol>
+          </section>
+        </div>
+      </div>
+      <script>import "../guiones/mis-entidades.ts";</script>
+    </>
+  )}
+</Texto>
+
+<style>
+  [hidden] { display: none !important; }
+  #herramienta > :global(*), section > p { margin-top: var(--e3); }
+  section { margin-top: var(--e5); }
+  fieldset { min-width: 0; padding: var(--e3); border: 1px solid var(--linea); background: var(--superficie); }
+  legend { padding-inline: var(--e2); font-weight: 650; }
+  .busca { display: grid; gap: var(--e1); max-width: 20rem; font-weight: 650; }
+  input[type="search"] { width: 100%; min-height: 2.75rem; padding: var(--e2); font: inherit; font-size: 1rem; font-weight: 400; color: var(--tinta); background: var(--fondo); border: 1px solid var(--tenue); border-radius: 0; }
+  fieldset ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: var(--e1) var(--e4); margin-top: var(--e3); }
+  fieldset li label { display: grid; grid-template-columns: auto 1fr; gap: var(--e2); align-items: center; min-height: 2.75rem; line-height: 1.3; }
+  input[type="checkbox"] { width: 1.25rem; height: 1.25rem; accent-color: var(--morado); }
+  .barra { display: flex; flex-wrap: wrap; gap: var(--e3); align-items: center; justify-content: space-between; min-height: 2.75rem; font-weight: 650; }
+  button { min-height: 2.75rem; padding: var(--e2) var(--e3); font: inherit; font-weight: 650; color: var(--morado); background: none; border: 1px solid currentColor; cursor: pointer; }
+  #unen, #mis-guias, #preguntar { display: grid; gap: var(--e2); max-width: var(--medida); margin-top: var(--e3); }
+  #mis-datos { display: grid; max-width: 48rem; margin-top: var(--e3); }
+  #mis-datos > li { display: grid; gap: var(--e2) var(--e4); padding-block: var(--e3); border-top: 1px solid var(--linea); }
+  #mis-datos ul { display: grid; gap: var(--e2); }
+  #mis-datos span { display: block; }
+  h3 { font-size: var(--t-base); line-height: 1.35; letter-spacing: 0; }
+  #mis-casos { display: grid; gap: var(--e2); margin-top: var(--e3); }
+  @media (min-width: 40rem) { #mis-datos > li { grid-template-columns: 13rem minmax(0, 1fr); } }
+</style>
