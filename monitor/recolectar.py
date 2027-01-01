@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recolector: lee las fuentes automáticas de data/fuentes/ y anota en SQLite las notas que no conocía.
 
-Uso: python monitor/recolectar.py [--base RUTA] [slug ...]
+Uso: python monitor/recolectar.py [--base RUTA] [--minutos N] [slug ...]
 Guarda URL, título, fecha y hash; nunca el texto. Repetirlo no duplica nada. Las reglas están en docs/fuentes.md.
 Sale con 1 si fallaron todas las fuentes o si alguna acaba de cumplir FALLAS_PARA_AVISAR fallas seguidas.
 """
@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import html
+import os
 import re
 import sqlite3
 import sys
@@ -31,7 +32,7 @@ from validar import Cargador, _dominio_de  # noqa: E402
 
 BASE = RAIZ / "monitor" / "estado" / "monitor.sqlite"
 MINUTOS_ENTRE_LECTURAS = 10  # una segunda corrida inmediata no vuelve a pedir nada
-FALLAS_PARA_AVISAR = 12  # un día, con una corrida cada 2 horas
+FALLAS_PARA_AVISAR = 12  # cerca de un día, con una lectura cada 2 horas
 DIAS_LECTURAS = 90
 DIAS_REPETIDA = 3
 PALABRAS_MIN = 4  # «Comunicado» se repite sin ser la misma nota
@@ -272,8 +273,8 @@ def fallas_seguidas(con: sqlite3.Connection, fuente: str) -> int:
         " coalesce((SELECT max(id) FROM lecturas WHERE fuente = :f AND ok), 0)", {"f": fuente}).fetchone()[0]
 
 
-def recien_leidas(con: sqlite3.Connection, ahora: datetime) -> set[str]:
-    limite = en_utc(ahora - timedelta(minutes=MINUTOS_ENTRE_LECTURAS))
+def recien_leidas(con: sqlite3.Connection, ahora: datetime, minutos: int) -> set[str]:
+    limite = en_utc(ahora - timedelta(minutes=minutos))
     return {f for (f,) in con.execute("SELECT DISTINCT fuente FROM lecturas WHERE inicio > ?", (limite,))}
 
 
@@ -285,9 +286,9 @@ def cargar_fuentes() -> list[dict]:
     return [f for f in fichas if "endpoint" in f.get("recoleccion", {})]
 
 
-def recolectar(con: sqlite3.Connection, fuentes: list[dict]) -> int:
+def recolectar(con: sqlite3.Connection, fuentes: list[dict], minutos: int | None = None) -> int:
     ahora = datetime.now(timezone.utc)
-    omitidas = recien_leidas(con, ahora) & {f["slug"] for f in fuentes}
+    omitidas = recien_leidas(con, ahora, MINUTOS_ENTRE_LECTURAS if minutos is None else minutos) & {f["slug"] for f in fuentes}
     sitios = defaultdict(list)
     for f in fuentes:
         if f["slug"] not in omitidas:
@@ -309,6 +310,9 @@ def recolectar(con: sqlite3.Connection, fuentes: list[dict]) -> int:
     with con:
         con.execute("DELETE FROM lecturas WHERE inicio < ?", (en_utc(ahora - timedelta(days=DIAS_LECTURAS)),))
     print(f"\n{leidas} fuentes leídas, {fallas} con fallas, {len(omitidas)} omitidas por lectura reciente; {total} notas nuevas")
+    if ruta := os.environ.get("GITHUB_OUTPUT"):  # el flujo no guarda la base si no se leyó nada
+        with open(ruta, "a", encoding="utf-8") as f:
+            f.write(f"leidas={leidas}\n")
     if avisar:
         print(f"{FALLAS_PARA_AVISAR} fallas seguidas: {', '.join(sorted(avisar))}. Revisar la ficha o pasarla a manual.")
     return 1 if avisar or (leidas and fallas == leidas) else 0
@@ -318,13 +322,14 @@ def main() -> int:
     args = argparse.ArgumentParser(description="Lee las fuentes y anota las notas nuevas.")
     args.add_argument("slug", nargs="*", help="solo estas fuentes; por defecto, todas")
     args.add_argument("--base", type=Path, default=BASE)
+    args.add_argument("--minutos", type=int, help="no volver a leer una fuente leída hace menos de estos minutos")
     a = args.parse_args()
     fuentes = cargar_fuentes()
     if desconocidas := set(a.slug) - {f["slug"] for f in fuentes}:
         args.error(f"no son fuentes automáticas: {', '.join(sorted(desconocidas))}")
     con = abrir(a.base)
     try:
-        return recolectar(con, [f for f in fuentes if not a.slug or f["slug"] in a.slug])
+        return recolectar(con, [f for f in fuentes if not a.slug or f["slug"] in a.slug], a.minutos)
     finally:
         con.close()
 

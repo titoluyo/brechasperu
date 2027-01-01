@@ -234,6 +234,15 @@ def test_el_resumen_no_nombra_victimas_de_atacantes_ni_deja_pasar_marcado(con, t
     assert "<img" not in texto.replace("\\<", "") and "[clic]" not in texto.replace("\\[", "").replace("\\]", "]")
 
 
+def test_el_registro_muestra_lo_descartado_por_el_modelo_sin_ordenes_para_github(con, capsys):
+    poner(con, "::error::Hackean ##[group] a un banco de Chile")
+    poner(con, "Empresa Reservada", "ransomware-live")
+    fl.filtrar(con, FUENTES, Modelo(("::error::Hackean ##[group] a un banco de Chile", "brecha_fuera")))
+    salida = capsys.readouterr().out
+    assert "brecha_fuera | gestion |" in salida and "a un banco de Chile | porque sí" in salida
+    assert "::" not in salida and "##[" not in salida and "Empresa Reservada" not in salida
+
+
 def test_el_pedido_que_sale_por_la_red(con):
     """Con el SDK real y una red de mentira: el formato del pedido y la lectura de la respuesta."""
     pedidos = []

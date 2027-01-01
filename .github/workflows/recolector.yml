@@ -3,7 +3,8 @@ name: Recolector
 # El cron solo corre en la rama por defecto. Ver docs/recolector.md.
 on:
   schedule:
-    - cron: "17 */2 * * *"
+    # GitHub se salta muchas corridas. Se pide cada 15 minutos, pero cada fuente se lee cada 90 como mínimo.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -32,22 +33,23 @@ jobs:
           path: monitor/estado
           key: monitor-estado-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: monitor-estado-
-      - run: python monitor/recolectar.py
+      - run: python monitor/recolectar.py --minutos ${{ github.event_name == 'schedule' && 90 || 10 }}
+        id: leer
         timeout-minutes: 8
       # Corre aunque una fuente haya dado aviso. Sin el secreto, las candidatas esperan. Ver docs/filtro.md.
       - run: python monitor/filtrar.py
-        if: success() || failure()
+        if: (success() || failure()) && steps.leer.outputs.leidas != '0'
         timeout-minutes: 5
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       # Se guarda aunque haya fallas: lo leído hasta ahí vale y las fallas se cuentan.
       - uses: actions/cache/save@v4
-        if: always()
+        if: always() && steps.leer.outputs.leidas != '0'
         with:
           path: monitor/estado
           key: monitor-estado-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.leer.outputs.leidas != '0'
         with:
           name: monitor-estado
           path: monitor/estado

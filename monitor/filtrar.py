@@ -260,6 +260,16 @@ def resumen(con: sqlite3.Connection, desde: str) -> str:
                       *(partes or ["Nada nuevo.\n"])])
 
 
+def veredictos(con: sqlite3.Connection) -> list[str]:
+    """Lo que dijo el modelo en las últimas 24 horas, también lo descartado, para poder revisarlo en el registro."""
+    limite = rc.en_utc(datetime.now(timezone.utc) - timedelta(days=1))
+    filas = con.execute("SELECT f.clase, f.resultado, n.fuente, n.titulo, f.motivo FROM filtros f JOIN notas n ON n.id = f.nota"
+                        " WHERE f.por = ? AND f.filtrada >= ? ORDER BY f.resultado DESC, f.clase, n.id", (MODELO, limite))
+    # GitHub ejecuta como orden lo que va entre «::» o tras «##[» en el registro, y el título es ajeno.
+    return [re.sub(r"::|##\[", " ", f"  {clase or resultado} | {fuente} | {titulo} | {motivo}")
+            for clase, resultado, fuente, titulo, motivo in filas]
+
+
 def filtrar(con: sqlite3.Connection, fuentes: dict[str, dict], cliente) -> int:
     con.row_factory = sqlite3.Row
     desde = rc.en_utc(datetime.now(timezone.utc))
@@ -268,7 +278,8 @@ def filtrar(con: sqlite3.Connection, fuentes: dict[str, dict], cliente) -> int:
     errores = []
     if cliente:
         hechas, errores = clasificar(con, cliente, fuentes)
-        print(f"Modelo: {hechas} títulos clasificados")
+        print(f"Modelo: {hechas} títulos clasificados. Veredictos de las últimas 24 horas:")
+        print("\n".join(veredictos(con)) or "  ninguno")
     else:
         print("Modelo: sin ANTHROPIC_API_KEY; las candidatas esperan")
     espera = con.execute("SELECT count(*) FROM filtros WHERE resultado = 'candidata'").fetchone()[0]

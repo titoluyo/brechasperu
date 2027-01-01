@@ -12,7 +12,7 @@ Con uno o más slugs lee solo esas fuentes; con `--base` usa otra base. Tarda ce
 
 - Cumple las [reglas de las fuentes](fuentes.md). Consulta `robots.txt` en cada corrida; si no lo permite, o no se puede leer, no pide nada más a ese sitio.
 - Espera 5 segundos entre pedidos a un mismo sitio, o lo que pida su `Crawl-delay` hasta 60.
-- No vuelve a leer una fuente antes de 10 minutos.
+- No vuelve a leer una fuente antes de 90 minutos, o de 10 si la corrida se lanza a mano.
 - Descarta notas sin título, sin dirección o de otro dominio, y cuenta cuántas.
 
 ## Qué guarda
@@ -36,11 +36,13 @@ Una base SQLite en `monitor/estado/`, fuera de git.
 
 ## Cuándo corre
 
-`.github/workflows/recolector.yml` corre cada 2 horas: GitHub puede atrasar el cron y Andina solo muestra 4 horas.
+`.github/workflows/recolector.yml` se programa cada 15 minutos para leer cada fuente cada 90 o poco más. Si no toca leer nada, termina sin guardar.
+
+Hay tanto margen porque GitHub se salta corridas. El 1 de enero de 2027, programado cada 2 horas, corrió una sola vez en casi 12 horas; Andina y El Peruano ya no mostraban ninguna nota conocida, así que pudieron perderse algunas.
 
 - **El cron solo funciona en la rama por defecto.**
 - GitHub apaga los cron de un repositorio público tras 60 días sin actividad. Se reactivan desde Actions.
-- La corrida sale en rojo si fallan todas las fuentes, o una sola vez cuando una fuente llega a 12 fallas seguidas (un día). Las demás fallas solo se ven en el registro.
+- La corrida sale en rojo si fallan todas las fuentes, o una sola vez cuando una fuente llega a 12 fallas seguidas (cerca de un día). Las demás fallas solo se ven en el registro.
 - «Ninguna nota conocida» indica que pudieron perderse notas entre dos lecturas. Si se repite en una fuente, hay que leerla más seguido.
 
 ## Dónde queda la base entre corridas

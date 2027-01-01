@@ -212,6 +212,14 @@ def test_una_corrida_inmediata_no_pide_nada(red, con, monkeypatch):
     assert red.pedidos == []
 
 
+def test_avisa_al_flujo_cuantas_fuentes_leyo(red, con, tmp_path, monkeypatch):
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "salida"))
+    red.respuestas["https://medio.pe/medio"] = rss(("https://medio.pe/a", "Uno"))
+    rc.recolectar(con, [fuente()])
+    rc.recolectar(con, [fuente()], minutos=90)
+    assert (tmp_path / "salida").read_text() == "leidas=1\nleidas=0\n"
+
+
 def test_robots_se_pide_una_vez_por_sitio_y_se_espera_antes_de_cada_fuente(red, con, monkeypatch):
     esperas = []
     monkeypatch.setattr(rc.time, "sleep", esperas.append)

@@ -30,16 +30,18 @@ Reglas por fuente:
 
 Lo descartado se vuelve a mirar si la nota cambia de título o si cambian las palabras clave. Lo que ya es relevante no se descarta por un cambio de título.
 
-## Activar el modelo
+## La clave del modelo
 
-Falta guardar el secreto `ANTHROPIC_API_KEY` en GitHub: Settings → Secrets and variables → Actions. Sin él todo lo demás funciona y las candidatas esperan.
+Usa el secreto `ANTHROPIC_API_KEY` de GitHub: Settings → Secrets and variables → Actions. Si falta, todo lo demás funciona y las candidatas esperan. Necesita saldo de API, que es distinto del de claude.ai.
 
 - **Costo:** se pagan solo los títulos que pasan las palabras clave, con un tope de 200 por corrida. A los precios de diciembre de 2026 son menos de 0,001 USD por título.
 - **Fallas:** si la API está caída o limita, las candidatas esperan y la corrida sigue en verde. Si rechaza la clave, el saldo o el pedido, sale en rojo.
 
 ## Dónde se ve
 
-Cada corrida deja un resumen en su página de Actions, con enlaces. Es público: dice que la clasificación es automática y sin revisar, y de los atacantes muestra solo la cantidad.
+El registro de la corrida lista todo lo que el modelo clasificó en las últimas 24 horas, también lo descartado, con su motivo.
+
+Además, cada corrida deja un resumen en su página de Actions, con enlaces. Es público: dice que la clasificación es automática y sin revisar, y de los atacantes muestra solo la cantidad.
 
 ## Qué tan bien funciona
 
