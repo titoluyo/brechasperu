@@ -1,0 +1,24 @@
+---
+import type { Paso } from "../lib/guias.ts";
+interface Props { pasos: readonly Paso[]; numerados?: boolean }
+const { pasos, numerados = false } = Astro.props;
+const Lista = numerados ? "ol" : "ul";
+---
+<Lista class:list={["pasos", { numerados }]}>{pasos.map((p) => (
+  <li>
+    <h3>{p.titulo}</h3>
+    <p>{p.texto}</p>
+    {p.fuente && <p class="chica"><a href={p.fuente.url} rel="noopener">{p.fuente.nombre}</a></p>}
+  </li>
+))}</Lista>
+
+<style>
+  .pasos { display: grid; max-width: 48rem; margin-top: var(--e3); }
+  li { padding-block: var(--e3); border-top: 1px solid var(--linea); }
+  h3 { font-size: var(--t-media); }
+  p { margin-top: var(--e1); }
+  .numerados { counter-reset: paso; }
+  .numerados li { counter-increment: paso; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); }
+  .numerados li > * { grid-column: 2; }
+  .numerados li::before { content: counter(paso); grid-column: 1; grid-row: 1; font-size: var(--t-media); font-weight: 750; line-height: 1.12; color: var(--morado); }
+</style>

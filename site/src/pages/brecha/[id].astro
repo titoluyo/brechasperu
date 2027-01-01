@@ -7,6 +7,8 @@ import Verificacion from "../../components/Verificacion.astro";
 import Base from "../../layouts/Base.astro";
 import { absoluta } from "../../config.ts";
 import { actualizada } from "../../lib/novedades.ts";
+import { guiasPara } from "../../lib/guias.ts";
+import { enlaceSolicitud } from "../../lib/solicitud.ts";
 import { diasEntre, fechaLarga, numero } from "../../lib/formato.ts";
 import { buscarCita, casos, fuente, nombreEntidad, termino, type Caso } from "../../lib/registro.ts";
 import { masGraves, NOMBRE_RESPUESTA, textoCifra, trazoDato, trazoEstado, VALOR_RESPUESTA } from "../../lib/textos.ts";
@@ -21,6 +23,7 @@ const graves = masGraves(ficha.datos_expuestos.map((d) => termino("tipo_dato", d
 const evaluado = puntajes.riesgo.confirmado ?? puntajes.riesgo.potencial;
 const respuestas = Object.entries(ficha.respuesta_entidad ?? {}) as [keyof typeof NOMBRE_RESPUESTA, { valor: keyof typeof VALOR_RESPUESTA; respaldo: string[] }][];
 const dias = diasEntre(ficha.fechas.deteccion, ficha.fechas.aviso_publico);
+const guias = guiasPara(ficha.datos_expuestos.map((d) => d.tipo));
 
 // El estado va dentro del título: un buscador puede mostrarlo sin el resto de la ficha.
 const datos = {
@@ -84,6 +87,17 @@ const datos = {
         <li class={trazo(d.respaldo)}>{termino("tipo_dato", d.tipo).nombre}<br /><Segun ficha={ficha} respaldo={d.respaldo} /></li>
       ))}</ul>
     ) : <p>Las fuentes citadas no precisan qué datos personales.</p>}
+  </section>
+
+  <section aria-labelledby="que-hacer">
+    <h2 id="que-hacer">Si crees que tus datos están aquí</h2>
+    <p>No podemos saberlo. Puedes <a href={enlaceSolicitud(entidad.nombre)}>preguntárselo a {entidad.nombre}</a>.</p>
+    {guias.length > 0 && (
+      <>
+        <p class="nota">Por precaución, mira qué hacer si se trata de:</p>
+        <ul class="guias">{guias.map((g) => <li><a href={`/guia/${g.slug}/`}>{g.titulo}</a></li>)}</ul>
+      </>
+    )}
   </section>
 
   <section aria-labelledby="cuantas">
@@ -177,6 +191,7 @@ const datos = {
   .ejes section > p { margin-top: var(--e2); }
   .via, .nota { margin-top: var(--e3); }
   .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: var(--e3) var(--e4); }
+  .guias { display: grid; gap: var(--e2); margin-top: var(--e2); }
   .pila { display: grid; gap: var(--e4); }
   .cifra { font-size: var(--t-media); font-weight: 750; }
   dl { display: grid; max-width: 48rem; }
