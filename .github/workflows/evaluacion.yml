@@ -1,0 +1,37 @@
+name: Evaluación del filtro
+
+# Cuesta unos centavos de la API: corre solo si cambia el filtro o los titulares. Ver docs/evaluacion.md.
+# No corre en pull requests: los que vienen de un fork no reciben el secreto.
+on:
+  push:
+    paths:
+      - monitor/filtrar.py
+      - monitor/evaluar.py
+      - monitor/evaluacion/**
+      - .github/workflows/evaluacion.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evaluacion-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  evaluar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: python monitor/evaluar.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

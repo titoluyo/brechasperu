@@ -21,7 +21,7 @@ python monitor/evaluar.py                # completo; necesita ANTHROPIC_API_KEY 
 - **Fuentes:** ninguna rechaza la IA, porque evaluar también envía el título al modelo.
 - **Reserva:** un tercio de los casos, elegido al azar, no se mira al ajustar las instrucciones. Si «ajuste» mejora y «reserva» no, el cambio solo memorizó ejemplos.
 
-Las etiquetas son una propuesta hecha con el titular y los [criterios](criterios.md). **Falta que una persona las apruebe.**
+Las etiquetas se decidieron con el titular y los [criterios](criterios.md). Las aprobó el responsable del proyecto el 1 de enero de 2027.
 
 ### Criterios que hubo que decidir
 
