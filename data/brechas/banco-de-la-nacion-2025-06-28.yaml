@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: banco-de-la-nacion-2025-06-28
 estado_editorial: borrador
 entidad: banco-de-la-nacion
@@ -44,14 +44,17 @@ fuentes:
       - id: c1
         texto: "con más de 60 mil registros que incluyen nombres, correos electrónicos y números de identificación"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Aviso de venta, citado por Infobae"}
       - id: c2
         texto: "Estos incluirían datos e información como nombres completos, correos electrónicos, números de identificación (DNI) y otros."
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: prensa, nombre: Infobae}
       - id: c3
         texto: "tras un riguroso análisis realizado por nuestros equipos de ciberseguridad, se confirma que no se han detectado vulnerabilidades que expongan información de nuestros clientes"
         tipo: textual
+        postura: niega
         emisor: {rol: entidad, nombre: Banco de la Nación}
   - id: f2
     fuente: la-republica
@@ -62,4 +65,5 @@ fuentes:
       - id: c1
         texto: "rechaza las publicaciones de usuarios en redes sociales que señalaban una supuesta difusión"
         tipo: parafrasis
+        postura: niega
         emisor: {rol: entidad, nombre: Banco de la Nación}

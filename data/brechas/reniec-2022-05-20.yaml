@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: reniec-2022-05-20
 estado_editorial: borrador
 entidad: reniec
@@ -48,10 +48,12 @@ fuentes:
       - id: c1
         texto: "La Autoridad ha detectado que se estarían utilizando las cuentas asignadas a diversas entidades públicas para comercializar los datos de identificación de las personas"
         tipo: textual
+        postura: afirma
         emisor: {rol: autoridad, nombre: Autoridad Nacional de Protección de Datos Personales}
       - id: c2
         texto: "contenidos en los bancos de datos personales de titularidad del Reniec y otras entidades"
         tipo: textual
+        postura: contexto
         emisor: {rol: autoridad, nombre: Autoridad Nacional de Protección de Datos Personales}
   - id: f2
     fuente: infobae-peru
@@ -62,20 +64,25 @@ fuentes:
       - id: c1
         texto: "sobre la filtración de datos personales que es administrada por entidades del sector público, tales como Reniec y Sunarp"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: investigador, nombre: "Asociación de Bancos del Perú, citada por Infobae"}
       - id: c2
         texto: "Ficha Reniec (fecha de nacimiento, edad, sexo, estado civil, padres y dirección)"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: prensa, nombre: "Infobae, que cita a El Comercio"}
       - id: c3
         texto: "Teléfonos (número, operador, si está activo o no)"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: prensa, nombre: "Infobae, que cita a El Comercio"}
       - id: c4
         texto: "Vehículos (placa, marca, modelo, color, motor, serie y nombre del titular)"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: prensa, nombre: "Infobae, que cita a El Comercio"}
       - id: c5
         texto: "Datos de trabajo (RUC, denominación, situación, fecha de ingreso)"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: prensa, nombre: "Infobae, que cita a El Comercio"}

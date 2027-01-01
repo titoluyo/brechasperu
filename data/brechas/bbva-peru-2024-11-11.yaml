@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: bbva-peru-2024-11-11
 estado_editorial: borrador
 entidad: bbva-peru
@@ -38,16 +38,20 @@ fuentes:
       - id: c1
         texto: tras una revisión de sus sistemas, no se ha identificado ninguna filtración ni indicios de que los sistemas de seguridad fuesen vulnerados
         tipo: parafrasis
+        postura: niega
         emisor: {rol: entidad, nombre: BBVA Perú}
       - id: c2
         texto: la institución ha dispuesto una revisión adicional con algunos proveedores y comercios asociados
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: entidad, nombre: BBVA Perú}
       - id: c3
         texto: Nombres y ubicaciones
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de redes, citado por La República"}
       - id: c4
         texto: Detalles específicos de transacciones
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de redes, citado por La República"}

@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: mininter-2025-04-04
 estado_editorial: borrador
 entidad: mininter
@@ -55,10 +55,12 @@ fuentes:
       - id: c1
         texto: la reciente filtración no se debió a una falla en sus servidores ni a una intrusión cibernética, sino al uso indebido de un usuario registrado del Ministerio del Interior (Mininter)
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: entidad_relacionada, nombre: Reniec}
       - id: c2
         texto: a inicios de marzo, al detectar una irregularidad grave en el uso del servicio, Reniec suspendió el acceso del Mininter como medida inmediata
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: entidad_relacionada, nombre: Reniec}
   - id: f2
     fuente: infobae-peru
@@ -69,14 +71,17 @@ fuentes:
       - id: c1
         texto: La exposición de datos reportados recientemente no fue producto de una vulneración a la seguridad del Reniec, sino del uso indebido de un usuario del Mininter
         tipo: textual
+        postura: afirma
         emisor: {rol: entidad_relacionada, nombre: Reniec}
       - id: c2
         texto: confirmaron lo señalado por el Registro Nacional de Identificación y Estado Civil (Reniec) respecto a que no se trató de un ataque, sino de una modalidad de scraping
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: entidad, nombre: Ministerio del Interior}
       - id: c3
         texto: A partir de este hecho, la Oficina General de Tecnologías de la Información y Comunicaciones (OGTIC) del Mininter ha implementado doce medidas de seguridad
         tipo: textual
+        postura: afirma
         emisor: {rol: entidad, nombre: Ministerio del Interior}
   - id: f3
     fuente: infobae-peru
@@ -87,8 +92,10 @@ fuentes:
       - id: c1
         texto: Entre los datos de los ciudadanos se encuentra los nombres, domicilios, fotos y firmas.
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: prensa, nombre: "Infobae, que cita a Perú21"}
       - id: c2
         texto: Filtran dirección, fotos y firmas de más de 15 millones de peruanos
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: Infobae}

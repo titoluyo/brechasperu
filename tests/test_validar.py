@@ -74,6 +74,10 @@ def test_el_registro_real_es_valido():
     # verificación y atribución
     (poner(["verificacion", "respaldo"], ["f1.c3"]), "exige en respaldo una cita con rol entidad"),
     (poner(["verificacion", "estado"], "confirmado_autoridad"), "con rol autoridad"),
+    (lambda d: d["fuentes"][0]["citas"][0].pop("postura"), "'postura' is a required property"),
+    (poner(["fuentes", 0, "citas", 0, "postura"], "contexto"), "tenga postura afirma"),
+    (poner(["verificacion", "estado"], "desmentido"), "tenga postura niega"),
+    (poner(["verificacion"], {"estado": "afirmado_por_atacante", "fecha": "2026-12-20", "respaldo": ["f1.c3"]}), "solo lo afirma el atacante"),
     (poner(["verificacion", "estado"], "verificado"), "exige describir el contraste"),
     (sin_resolver(proxima_revision="2027-01-10"), "falta_confirmar"),
     (sin_resolver(falta_confirmar=["entidad"]), "exige proxima_revision"),

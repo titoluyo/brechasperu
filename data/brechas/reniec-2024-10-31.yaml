@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: reniec-2024-10-31
 estado_editorial: borrador
 entidad: reniec
@@ -46,10 +46,12 @@ fuentes:
       - id: c1
         texto: "datos de 32 millones de ciudadanos, que incluyen nombre, fecha de nacimiento, dirección, detalles de los padres, detalles del trabajo, etc."
         tipo: textual
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por El Comercio"}
       - id: c2
         texto: "Esa información es falsa, la base de datos no ha sido vulnerada, la imagen que circulan en redes sociales tiene rubros que no se contemplan en registro de nuestra entidad."
         tipo: textual
+        postura: niega
         emisor: {rol: entidad, nombre: Reniec}
   - id: f2
     fuente: gestion
@@ -60,4 +62,5 @@ fuentes:
       - id: c1
         texto: "la entidad calificó como “totalmente falso” el rumor que circula en las redes y reiteró que su base de datos se encuentra intacta"
         tipo: parafrasis
+        postura: niega
         emisor: {rol: entidad, nombre: Reniec}

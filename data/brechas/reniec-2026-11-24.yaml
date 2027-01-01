@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: reniec-2026-11-24
 estado_editorial: borrador
 entidad: reniec
@@ -44,16 +44,20 @@ fuentes:
       - id: c1
         texto: "El anunciante asegura disponer de información biométrica de ciudadanos peruanos, como huellas dactilares, registros del iris y fotografías faciales"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por El Comercio"}
       - id: c2
         texto: "asegura haber obtenido información personal, incluida información biométrica, de más de 33 millones de ciudadanos peruanos"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por El Comercio"}
       - id: c3
         texto: "no ha identificado vulneraciones en sus bases de datos ni en su infraestructura de certificación digital"
         tipo: parafrasis
+        postura: niega
         emisor: {rol: entidad, nombre: Reniec}
       - id: c4
         texto: "el comunicado no detalla las pruebas técnicas realizadas ni permite establecer de manera independiente la autenticidad de la información ofrecida"
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: El Comercio}

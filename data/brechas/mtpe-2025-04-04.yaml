@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: mtpe-2025-04-04
 estado_editorial: borrador
 entidad: mtpe
@@ -43,6 +43,7 @@ fuentes:
       - id: c1
         texto: "el Reniec también cortó este servicio al Ministerio de Trabajo y Promoción del Empleo por el uso indebido de uno de sus usuarios, hecho que ya fue denunciado ante las autoridades correspondientes"
         tipo: textual
+        postura: afirma
         emisor: {rol: entidad_relacionada, nombre: Reniec}
   - id: f2
     fuente: rpp
@@ -53,4 +54,5 @@ fuentes:
       - id: c1
         texto: "También se han detectado casos similares en el Ministerio de Trabajo, Ministerio de Inclusión Social y el Ministerio de Salud"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: entidad_relacionada, nombre: Reniec}

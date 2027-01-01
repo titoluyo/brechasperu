@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: pnp-2025-09-04
 estado_editorial: borrador
 entidad: pnp
@@ -48,18 +48,22 @@ fuentes:
       - id: c1
         texto: "se detallan los nombres y apellidos de los agentes, así como sus fotos, teléfonos, áreas en las que laboraron, sus cambios de puestos desde el 2022, entre otros datos personales"
         tipo: textual
+        postura: afirma
         emisor: {rol: prensa, nombre: El Comercio}
       - id: c2
         texto: "se activó el plan de contingencia, procediéndose a la suspensión de los servicios"
         tipo: textual
+        postura: contexto
         emisor: {rol: entidad, nombre: Policía Nacional del Perú}
       - id: c3
         texto: "se trataría de una “posible vulneración” de los servidores gestionados por la Dirin, sin confirmar el ‘hackeo’"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: entidad, nombre: Policía Nacional del Perú}
       - id: c4
         texto: "fue el personal de la División de Seguridad Digital de la Dirección de Inteligencia de la PNP el que alertó, el 4 de septiembre, sobre lo ocurrido"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: entidad, nombre: Policía Nacional del Perú}
   - id: f2
     fuente: infobae-peru
@@ -70,6 +74,7 @@ fuentes:
       - id: c1
         texto: "la Policía Nacional del Perú confirmó la vulneración de sus servidores y activó un plan de contingencia para contener el incidente"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: entidad, nombre: "Policía Nacional del Perú, citada por Infobae"}
   - id: f3
     fuente: infobae-peru
@@ -80,4 +85,5 @@ fuentes:
       - id: c1
         texto: "miles de documentos internos atribuidos a la Dirección de Inteligencia (Dirin) de la Policía Nacional del Perú fueron liberados en un canal público de Telegram"
         tipo: textual
+        postura: afirma
         emisor: {rol: prensa, nombre: Infobae}

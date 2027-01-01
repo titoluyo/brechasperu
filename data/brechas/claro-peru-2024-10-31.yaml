@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: claro-peru-2024-10-31
 estado_editorial: borrador
 entidad: claro-peru
@@ -43,6 +43,7 @@ fuentes:
       - id: c1
         texto: "difundió una supuesta base de datos con 15 millones de números de teléfono de la Claro Perú"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por El Comercio"}
   - id: f2
     fuente: infobae-peru
@@ -53,12 +54,15 @@ fuentes:
       - id: c1
         texto: "dicha información no coincide, ni en formato ni en contenido, con la que maneja Claro"
         tipo: parafrasis
+        postura: niega
         emisor: {rol: entidad, nombre: Claro Perú}
       - id: c2
         texto: "hasta el momento no se ha detectado ninguna vulneración"
         tipo: textual
+        postura: niega
         emisor: {rol: entidad, nombre: Claro Perú}
       - id: c3
         texto: "continuamos realizando una revisión exhaustiva para asegurar la tranquilidad y la continuidad del servicio para nuestros clientes"
         tipo: textual
+        postura: contexto
         emisor: {rol: entidad, nombre: Claro Perú}

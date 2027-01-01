@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: win-2026-01-13
 estado_editorial: borrador
 entidad: win
@@ -45,12 +45,15 @@ fuentes:
       - id: c1
         texto: "contendría información correspondiente a 293.573 clientes del proveedor de internet"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Infobae"}
       - id: c2
         texto: "Entre los datos expuestos se encontrarían nombres completos, números de teléfono, correos electrónicos, identificadores personales y otros registros asociados a los usuarios del servicio."
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Infobae"}
       - id: c3
         texto: "la empresa aseguró que el servicio opera con normalidad y que no se habría producido ningún hackeo, aunque evitó detallar el origen del correo o cómo se obtuvo la información utilizada en el envío masivo"
         tipo: parafrasis
+        postura: niega
         emisor: {rol: entidad, nombre: "WIN, en respuestas a clientes citadas por Infobae"}

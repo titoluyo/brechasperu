@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: inkafarma-2025-02-07
 estado_editorial: borrador
 entidad: inkafarma
@@ -51,14 +51,17 @@ fuentes:
       - id: c1
         texto: "la vulneración ocurrió el 6 de febrero de 2025 y afecta aproximadamente a 3,9 millones de registros"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por el Centro Nacional de Seguridad Digital"}
       - id: c2
         texto: "Entre los datos supuestamente expuestos se incluiría información confidencial de los clientes, como números de identificación (DNI), números de teléfono, direcciones de correo electrónico, nombres, fechas de nacimiento y otros detalles personales."
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Infobae"}
       - id: c3
         texto: "la institución dio aviso de esta el 7 de febrero"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: autoridad, nombre: "Centro Nacional de Seguridad Digital, citado por Infobae"}
   - id: f2
     fuente: gestion
@@ -69,12 +72,15 @@ fuentes:
       - id: c1
         texto: "Dicha información no corresponde a un evento actual, sino a un incidente ya resuelto."
         tipo: textual
+        postura: afirma
         emisor: {rol: entidad, nombre: Inkafarma}
       - id: c2
         texto: "no se ha comprometido información sensible, médica (recetas) o financiera como tarjetas de débito o crédito"
         tipo: textual
+        postura: contexto
         emisor: {rol: entidad, nombre: Inkafarma}
       - id: c3
         texto: "Nuestros equipos han tomado todas las medidas correctivas necesarias para reforzar la seguridad de la información dentro de la compañía"
         tipo: textual
+        postura: afirma
         emisor: {rol: entidad, nombre: Inkafarma}

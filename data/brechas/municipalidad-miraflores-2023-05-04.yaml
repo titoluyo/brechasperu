@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: municipalidad-miraflores-2023-05-04
 estado_editorial: borrador
 entidad: municipalidad-miraflores
@@ -50,14 +50,17 @@ fuentes:
       - id: c1
         texto: "la falla detectada permitía ver los datos registrados por todos los usuarios en esta plataforma digital a través de un hipervínculo y un código"
         tipo: textual
+        postura: afirma
         emisor: {rol: prensa, nombre: El Comercio}
       - id: c2
         texto: "inició una investigación en relación a esta denuncia el 4 de mayo del 2023"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: autoridad, nombre: "Autoridad Nacional de Protección de Datos Personales, citada por El Comercio"}
       - id: c3
         texto: "no se cumplió con el deber de confidencialidad ni con implementar medidas de seguridad para el tratamiento de los datos"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: autoridad, nombre: "Autoridad Nacional de Protección de Datos Personales, citada por El Comercio"}
   - id: f2
     fuente: la-republica
@@ -68,6 +71,7 @@ fuentes:
       - id: c1
         texto: "detectó un primer enlace en su página web que revelaba información como números de celular y contraseñas de correos electrónicos"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: prensa, nombre: "La Encerrona, citada por La República"}
   - id: f3
     fuente: infobae-peru
@@ -79,8 +83,10 @@ fuentes:
       - id: c1
         texto: "la Autoridad Nacional de Protección de Datos Personales la sancionaba con más de 44 UIT de multa por el hackeo ocurrido en 2023, según lo revelado por La Encerrona"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: autoridad, nombre: "Autoridad Nacional de Protección de Datos Personales, citada por Infobae"}
       - id: c2
         texto: "Los recursos de reconsideración y apelación presentados por la municipalidad fueron rechazados"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: prensa, nombre: Infobae}

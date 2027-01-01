@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: dini-2026-03-03
 estado_editorial: borrador
 entidad: dini
@@ -43,12 +43,15 @@ fuentes:
       - id: c1
         texto: "no existe ninguna vulneración a los sistemas informáticos de la DINI"
         tipo: parafrasis
+        postura: niega
         emisor: {rol: entidad, nombre: "Presidencia del Consejo de Ministros, a la que está adscrita la DINI"}
       - id: c2
         texto: "las supuestas credenciales filtradas no corresponden a sistemas activos de la DINI"
         tipo: parafrasis
+        postura: niega
         emisor: {rol: entidad, nombre: "Presidencia del Consejo de Ministros, a la que está adscrita la DINI"}
       - id: c3
         texto: "anunciaron la publicación de credenciales de acceso y datos sensibles, presentando capturas de pantalla como “pruebas” del presunto hackeo"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Grupos que se atribuyeron el hecho, citados por Infobae"}

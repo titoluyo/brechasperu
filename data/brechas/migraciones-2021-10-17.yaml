@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: migraciones-2021-10-17
 estado_editorial: borrador
 entidad: migraciones
@@ -50,6 +50,7 @@ fuentes:
       - id: c1
         texto: "A través de un reportaje periodístico emitido la noche de ayer domingo 17 de octubre se ha tomado conocimiento de la presunta filtración de datos personales que se habría realizado desde la sede del aeropuerto internacional Jorge Chávez"
         tipo: textual
+        postura: contexto
         emisor: {rol: autoridad, nombre: Ministerio de Justicia y Derechos Humanos}
   - id: f2
     fuente: minjusdh
@@ -61,12 +62,15 @@ fuentes:
       - id: c1
         texto: "no garantizó la confidencialidad de los datos de las personas que ingresan y salen del país, debido a que estos eran compartidos a través de grupos de WhatsApp desde los teléfonos móviles personales de los trabajadores del área de control migratorio"
         tipo: textual
+        postura: afirma
         emisor: {rol: autoridad, nombre: Autoridad Nacional de Protección de Datos Personales}
       - id: c2
         texto: "ha sancionado en primera instancia a la Superintendencia Nacional de Migraciones por filtración de datos personales con una multa ascendente a 171 644 soles"
         tipo: textual
+        postura: afirma
         emisor: {rol: autoridad, nombre: Ministerio de Justicia y Derechos Humanos}
       - id: c3
         texto: "La resolución emitida por la Dirección de Protección de Datos Personales se encuentra en plazo para ser apelada"
         tipo: textual
+        postura: contexto
         emisor: {rol: autoridad, nombre: Ministerio de Justicia y Derechos Humanos}

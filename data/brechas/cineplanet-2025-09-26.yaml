@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: cineplanet-2025-09-26
 estado_editorial: borrador
 entidad: cineplanet
@@ -48,10 +48,12 @@ fuentes:
       - id: c1
         texto: "asegura haber filtrado una base de datos con información de más de 2 millones de clientes de la empresa Cineplanet en Perú"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Infobae"}
       - id: c2
         texto: "los archivos contendrían nombres completos, números de DNI, direcciones de correo electrónico y datos de tarjetas bancarias con CVV"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Infobae"}
   - id: f2
     fuente: infobae-peru
@@ -62,8 +64,10 @@ fuentes:
       - id: c1
         texto: "podemos asegurar que la base de datos de Cineplanet no ha sido vulnerada, según nuestra auditoría de seguridad de datos"
         tipo: textual
+        postura: niega
         emisor: {rol: entidad, nombre: Cineplanet}
       - id: c2
         texto: "no almacena datos sensibles de tarjetas como: número completo, CVV, fecha de expiración"
         tipo: textual
+        postura: contexto
         emisor: {rol: entidad, nombre: Cineplanet}

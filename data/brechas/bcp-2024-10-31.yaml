@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: bcp-2024-10-31
 estado_editorial: borrador
 entidad: bcp
@@ -40,10 +40,12 @@ fuentes:
       - id: c1
         texto: "No hemos detectado ninguna vulneración de nuestros sistemas ni de nuestra base de datos."
         tipo: textual
+        postura: niega
         emisor: {rol: entidad, nombre: BCP}
       - id: c2
         texto: "Como medida preventiva, estamos reforzando nuestro sistema de monitoreo de seguridad"
         tipo: textual
+        postura: contexto
         emisor: {rol: entidad, nombre: BCP}
   - id: f2
     fuente: la-republica
@@ -54,4 +56,5 @@ fuentes:
       - id: c1
         texto: "BCP emitió su comunicado este jueves 31 de octubre."
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: La República}

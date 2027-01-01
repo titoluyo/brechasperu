@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: mininter-2022-04-29
 estado_editorial: borrador
 entidad: mininter
@@ -45,10 +45,12 @@ fuentes:
       - id: c1
         texto: "Los cibercriminales afirman haber accedido a los sistemas de la Dirección General de Inteligencia (Digimin) del Ministerio del Interior"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Grupo de extorsión, citado por La República"}
       - id: c2
         texto: "exige un pago millonario al Gobierno peruano a cambio de no divulgar información sensible"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Grupo de extorsión, citado por La República"}
   - id: f2
     fuente: rpp
@@ -59,12 +61,15 @@ fuentes:
       - id: c1
         texto: "la información fue obtenida solo al atacar 2 correos de la DIGIMIN, los cuales marcaron los más de 300 mensajes bajo la etiqueta “secreto”"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Grupo de extorsión, citado por RPP"}
       - id: c2
         texto: "en los correos se revelan los nombres de trabajadores de la propia DIGIMIN, así como los datos privados de las personas a seguir"
         tipo: textual
+        postura: afirma
         emisor: {rol: prensa, nombre: RPP}
       - id: c3
         texto: "No ha habido ninguna comunicación por parte de las entidades involucradas."
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: RPP}

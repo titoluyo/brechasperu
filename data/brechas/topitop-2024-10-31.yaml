@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: topitop-2024-10-31
 estado_editorial: borrador
 entidad: topitop
@@ -42,6 +42,7 @@ fuentes:
       - id: c1
         texto: "información sobre 1′810.084 clientes, que abarcan detalles como nombres, identificaciones, direcciones de correo electrónico, números de teléfono y más"
         tipo: textual
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por El Comercio"}
   - id: f2
     fuente: el-comercio
@@ -53,4 +54,5 @@ fuentes:
       - id: c1
         texto: "habría publicado supuesta información de 1 millón 800 mil clientes de la cadena de tiendas Topitop"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por El Comercio"}

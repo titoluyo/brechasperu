@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: pnp-2026-06-03
 estado_editorial: borrador
 entidad: pnp
@@ -43,12 +43,15 @@ fuentes:
       - id: c1
         texto: "Estoy vendiendo un total de trescientas mil carpetas, siete punto ocho gigabytes por setecientos dólares."
         tipo: textual
+        postura: afirma
         emisor: {rol: atacante, nombre: "Grupo que se atribuyó el hecho, citado por Infobae"}
       - id: c2
         texto: "Los archivos sustraídos incluyen DNI, código ZIP, referencias familiares y datos operativos de la Dirección Antidrogas (Dirandro)."
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: prensa, nombre: "Ocurre Ahora, citado por Infobae"}
       - id: c3
         texto: "la institución no ha confirmado ni descartado oficialmente la violación de la base de datos de la Dirandro"
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: Infobae}

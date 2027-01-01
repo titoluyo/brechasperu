@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: interbank-2024-10-30
 estado_editorial: borrador
 entidad: interbank
@@ -62,14 +62,17 @@ fuentes:
       - id: c1
         texto: Hemos identificado que algunos datos de un grupo de clientes han sido expuestos por un tercero sin nuestra autorización.
         tipo: textual
+        postura: afirma
         emisor: {rol: entidad, nombre: Interbank}
       - id: c2
         texto: desplegamos medidas adicionales de seguridad incluyendo un monitoreo especial, tanto de las operaciones como de la información de nuestros clientes
         tipo: textual
+        postura: contexto
         emisor: {rol: entidad, nombre: Interbank}
       - id: c3
         texto: "Este usuario afirma tener más de 3.7 terabytes (TB) de datos de tres millones de personas, los cuales serían: nombres, fecha de nacimiento, direcciones, teléfonos, correos, datos de tarjetas, CVV, contraseñas, credenciales de API internas, LDAP, credenciales de acceso a la base de datos del banco en Azure, transacciones bancarias, saldos en Tunki."
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Gestión"}
   - id: f2
     fuente: infobae-peru
@@ -80,10 +83,12 @@ fuentes:
       - id: c1
         texto: fue un tercero quien extorsionó a la entidad financiera para no filtrar la información de sus clientes
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: entidad, nombre: Gerencia general de Interbank}
       - id: c2
         texto: la información expuesta no pone en riesgo las cuentas ni los productos financieros que tienen con nosotros
         tipo: textual
+        postura: afirma
         emisor: {rol: entidad, nombre: Gerencia general de Interbank}
   - id: f3
     fuente: infobae-peru
@@ -94,8 +99,10 @@ fuentes:
       - id: c1
         texto: anunció el inició de un proceso de fiscalización
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: autoridad, nombre: Ministerio de Justicia y Derechos Humanos}
       - id: c2
         texto: la Fiscalía en Ciberdelincuencia de Lima Centro ha iniciado diligencias preliminares contra los responsables de la presunta filtración de información de clientes
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: autoridad, nombre: Ministerio Público}

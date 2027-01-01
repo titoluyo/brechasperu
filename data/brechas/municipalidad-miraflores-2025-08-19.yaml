@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: municipalidad-miraflores-2025-08-19
 estado_editorial: borrador
 entidad: municipalidad-miraflores
@@ -45,12 +45,15 @@ fuentes:
       - id: c1
         texto: "publicó en X y canales de Telegram un archivo con 103,744 registros actualizados de usuarios vinculados al municipio"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Grupo que se atribuyó el hecho, citado por Infobae"}
       - id: c2
         texto: "En el paquete se incluyen nombres, apellidos, números de DNI, correos electrónicos, teléfonos celulares y otra información sensible."
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: Infobae}
       - id: c3
         texto: "la comuna guarda silencio oficial tras la nueva filtración"
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: Infobae}

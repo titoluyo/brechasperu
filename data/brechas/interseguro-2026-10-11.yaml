@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: interseguro-2026-10-11
 estado_editorial: borrador
 entidad: interseguro
@@ -51,22 +51,27 @@ fuentes:
       - id: c1
         texto: "el 7 de octubre detectó que un ciberdelincuente accedió de manera indebida a información almacenada en sus sistemas"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: entidad, nombre: Interseguro}
       - id: c2
         texto: "la información involucrada corresponde principalmente a datos de identificación, datos de contacto y números de póliza"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: entidad, nombre: Interseguro}
       - id: c3
         texto: "informó a las autoridades competentes y notificó a los clientes cuyos datos pudieron verse comprometidos"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: entidad, nombre: Interseguro}
       - id: c4
         texto: "el bloqueo de los accesos comprometidos, la renovación masiva de credenciales y llaves de seguridad, y el fortalecimiento de los controles de protección de su infraestructura tecnológica"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: entidad, nombre: Interseguro}
       - id: c5
         texto: "aún no puede precisar la cantidad de clientes afectados o cómo se produjo el fallo"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: entidad, nombre: Interseguro}
   - id: f2
     fuente: infobae-peru
@@ -77,8 +82,10 @@ fuentes:
       - id: c1
         texto: "varios usuarios reportaran la recepción de un correo electrónico atribuido a Interseguro el domingo previo al reporte"
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: Infobae}
       - id: c2
         texto: "También se señala la posible presencia de documentos nacionales de identidad (DNI), información relacionada con el Seguro Obligatorio de Accidentes de Tránsito (SOAT) y datos financieros."
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Grupo de extorsión, citado por Infobae"}

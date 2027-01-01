@@ -63,7 +63,8 @@ Qué tan establecido está que el incidente ocurrió, de 0 a 0,99: `1 − ∏(1 
 
 - Varias notas del mismo medio cuentan una vez.
 - Un medio que solo recoge al atacante aporta 0,25 como máximo, y todos los que lo recojan cuentan como uno.
-- Si la entidad lo desmintió, su negación no suma.
+- Solo suman las citas con `postura: afirma`. Las que niegan el hecho o dan contexto, como «nadie lo ha verificado», no cambian el resultado.
+- Si ninguna cita afirma el hecho, no hay confianza (`null`), que no es lo mismo que cero.
 - `p` es el nivel inicial de la fuente hasta que el paquete B-8 lo ajuste con su reputación.
 
 Límite conocido: dos medios que copian la misma nota cuentan como independientes. B-8 debe detectarlo.

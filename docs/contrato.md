@@ -1,4 +1,4 @@
-# Contrato de datos, versión 1
+# Contrato de datos, versión 2
 
 Lo que comparten el monitor y el sitio. Si cambia la forma de los archivos, cambia `version_esquema` y se actualizan el esquema, el validador, las fichas y este documento en el mismo commit.
 
@@ -24,12 +24,14 @@ fuentes:
       - id: c3
         texto: Este usuario afirma tener...
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Gestión"}
 ```
 
 Así el sitio puede mostrar «según el atacante» junto a ese dato, aunque la entidad haya confirmado el caso. **Quien consuma estos datos debe mostrar esa atribución**, y los puntajes deben distinguirla.
 
 - `tipo: textual` son palabras del emisor. `parafrasis` es el medio contando lo que dijo. El texto se copia literal del medio en ambos casos.
+- `postura` dice qué sostiene la cita sobre si el incidente ocurrió: `afirma`, `niega` o `contexto` (avisos, medidas, fechas, «nadie lo ha verificado»). Describe lo que dice el emisor, no si tiene razón. Un «posible» o una investigación abierta es `contexto`. La confianza solo suma las que afirman.
 - Se cita a instituciones y medios. Nunca se escribe el nombre de una persona afectada o sindicada, aunque la prensa la nombre.
 
 ## Desconocido no es lo mismo que negativo
@@ -40,7 +42,7 @@ Así el sitio puede mostrar «según el atacante» junto a ese dato, aunque la e
 
 ## Verificación
 
-El estado se sostiene en citas: `confirmado_entidad` y `desmentido` exigen una de la entidad, `confirmado_autoridad` una de la autoridad. Un caso sin resolver debe decir quién no ha confirmado (`falta_confirmar`) y cuándo se revisa (`proxima_revision`, 30 días como máximo).
+El estado se sostiene en citas: `confirmado_entidad` y `desmentido` exigen una de la entidad, `confirmado_autoridad` una de la autoridad. Esa cita debe tener la postura que corresponde: `niega` en los desmentidos, `afirma` en los confirmados. En `afirmado_por_atacante`, nadie más puede tener `postura: afirma`. Un caso sin resolver debe decir quién no ha confirmado (`falta_confirmar`) y cuándo se revisa (`proxima_revision`, 30 días como máximo).
 
 ## Qué comprueba el validador
 
@@ -49,9 +51,14 @@ El estado se sostiene en citas: `confirmado_entidad` y `desmentido` exigen una d
 - archivos que no cumplen el esquema, claves repetidas, nombres que no coinciden;
 - entidades, fuentes, términos o citas que no existen, y URL que no son del medio declarado;
 - fechas imposibles, futuras, desordenadas o sin un hecho que las respalde;
-- verificación sin respaldo, y publicar un caso sin confirmar que solo tiene fuentes de nivel D o E;
+- verificación sin respaldo o con una postura que la contradice, y publicar un caso sin confirmar que solo tiene fuentes de nivel D o E;
 - correos, celulares, números de 8 dígitos, tarjetas o cuentas, y enlaces `.onion`.
 
 Los **avisos** piden una lectura humana: «habría», «por confirmar», «incumplió» o valoraciones en texto propio.
 
-No comprueba que una cita sea literal ni que una URL siga viva, ni reconoce nombres de personas. Eso le toca a quien revisa.
+No comprueba que una cita sea literal, que su postura esté bien elegida ni que una URL siga viva, ni reconoce nombres de personas. Eso le toca a quien revisa.
+
+## Cambios
+
+- **2:** cada cita lleva `postura`. Antes, la advertencia de un medio contaba como respaldo del hecho.
+- **1:** versión inicial.

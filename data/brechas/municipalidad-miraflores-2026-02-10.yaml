@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: municipalidad-miraflores-2026-02-10
 estado_editorial: borrador
 entidad: municipalidad-miraflores
@@ -50,18 +50,22 @@ fuentes:
       - id: c1
         texto: "afectó a más de 60.000 personas y 2.000 empresas"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: prensa, nombre: "La Encerrona, citada por La República"}
       - id: c2
         texto: "accesible para cualquiera que tuviera el enlace o que supiera cómo modificar la URL para consultar información de terceros"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: prensa, nombre: "La Encerrona, citada por La República"}
       - id: c3
         texto: "El documento contiene el nombre completo, DNI, número de celular, dirección física, mapa del predio"
         tipo: textual
+        postura: afirma
         emisor: {rol: prensa, nombre: La República}
       - id: c4
         texto: "esta data tributaria no ha sido expuesta"
         tipo: textual
+        postura: niega
         emisor: {rol: entidad, nombre: Municipalidad de Miraflores}
   - id: f2
     fuente: infobae-peru
@@ -72,8 +76,10 @@ fuentes:
       - id: c1
         texto: "se procedió de inmediato a bloquear el acceso irregular, en el menor tiempo posible, con el fin de proteger la privacidad de nuestros vecinos"
         tipo: textual
+        postura: contexto
         emisor: {rol: entidad, nombre: Municipalidad de Miraflores}
       - id: c2
         texto: "el 9 de febrero se solicitó la “apertura de una investigación e intervención del Ministerio Público”"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: entidad, nombre: Municipalidad de Miraflores}

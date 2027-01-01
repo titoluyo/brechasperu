@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: essalud-2026-10-22
 estado_editorial: borrador
 entidad: essalud
@@ -44,12 +44,15 @@ fuentes:
       - id: c1
         texto: "aseguró haber comprometido a la institución. La publicación incluye una muestra de los supuestos datos obtenidos."
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Infobae"}
       - id: c2
         texto: "como nombres, sexo, direcciones, números telefónicos y documentos de identidad. También se mencionan códigos de fichas, solicitudes de traslado, referencias y citas entre establecimientos hospitalarios"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Infobae"}
       - id: c3
         texto: "Tampoco constituye, por sí solo, una confirmación oficial de que la institución haya sufrido un ataque informático."
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: Infobae}

@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: colegio-franco-peruano-2025-11-10
 estado_editorial: borrador
 entidad: colegio-franco-peruano
@@ -40,4 +40,5 @@ fuentes:
       - id: c1
         texto: "En relación con el colegio Franco Peruano, consiguió datos de 296 docentes, 752 alumnos y 2.551 familias."
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Atacante entrevistado por Hildebrandt en sus Trece, citado por Infobae"}

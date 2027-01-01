@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: upc-2024-12-09
 estado_editorial: borrador
 entidad: upc
@@ -51,10 +51,12 @@ fuentes:
       - id: c1
         texto: "afirmó haber filtrado 25 gigabytes de información sensible perteneciente a la Universidad Peruana de Ciencias Aplicadas (UPC) en BreachForums"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Infobae"}
       - id: c2
         texto: "confirmó estar al tanto de los comentarios sobre la presunta filtración y señaló que ha tomado acciones inmediatas para investigar lo sucedido"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: entidad, nombre: UPC}
   - id: f2
     fuente: el-comercio
@@ -66,6 +68,7 @@ fuentes:
       - id: c1
         texto: "nombres completos, códigos de estudiantes, direcciones de correo electrónico personales y de la universidad, números de teléfono personales, fotos de estudiantes (incluyendo del carne universitario)"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por El Comercio"}
   - id: f3
     fuente: infobae-peru
@@ -77,8 +80,10 @@ fuentes:
       - id: c1
         texto: "tras el ataque, se aplicarán protocolos correctivos que han demostrado ser efectivos para prevenir nuevos accesos no autorizados"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: entidad, nombre: UPC}
       - id: c2
         texto: "mantendremos a la comunidad informada a través de nuestros canales oficiales"
         tipo: textual
+        postura: contexto
         emisor: {rol: entidad, nombre: UPC}

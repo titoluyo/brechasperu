@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: hosting-peru-2026-10-19
 estado_editorial: borrador
 entidad: hosting-peru
@@ -43,8 +43,10 @@ fuentes:
       - id: c1
         texto: "el material contendría más de 650.000 registros de suscriptores y correos electrónicos, incluidos nombres completos, números de DNI y contraseñas o tokens almacenados mediante MD5"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Infobae"}
       - id: c2
         texto: "Estas afirmaciones no han sido verificadas de manera independiente."
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: Infobae}

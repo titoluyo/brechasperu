@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: bcp-2019-12-03
 estado_editorial: borrador
 entidad: bcp
@@ -65,14 +65,17 @@ fuentes:
       - id: c1
         texto: "permitió a terceros acceder a datos de identificación personal de un grupo de clientes y, en algunos casos, números de tarjetas, cuentas y saldos"
         tipo: textual
+        postura: afirma
         emisor: {rol: entidad, nombre: BCP}
       - id: c2
         texto: "la brecha de seguridad que permitió el ataque en 2018 ya fue cerrada"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: entidad, nombre: BCP}
       - id: c3
         texto: "se encuentra en proceso de contactar a sus clientes para informarle de la situación"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: entidad, nombre: BCP}
   - id: f2
     fuente: minjusdh
@@ -83,6 +86,7 @@ fuentes:
       - id: c1
         texto: "ha iniciado un procedimiento administrativo sancionador a la entidad financiera BCP debido a una presunta violación a su sistema de seguridad"
         tipo: textual
+        postura: contexto
         emisor: {rol: autoridad, nombre: Ministerio de Justicia y Derechos Humanos}
   - id: f3
     fuente: minjusdh
@@ -93,8 +97,10 @@ fuentes:
       - id: c1
         texto: "El 26 de julio y 23 de noviembre de 2018, el BCP comunicó a la ANPD que sufrió un ataque cibernético en el que terceros accedieron a datos financieros personales de un grupo de clientes referidos a números de tarjetas, cuentas y saldos"
         tipo: textual
+        postura: afirma
         emisor: {rol: autoridad, nombre: Autoridad Nacional de Protección de Datos Personales}
       - id: c2
         texto: "emitió un pronunciamiento en primera instancia sancionando al Banco de Crédito del Perú S.A. (BCP) con una multa ascendente a S/ 166 000 (40 UITs) por no garantizar la confidencialidad de los datos personales de sus clientes"
         tipo: textual
+        postura: afirma
         emisor: {rol: autoridad, nombre: Autoridad Nacional de Protección de Datos Personales}

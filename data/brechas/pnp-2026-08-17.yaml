@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: pnp-2026-08-17
 estado_editorial: borrador
 entidad: pnp
@@ -51,20 +51,25 @@ fuentes:
       - id: c1
         texto: "La publicación atribuye al conjunto una cantidad de un millón y medio de registros, con información sobre direcciones, coordenadas GPS, teléfonos, correos electrónicos, estado migratorio e historial."
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Autor de la publicación, citado por Infobae"}
       - id: c2
         texto: "Entre los datos aparecen 31 personas con condición de refugiado, más de 400 con calidad humanitaria y cientos de menores de edad."
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: prensa, nombre: "Punto Final, citado por Infobae"}
       - id: c3
         texto: "El origen exacto de esta base no quedó establecido."
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: Infobae}
       - id: c4
         texto: "La Policía Nacional del Perú no respondió a las solicitudes de entrevista realizadas para conocer su posición sobre el contenido de la filtración."
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: Infobae}
       - id: c5
         texto: "La información apareció en junio de 2026 en un grupo abierto de Telegram."
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: Infobae}

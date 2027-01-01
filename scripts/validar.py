@@ -218,6 +218,15 @@ class Validador:
         exigido = estado.get("exige_rol")
         if exigido and exigido not in roles:
             self._error(donde, f"verificacion: «{v['estado']}» exige en respaldo una cita con rol {exigido}")
+        if exigido in roles:
+            postura = "niega" if v["estado"] == "desmentido" else "afirma"
+            if not any(citas[r]["emisor"]["rol"] == exigido and citas[r]["postura"] == postura
+                       for r in v["respaldo"] if r in citas):
+                self._error(donde, f"verificacion: «{v['estado']}» exige que esa cita de {exigido} tenga postura {postura}")
+        if v["estado"] == "afirmado_por_atacante":
+            for ref, c in citas.items():
+                if c["postura"] == "afirma" and c["emisor"]["rol"] != "atacante":
+                    self._error(donde, f"verificacion: solo lo afirma el atacante, pero {ref} ({c['emisor']['rol']}) tiene postura afirma")
         if v["estado"] == "verificado" and not b.get("contraste"):
             self._error(donde, "verificacion: «verificado» exige describir el contraste realizado")
         if v["estado"] not in ESTADOS_RESUELTOS:

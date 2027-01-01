@@ -15,7 +15,7 @@ FUENTES = {"oficial": 0.95, "medio-1": 0.80, "medio-2": 0.80, "blog": 0.40}
 
 
 def caso(estado="confirmado_entidad", citas=(("medio-1", "entidad"),), **campos):
-    """Ficha mínima. La cita n.º i de `citas` (fuente, rol[, fecha]) se llama f<i>.c1."""
+    """Ficha mínima. La cita n.º i de `citas` (fuente, rol[, fecha[, postura]]) se llama f<i>.c1."""
     return {
         "verificacion": {"estado": estado},
         "fechas": {},
@@ -23,7 +23,7 @@ def caso(estado="confirmado_entidad", citas=(("medio-1", "entidad"),), **campos)
         "afectados": [],
         "fuentes": [
             {"id": f"f{i}", "fuente": c[0], "fecha": c[2] if len(c) > 2 else "2026-01-01",
-             "citas": [{"id": "c1", "emisor": {"rol": c[1]}}]}
+             "citas": [{"id": "c1", "postura": c[3] if len(c) > 3 else "afirma", "emisor": {"rol": c[1]}}]}
             for i, c in enumerate(citas, 1)
         ],
         **campos,
@@ -163,8 +163,14 @@ def test_los_pesos_suman_100():
     ("afirmado_por_atacante", [("medio-1", "atacante")], 0.25),
     ("afirmado_por_atacante", [("medio-1", "atacante"), ("medio-2", "atacante")], 0.25),
     ("reportado", [("medio-1", "prensa"), ("medio-2", "atacante")], 0.85),
-    ("desmentido", [("medio-1", "entidad"), ("medio-2", "atacante")], 0.25),
-    ("desmentido", [("medio-1", "entidad")], 0.0),
+    ("desmentido", [("medio-1", "entidad", "2026-01-01", "niega"), ("medio-2", "atacante")], 0.25),
+    ("desmentido", [("medio-1", "entidad", "2026-01-01", "niega")], None),
+    # la advertencia del medio no respalda al atacante
+    ("afirmado_por_atacante", [("medio-1", "atacante"), ("medio-1", "prensa", "2026-01-01", "contexto")], 0.25),
+    ("afirmado_por_atacante", [("medio-1", "atacante"), ("medio-2", "prensa", "2026-01-01", "contexto")], 0.25),
+    # una negación de la entidad no suma aunque el caso siga abierto
+    ("en_verificacion", [("medio-1", "prensa"), ("medio-2", "entidad", "2026-01-01", "niega")], 0.80),
+    ("en_verificacion", [("medio-1", "prensa", "2026-01-01", "contexto")], None),
 ])
 def test_confianza(estado, citas, esperado):
     assert p.confianza(caso(estado, citas), FUENTES) == esperado
@@ -188,6 +194,10 @@ def test_ejemplos_del_registro():
     c = mi["comunicacion"]
     assert (c["puntaje"], c["minimo"], c["maximo"], c["cobertura"]) == (None, 38, 93, 45)
     assert mi["confianza"] == 0.80
+
+    # Casos que motivaron la postura: todos los afirma solo el atacante.
+    for caso_id in ("essalud-2026-10-22", "hosting-peru-2026-10-19", "topitop-2024-10-31"):
+        assert r[caso_id]["confianza"] == 0.25
 
     bb = r["bbva-peru-2024-11-11"]
     assert bb["riesgo"] == {"confirmado": None, "potencial": None}

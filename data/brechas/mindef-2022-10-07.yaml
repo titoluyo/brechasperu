@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: mindef-2022-10-07
 estado_editorial: borrador
 entidad: mindef
@@ -41,18 +41,22 @@ fuentes:
       - id: c1
         texto: "A la fecha se viene realizando un análisis forense de lo ocurrido y se han restringido todos los accesos a las redes del CC. FF. AA. e Instituciones Armadas"
         tipo: textual
+        postura: contexto
         emisor: {rol: entidad, nombre: Ministerio de Defensa}
       - id: c2
         texto: "se están tomando todas las acciones correspondientes para fortalecer la infraestructura informática y la seguridad digital de las Fuerzas Armadas"
         tipo: textual
+        postura: contexto
         emisor: {rol: entidad, nombre: Ministerio de Defensa}
       - id: c3
         texto: "se viene trabajando en una investigación para encontrar el origen del fallo que ha generado la mencionada fuga de información"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: entidad, nombre: Ministerio de Defensa}
       - id: c4
         texto: "más de 283 mil correos del Ejército y el Comando Conjunto de las Fuerzas Armadas del Perú"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: prensa, nombre: "La República, que cita a Ciper"}
   - id: f2
     fuente: la-republica
@@ -63,4 +67,5 @@ fuentes:
       - id: c1
         texto: "fueron sustraídos de las bases de datos del Ejército y del Comando Conjunto de las Fuerzas Armadas de Perú"
         tipo: textual
+        postura: afirma
         emisor: {rol: prensa, nombre: La República}

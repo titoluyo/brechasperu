@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: ucv-2025-10-21
 estado_editorial: borrador
 entidad: ucv
@@ -48,18 +48,22 @@ fuentes:
       - id: c1
         texto: "los atacantes han logrado tener acceso a nombres completos, códigos de estudiantes, documentos internos, fotografías y más información personal de alumnos y docentes de la UCV"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: prensa, nombre: "Noticias Trujillo, citado por Cutivalú"}
       - id: c2
         texto: "No hay un comunicado oficial aún, dado que es un caso que se encuentra bajo investigación por parte de nuestro equipo especializado en coordinación con expertos externos."
         tipo: textual
+        postura: contexto
         emisor: {rol: entidad, nombre: "Universidad César Vallejo, citada por Cutivalú"}
       - id: c3
         texto: "no se ha confirmado ningún impacto sobre los sistemas académicos ni administrativos críticos"
         tipo: textual
+        postura: contexto
         emisor: {rol: entidad, nombre: "Universidad César Vallejo, citada por Cutivalú"}
       - id: c4
         texto: "se están realizando acciones preventivas de refuerzo en la infraestructura tecnológica"
         tipo: textual
+        postura: contexto
         emisor: {rol: entidad, nombre: "Universidad César Vallejo, citada por Cutivalú"}
   - id: f2
     fuente: infobae-peru
@@ -70,4 +74,5 @@ fuentes:
       - id: c1
         texto: "Otra intervención reciente tuvo lugar en los servidores de la Universidad César Vallejo (UCV)."
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Atacante entrevistado por Hildebrandt en sus Trece, citado por Infobae"}

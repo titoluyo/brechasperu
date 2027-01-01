@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: telefonica-del-peru-2025-06-03
 estado_editorial: borrador
 entidad: telefonica-del-peru
@@ -48,10 +48,12 @@ fuentes:
       - id: c1
         texto: "el incidente afecta a un millón de registros, aunque no se trata de datos de clientes activos"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: entidad_relacionada, nombre: "Telefónica, antigua matriz"}
       - id: c2
         texto: "los datos comprometidos incluyen información confidencial como nombres completos, números de identificación nacional (DNI), números de teléfono móvil, planes de servicio y actualizaciones de estado"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: investigador, nombre: "HackManac, citada por Infobae"}
   - id: f2
     fuente: gestion
@@ -62,12 +64,15 @@ fuentes:
       - id: c1
         texto: "Nos encontramos investigando el alcance de la supuesta filtración de datos personales vinculados a posibles registros de clientes inactivos."
         tipo: textual
+        postura: contexto
         emisor: {rol: entidad, nombre: Movistar Perú}
       - id: c2
         texto: "no se ha identificado ningún incidente de seguridad que comprometa sus sistemas"
         tipo: parafrasis
+        postura: niega
         emisor: {rol: entidad, nombre: Movistar Perú}
       - id: c3
         texto: "el atacante asegura haber accedido a 22 millones de expedientes, aunque aclara que un solo cliente puede tener más de un expediente vinculado"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario que se atribuyó el hecho, citado por Gestión"}

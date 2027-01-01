@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:brechasperu:brecha:1",
+  "$id": "urn:brechasperu:brecha:2",
   "title": "Brecha",
   "description": "Un incidente de una entidad. Los puntajes no se guardan aquí: se calculan. Las reglas cruzadas están en scripts/validar.py.",
   "type": "object",
@@ -21,7 +21,7 @@
   ],
   "properties": {
     "version_esquema": {
-      "const": 1
+      "const": 2
     },
     "id": {
       "type": "string",
@@ -597,6 +597,7 @@
                 "id",
                 "texto",
                 "tipo",
+                "postura",
                 "emisor"
               ],
               "properties": {
@@ -617,6 +618,14 @@
                     "parafrasis"
                   ],
                   "description": "textual: palabras del emisor. parafrasis: el medio cuenta lo que dijo el emisor. El texto es literal del medio en ambos casos."
+                },
+                "postura": {
+                  "enum": [
+                    "afirma",
+                    "niega",
+                    "contexto"
+                  ],
+                  "description": "Qué dice la cita sobre si el incidente ocurrió. afirma: sostiene que ocurrió. niega: sostiene que no ocurrió. contexto: ninguna de las dos."
                 },
                 "emisor": {
                   "type": "object",

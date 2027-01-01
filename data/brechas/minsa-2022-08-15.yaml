@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: minsa-2022-08-15
 estado_editorial: borrador
 entidad: minsa
@@ -50,14 +50,17 @@ fuentes:
       - id: c1
         texto: "una base de datos del Ministerio de Salud (Minsa) con más de 44 mil pacientes está siendo vendido en internet"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: autoridad, nombre: "Presidencia del Consejo de Ministros, citada por RPP"}
       - id: c2
         texto: "asegura que los datos están actualizados hasta marzo de 2022 y mantiene el nombre completo del paciente, su fecha de nacimiento, historia clínica, su ubigeo, sus datos de domicilio, características físicas y números de documento de identidad"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por RPP"}
       - id: c3
         texto: "se pide contactar a los administradores de las bases de datos del Minsa para determinar la veracidad de la información"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: autoridad, nombre: "Presidencia del Consejo de Ministros, citada por RPP"}
   - id: f2
     fuente: gestion
@@ -68,8 +71,10 @@ fuentes:
       - id: c1
         texto: "no se sabe si este ha sido reportado por el Minsa"
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: Gestión}
       - id: c2
         texto: "El último 15 de agosto, el informe “Alerta integrada de seguridad digital”"
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: Gestión}

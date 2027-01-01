@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: udep-2025-10-21
 estado_editorial: borrador
 entidad: udep
@@ -43,6 +43,7 @@ fuentes:
       - id: c1
         texto: "Días después se reportó el hackeo de otra universidad, esta vez de la Universidad de Piura."
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: Cutivalú}
   - id: f2
     fuente: infobae-peru
@@ -53,4 +54,5 @@ fuentes:
       - id: c1
         texto: "accedió a registros de 1.714 matriculados en la Universidad de Piura"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Atacante entrevistado por Hildebrandt en sus Trece, citado por Infobae"}

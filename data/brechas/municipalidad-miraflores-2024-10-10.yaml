@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: municipalidad-miraflores-2024-10-10
 estado_editorial: borrador
 entidad: municipalidad-miraflores
@@ -56,14 +56,17 @@ fuentes:
       - id: c1
         texto: "Es clarísimo que hay una pérdida de confidencialidad de los datos de los contribuyentes."
         tipo: textual
+        postura: afirma
         emisor: {rol: autoridad, nombre: "Autoridad Nacional de Protección de Datos Personales, citada por El Comercio"}
       - id: c2
         texto: "Nombres completos, números de DNI y de teléfono, correos e incluso datos de las viviendas del distrito están al alcance de cualquier persona con acceso a esta plataforma."
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: El Comercio}
       - id: c3
         texto: "La publicación en el foro fue realizada el 28 de agosto."
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: El Comercio}
   - id: f2
     fuente: la-republica
@@ -74,14 +77,17 @@ fuentes:
       - id: c1
         texto: "ha revelado la filtración de datos personales de 82.000 vecinos de Miraflores"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: prensa, nombre: "La Encerrona, citada por La República"}
       - id: c2
         texto: "La información estaba expuesta a través de enlaces públicos, disponibles en el portal web de la municipalidad."
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: prensa, nombre: "La Encerrona, citada por La República"}
       - id: c3
         texto: "cuentan con el debido resguardo y protección de datos personales y financieros con carácter de confidencialidad"
         tipo: textual
+        postura: contexto
         emisor: {rol: entidad, nombre: Municipalidad de Miraflores}
   - id: f3
     fuente: el-comercio
@@ -93,8 +99,10 @@ fuentes:
       - id: c1
         texto: "según reveló el jueves el portal La Encerrona"
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: El Comercio}
       - id: c2
         texto: "implementaron “un conjunto de medidas de ciberseguridad mediante tokens dinámicos”"
         tipo: parafrasis
+        postura: contexto
         emisor: {rol: entidad, nombre: Municipalidad de Miraflores}

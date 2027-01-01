@@ -13,11 +13,10 @@ from datetime import date
 from math import prod
 from pathlib import Path
 
-VERSION = 1
+VERSION = 2
 
 NIVELES_RIESGO = ("bajo", "medio", "alto", "muy_alto")
 ROLES_CONFIRMAN = {"entidad", "entidad_relacionada", "autoridad"}
-ROLES_ENTIDAD = {"entidad", "entidad_relacionada"}
 
 PESOS = {
     "rapidez": 30,
@@ -39,7 +38,7 @@ CONFIANZA_MAXIMA = 0.99
 
 def citas_de(brecha: dict) -> dict[str, dict]:
     return {
-        f"{f['id']}.{c['id']}": {"rol": c["emisor"]["rol"], "fuente": f["fuente"], "fecha": f["fecha"]}
+        f"{f['id']}.{c['id']}": {"rol": c["emisor"]["rol"], "postura": c["postura"], "fuente": f["fuente"], "fecha": f["fecha"]}
         for f in brecha["fuentes"] for c in f["citas"]
     }
 
@@ -165,17 +164,18 @@ def comunicacion(brecha: dict, tax: dict) -> dict:
     }
 
 
-def confianza(brecha: dict, puntaje_fuente: dict[str, float]) -> float:
-    """Qué tan establecido está que el incidente ocurrió, de 0 a 0,99.
+def confianza(brecha: dict, puntaje_fuente: dict[str, float]) -> float | None:
+    """Qué tan establecido está que el incidente ocurrió, de 0 a 0,99. None si ninguna cita lo afirma.
 
     puntaje_fuente: confianza de cada fuente, inicial o ya ajustada por su reputación.
     """
-    desmentido = brecha["verificacion"]["estado"] == "desmentido"
     por_fuente: dict[str, set[str]] = {}
     for c in citas_de(brecha).values():
-        # Una negación no es evidencia de que el incidente ocurrió.
-        if not (desmentido and c["rol"] in ROLES_ENTIDAD):
+        # Negar el incidente o dar contexto no es evidencia de que ocurrió.
+        if c["postura"] == "afirma":
             por_fuente.setdefault(c["fuente"], set()).add(c["rol"])
+    if not por_fuente:
+        return None
     # Varias notas del mismo medio cuentan una vez.
     firmes = [puntaje_fuente[f] for f, roles in por_fuente.items() if roles - {"atacante"}]
     # Un medio que solo recoge al atacante prueba que la afirmación existe, no que sea cierta,

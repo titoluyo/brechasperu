@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: pnp-2025-08-04
 estado_editorial: borrador
 entidad: pnp
@@ -46,14 +46,17 @@ fuentes:
       - id: c1
         texto: "incluye denuncias, además de datos personales como teléfonos, domicilios, estado civil y placas vehiculares"
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: Infobae}
       - id: c2
         texto: "Punto Final accedió a una muestra del material filtrado, en la que aparecen denuncias presentadas en Lima, Cusco, Junín, Arequipa y otras regiones"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: prensa, nombre: "Punto Final, citado por Infobae"}
       - id: c3
         texto: "obtuvo acceso simplemente adquiriendo credenciales legítimas —usuario y contraseña— que circulan frecuentemente en grupos cerrados de Telegram, WhatsApp y otros espacios clandestinos"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Atacante entrevistado por Punto Final, citado por Infobae"}
   - id: f2
     fuente: la-republica
@@ -64,8 +67,10 @@ fuentes:
       - id: c1
         texto: "robado cerca de 80 GB de archivos que contienen datos personales de miles de ciudadanos"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Atacante entrevistado por Punto Final, citado por La República"}
       - id: c2
         texto: "Hasta el momento, ninguna autoridad ha emitido un pronunciamiento oficial sobre el incidente."
         tipo: textual
+        postura: contexto
         emisor: {rol: prensa, nombre: La República}

@@ -1,4 +1,4 @@
-version_esquema: 1
+version_esquema: 2
 id: sunat-2026-11-08
 estado_editorial: borrador
 entidad: sunat
@@ -44,16 +44,20 @@ fuentes:
       - id: c1
         texto: "los archivos contendrían números de RUC, razones sociales, estados de contribuyentes, condiciones de domicilio, direcciones y datos de ubicación geográfica"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por La República"}
       - id: c2
         texto: "una supuesta base de datos con más de 18,5 millones de registros de contribuyentes peruanos"
         tipo: parafrasis
+        postura: afirma
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por La República"}
       - id: c3
         texto: "no existe evidencia que respalde la afirmación del actor de amenazas sobre una vulneración informática"
         tipo: parafrasis
+        postura: niega
         emisor: {rol: entidad, nombre: Sunat}
       - id: c4
         texto: "los archivos difundidos presentan estructuras que no corresponden con sus bases de datos institucionales"
         tipo: parafrasis
+        postura: niega
         emisor: {rol: entidad, nombre: Sunat}
