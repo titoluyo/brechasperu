@@ -16,6 +16,10 @@ pip install -r requirements-dev.txt
 python scripts/validar.py && pytest -q
 ```
 
+## Criterios
+
+Qué se publica, cómo se redacta y cómo se corrige: [docs/criterios.md](docs/criterios.md). Base legal: [docs/normas.md](docs/normas.md).
+
 ## Sitio
 
 Está en `site/`, hecho con Astro. Cómo ejecutarlo y desplegarlo: [site/README.md](site/README.md).

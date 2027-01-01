@@ -5,7 +5,7 @@ Registro público de brechas de seguridad y exposición de datos personales en P
 Este documento está escrito para repartirse entre agentes: cada paquete de trabajo (sección 8) es autocontenido, con entradas, entregables, dependencias y criterio de terminado. Los contratos que comparten (sección 3) se fijan primero y no se cambian sin actualizar este documento.
 
 - Fecha de la investigación: 31 de diciembre de 2026.
-- Lo marcado con **[verificar]** es un dato legal o de contexto tomado de fuentes secundarias; hay que contrastarlo con el texto oficial antes de publicarlo.
+- Los datos legales se contrastaron con el texto oficial en F0-2. La referencia es [normas.md](normas.md); si este plan dice otra cosa, vale esa.
 
 ---
 
@@ -56,12 +56,12 @@ Ese es el espacio de brechasperu.
 
 ## 2. Contexto peruano que condiciona el diseño
 
-- **Ley 29733** de Protección de Datos Personales y su reglamento, **DS 016-2024-JUS**. Obliga a notificar incidentes de seguridad a la ANPD y a los titulares afectados en 48 horas desde que se toma conocimiento **[verificar alcance exacto: unas fuentes dicen todo incidente, otras solo los de cierta magnitud]**. Vigente desde marzo de 2025 **[verificar]**.
-- **ANPD** (Autoridad Nacional de Protección de Datos Personales, MINJUSDH): fiscaliza y sanciona. Multas en UIT, tope de 100 UIT **[verificar]**. Publica notas de sanciones en gob.pe.
+- **Ley 29733** de Protección de Datos Personales y su reglamento, **DS 016-2024-JUS**, vigente desde el 31 de marzo de 2025. Obliga a notificar en 48 horas a la ANPD los incidentes de cierta magnitud o con datos sensibles, y a las personas cuando las afecta en otros derechos (art. 34). No alcanza a todo incidente.
+- **ANPD** (Autoridad Nacional de Protección de Datos Personales, MINJUSDH): fiscaliza y sanciona. Multas en UIT, tope de 100 UIT y del 10 % de los ingresos anuales (Ley, art. 39). Publica notas de sanciones en gob.pe.
 - **CNSD** (Centro Nacional de Seguridad Digital, PCM): recibe reportes de incidentes digitales y publica «alertas integradas de seguridad digital». No se encontró un dataset abierto del Registro Nacional de Incidentes.
 - Otros actores: SBS (banca y seguros), Indecopi (consumidor), Osiptel (telecomunicaciones), DIVINDAT (PNP), Ministerio Público.
 - Tipos de dato propios: DNI, carné de extranjería, RUC, clave SOL, CCI y número de cuenta, tarjeta, número de celular vinculado a billeteras (Yape, Plin), historia clínica (SIS, EsSalud), AFP/ONP, placa vehicular, datos biométricos (RENIEC).
-- La obligación de 48 horas da una métrica nacional directa: quién avisó a tiempo y quién no.
+- La obligación de 48 horas **no** permite decir quién cumplió: la norma no exige un aviso público, tiene un umbral y las noticias rara vez dan la fecha de la notificación. Sí se pueden medir días entre hechos con fuente.
 
 ---
 
@@ -219,8 +219,8 @@ Conjunto de evaluación fijo: unas 100 notas etiquetadas a mano (brecha en Perú
 | Fase | Contenido |
 |---|---|
 | A1. MVP | Portada, listado con filtros (año, riesgo, verificación, sector, tipo de dato, público o privado), ficha de brecha, ficha de entidad, `/criterios/`, aviso legal, RSS, sitemap, SEO |
-| A2. Ciudadano | Guías por tipo de dato peruano; plantilla de solicitud de derecho de acceso (Ley 29733, plazos **[verificar]**) y ruta de reclamo ante ANPD, Indecopi o SBS; «Mis entidades» guardado solo en el navegador |
-| A3. Análisis | Estadísticas del registro, `/plazos/` con la regla de 48 horas, `/sanciones/` en UIT y soles, `/proveedores/`, informe anual |
+| A2. Ciudadano | Guías por tipo de dato peruano; plantilla de solicitud de derecho de acceso (Ley 29733; 20 días hábiles) y ruta de reclamo ante ANPD, Indecopi o SBS; «Mis entidades» guardado solo en el navegador |
+| A3. Análisis | Estadísticas del registro, `/plazos/` con los días entre hechos, `/sanciones/` en UIT y soles, `/proveedores/`, informe anual |
 | A4. Participación | Formulario de aviso cifrado, canal de descargo para entidades, canal de Telegram y de WhatsApp |
 | A5. Datos abiertos | Descarga CSV y JSON, API de solo lectura, servidor MCP |
 
@@ -238,7 +238,7 @@ Conjunto de evaluación fijo: unas 100 notas etiquetadas a mano (brecha en Perú
 Ordenadas por relación entre valor y esfuerzo.
 
 1. **Índice de transparencia por entidad.** Ranking público del puntaje de comunicación (4.4), con mejores y peores respuestas. Solo entran casos con cobertura de 70 o más. Es noticia por sí mismo y genera un incentivo para las entidades.
-2. **Reloj de las 48 horas.** Por caso: tiempo entre detección y aviso frente al plazo legal. Agregado: qué porcentaje cumple, por sector y por tipo de entidad.
+2. **Reloj de avisos.** Por caso: días entre la detección y cada aviso con fecha y fuente (autoridad, personas, público), con el plazo de 48 horas como referencia desde el 31 de marzo de 2025. No se publica un porcentaje de cumplimiento (ver [normas.md](normas.md)).
 3. **Alertas por entidad.** El lector elige sus entidades y recibe aviso por Telegram, correo o notificación web cuando aparece una ficha. La lista para el cruce local sigue sin salir del navegador; la suscripción es explícita y mínima.
 4. **Solicitudes de acceso a la información pública.** Para entidades estatales, envío sistemático de pedidos por la Ley 27806 preguntando por incidentes notificados, con publicación de las respuestas. Produce fuente primaria propia, que ninguna referencia tiene.
 5. **Mapa por departamento.** Gobiernos regionales, municipalidades, hospitales y universidades geolocalizados; da cobertura a prensa regional.
@@ -259,7 +259,7 @@ Formato: **ID — nombre** · depende de · entregable · terminado cuando.
 ### Fase 0 — Fundamentos (F0-1 bloquea todo lo demás)
 
 - **F0-1 — Contrato de datos.** Depende de: nada. Entrega: `schemas/*.json`, `data/taxonomias/*.yaml`, validador en CI, tres fichas de ejemplo. Terminado cuando el validador rechaza fichas mal formadas y acepta los ejemplos.
-- **F0-2 — Criterios editoriales y datos legales de referencia.** Depende de: nada. No bloquea la Fase 0 ni el monitor; hace falta antes de publicar el sitio y de construir el reloj de 48 horas, las guías y las sanciones. Entrega: `docs/criterios.md` (qué se publica y qué no, reglas de la sección 11, procedimiento de descargo y rectificación) y una tabla corta de normas con los puntos **[verificar]** resueltos contra texto oficial. Terminado cuando cada afirmación legal cita la norma y el artículo.
+- **F0-2 — Criterios editoriales y datos legales de referencia.** *(Hecho; falta la revisión de un abogado.)* Depende de: nada. No bloquea la Fase 0 ni el monitor; hace falta antes de publicar el sitio y de construir el reloj de avisos, las guías y las sanciones. Entrega: `docs/criterios.md` (qué se publica y qué no, reglas de la sección 11, procedimiento de descargo y rectificación) y una tabla corta de normas (`docs/normas.md`) contrastada con el texto oficial. Terminado cuando cada afirmación legal cita la norma y el artículo.
 - **F0-3 — Especificación de puntajes.** Depende de: F0-1. Entrega: `docs/puntajes.md` y funciones puras con pruebas para riesgo, escala, comunicación y confianza. Terminado cuando hay casos de prueba para cada regla y los puntajes de los ejemplos coinciden a mano.
 - **F0-4 — Semilla histórica.** Depende de: F0-1 y las reglas de la sección 11. Entrega: 30 a 50 brechas peruanas documentadas desde 2019, cargadas a mano con fuentes. Terminado cuando todas pasan el validador y cada una tiene al menos una fuente de nivel A o B. Sirve también de base para el conjunto de evaluación de B-7.
 
@@ -267,10 +267,10 @@ Formato: **ID — nombre** · depende de · entregable · terminado cuando.
 
 - **A-1 — Esqueleto y diseño.** *(Construido; falta activar el despliegue, ver [site/README.md](../site/README.md).)* Depende de: F0-1. Entrega: proyecto en `site/`, sistema de diseño, carga de `data/`, despliegue de vista previa. Terminado cuando construye en CI y despliega.
 - **A-2 — Registro y fichas.** *(Hecho.)* Depende de: A-1, F0-3. Entrega: portada, listado con filtros, ficha de brecha, ficha de entidad. Terminado cuando los filtros funcionan sin servidor y las fichas muestran los tres ejes.
-- **A-3 — Criterios, legal, RSS, SEO.** Depende de: A-1, F0-2. Entrega: páginas estáticas, `rss.xml`, sitemap, metadatos y datos estructurados.
+- **A-3 — Criterios, legal, RSS, SEO.** Depende de: A-1, F0-2. Entrega: páginas estáticas, `rss.xml`, sitemap, metadatos y datos estructurados. Incluye una página de correcciones y retiros, y el responsable con su dirección.
 - **A-4 — Guías ciudadanas y plantillas.** Depende de: F0-2. Entrega: una guía por tipo de dato y el generador de solicitud de acceso.
 - **A-5 — Mis entidades.** Depende de: A-2. Entrega: lista local y cruce de datos expuestos, sin enviar nada al servidor.
-- **A-6 — Estadísticas y vistas derivadas.** Depende de: A-2. Entrega: estadísticas, plazos y 48 horas, sanciones, proveedores.
+- **A-6 — Estadísticas y vistas derivadas.** Depende de: A-2. Entrega: estadísticas, plazos entre hechos, sanciones, proveedores.
 - **A-7 — Avisos y descargos.** Depende de: A-1, F0-2. Entrega: formulario cifrado, Worker receptor, cola de entrada hacia el monitor (B-8).
 - **A-8 — Datos abiertos, API y MCP.** Depende de: A-2. Entrega: exportaciones, API de lectura con límite por IP, servidor MCP.
 
@@ -288,7 +288,7 @@ Formato: **ID — nombre** · depende de · entregable · terminado cuando.
 
 ### Fase final — Diferenciadores
 
-- **D-1** Índice de transparencia y reloj de 48 horas (depende de A-6, F0-3).
+- **D-1** Índice de transparencia y reloj de avisos (depende de A-6, F0-3).
 - **D-2** Alertas por entidad (depende de A-5).
 - **D-3** Solicitudes de acceso a la información pública (depende de F0-2).
 - **D-4** Mapa por departamento (depende de A-6).
@@ -320,7 +320,7 @@ Tras F0-1, las ramas A y B avanzan en paralelo; F0-2 corre aparte. Primer hito v
 | Casos sin confirmar | Publicarlos con su estado visible | Publicar solo confirmados: menos riesgo legal, menos cobertura |
 | Afirmaciones de atacantes | Sección separada y rotulada | No incluirlas |
 | Licencias | Código MIT, datos CC BY 4.0 | Datos con restricción de uso comercial |
-| Responsable legal | Definir quién firma el sitio y atiende descargos antes de publicar | — |
+| Responsable legal | Definir quién firma el sitio y atiende descargos. **Obligatorio:** la Ley 26775, art. 2, exige mostrar su nombre y dirección | Consultar si puede ser una persona jurídica |
 | Dominio y nombre | Por definir | — |
 
 ---
@@ -356,7 +356,7 @@ Leído en el texto de las sentencias, salvo el Acuerdo Plenario, consultado a tr
 | Resumen propio o de LLM que funde varias notas | Dudoso: es reelaboración. Cada hecho debe ir atribuido |
 | Afirmación de un atacante anónimo | Probablemente no: falta una persona identificada. Apoyarse en el medio o investigador identificado que la reportó |
 | Aviso de un lector | No: no publicar sin otra fuente |
-| Puntajes, índice de transparencia, «incumplió las 48 horas» | No: es contenido propio. Debe sostenerse en hechos verificados y metodología pública |
+| Puntajes e índice de transparencia | No: es contenido propio. Debe sostenerse en hechos verificados y metodología pública. «Incumplió las 48 horas» no se publica |
 | Investigación propia (pedidos de acceso a la información) | No: se exige contraste completo |
 
 ### 11.3 «Presunto», «no confirmado», «por confirmar»
@@ -377,4 +377,4 @@ No se encontró norma que los prohíba ni fallo peruano que los reconozca como e
 
 ### 11.4 Rectificación
 
-La Ley 26775, modificada por la Ley 26847, da 15 días naturales desde la publicación para pedirla (art. 2) y 7 días al medio diario para publicarla (art. 3) **[verificar vigencia: hubo un proyecto de reforma; y aplicación a medios digitales]**. El sitio atenderá todo pedido fundado aunque llegue fuera de plazo y dejará registro público del cambio.
+La Ley 26775 (texto de la Ley 26847) da 15 días naturales para pedirla y 7 a un medio diario para publicarla. El Tribunal Constitucional la extiende a las páginas web como precedente vinculante (03362-2004-PA/TC, f. 10). El procedimiento está en [criterios.md](criterios.md) y el detalle, en [normas.md](normas.md).
