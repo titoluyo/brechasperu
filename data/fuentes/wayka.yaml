@@ -10,3 +10,4 @@ recoleccion:
   ia: sin_restriccion
   terminos:
     nota: "No encontramos términos de uso publicados."
+  nota: "Falla a veces desde GitHub: en una de dos pruebas del 1 de enero de 2027 no devolvió el feed."

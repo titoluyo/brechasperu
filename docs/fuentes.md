@@ -33,6 +33,7 @@ Tarda cerca de un minuto porque espera 5 segundos entre pedidos a un mismo sitio
 3. **`ia: rechaza`** (RPP, El Búho, DataBreaches, BleepingComputer): su `robots.txt` excluye a rastreadores de IA. El título se filtra con palabras clave y la nota la lee una persona.
 4. **Atacantes:** se toman solo nombre y fecha. Se descartan el enlace, las capturas y la descripción. Sirve de pista; sin otra fuente no se publica.
 5. **Frecuencia: cada 3 horas o menos.** Andina y DPL News solo muestran las últimas 4 horas. Ransomware.live admite un pedido por minuto.
+6. **Un fallo aislado no detiene la corrida.** Se registra y se reintenta en la siguiente. El 1 de enero de 2027 las 31 respondieron desde GitHub, pero Wayka falló en la primera de dos pruebas.
 
 ## Límites conocidos
 
