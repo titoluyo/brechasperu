@@ -33,6 +33,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 AGENTE = os.environ.get("MONITOR_UA", "news-feed-reader/0.1")
 LIMA = timezone(timedelta(hours=-5))
 PAUSA = 5  # segundos entre pedidos a un mismo sitio
+PAUSA_MAX = 60
 MAX_BYTES = 20_000_000
 DIAS_MAX = 45
 MESES = "enero febrero marzo abril mayo junio julio agosto setiembre octubre noviembre diciembre".split()
@@ -160,20 +161,34 @@ def _grupos(robots: str) -> dict[str, list[tuple[str, str]]]:
             en_reglas = True
             for a in agentes:
                 grupos[a].append((clave, valor))
+        elif clave == "crawl-delay":
+            for a in agentes:
+                grupos[a].append((clave, valor))
     return grupos
 
 
-def robots_permite(robots: str, url: str, agente: str = AGENTE) -> bool:
+def _reglas(robots: str, agente: str) -> list[tuple[str, str]]:
     grupos = _grupos(robots)
-    reglas = grupos.get(agente.split("/")[0].lower(), grupos.get("*", []))
+    return grupos.get(agente.split("/")[0].lower(), grupos.get("*", []))
+
+
+def robots_permite(robots: str, url: str, agente: str = AGENTE) -> bool:
     partes = urlsplit(url)
     ruta = (partes.path or "/") + (f"?{partes.query}" if partes.query else "")
     mejor = (0, True)
-    for clave, patron in reglas:
+    for clave, patron in _reglas(robots, agente):
+        if clave == "crawl-delay":
+            continue
         regex = re.escape(patron.removesuffix("$")).replace(r"\*", ".*") + ("$" if patron.endswith("$") else "")
         if patron and re.match(regex, ruta):
             mejor = max(mejor, (len(patron), clave == "allow"))
     return mejor[1]
+
+
+def pausa_de(robots: str, agente: str = AGENTE) -> float:
+    """Segundos entre pedidos: los que pida el sitio, con PAUSA como mínimo y PAUSA_MAX como tope."""
+    pedidas = [float(v) for c, v in _reglas(robots, agente) if c == "crawl-delay" and re.fullmatch(r"\d+(\.\d+)?", v)]
+    return min(max([PAUSA, *pedidas]), PAUSA_MAX)
 
 
 def robots_rechaza_ia(robots: str) -> bool:
@@ -240,7 +255,7 @@ def comprobar_sitio(host: str, fuentes: list[dict]) -> list[tuple[str, list[str]
             if not robots_permite(robots, url):
                 salida.append((f["slug"], ["robots.txt no permite el endpoint"], ""))
                 continue
-            time.sleep(PAUSA)
+            time.sleep(pausa_de(robots))
             salida.append((f["slug"], *evaluar(f, robots, *pedir(url), datetime.now(timezone.utc))))
         except (OSError, ValueError) as e:
             salida.append((f["slug"], [f"sin respuesta: {e}"], ""))

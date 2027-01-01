@@ -1,0 +1,48 @@
+name: Recolector
+
+# El cron solo corre en la rama por defecto. Ver docs/recolector.md.
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recolector
+  cancel-in-progress: false
+
+jobs:
+  recolectar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: monitor/estado
+          key: monitor-estado-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: monitor-estado-
+      - run: python monitor/recolectar.py
+        timeout-minutes: 8
+      # Se guarda aunque haya fallas: lo leído hasta ahí vale y las fallas se cuentan.
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: monitor/estado
+          key: monitor-estado-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: monitor-estado
+          path: monitor/estado
+          retention-days: 7

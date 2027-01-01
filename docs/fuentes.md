@@ -28,6 +28,8 @@ Tarda cerca de un minuto porque espera 5 segundos entre pedidos a un mismo sitio
 
 ## Reglas para el recolector (B-2)
 
+Cómo las cumple: [recolector.md](recolector.md).
+
 1. **Solo lo permitido.** Si `robots.txt` cierra un endpoint o el sitio pide una comprobación de navegador, la fuente pasa a manual. No se elude.
 2. **No se guarda el texto de las notas** en el repositorio, que es público. Casi todos los medios prohíben reproducir sus contenidos. Se guardan URL, título, fecha y hash; en la ficha van solo citas breves con su fuente.
 3. **`ia: rechaza`** (RPP, El Búho, DataBreaches, BleepingComputer): su `robots.txt` excluye a rastreadores de IA. El título se filtra con palabras clave y la nota la lee una persona.
