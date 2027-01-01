@@ -12,7 +12,13 @@ export function fechaCorta(fecha: string): string {
   const [anio, mes, dia] = fecha.split("-");
   if (!mes) return anio!;
   const nombre = MESES[Number(mes) - 1]!.slice(0, 3);
-  return dia ? `${Number(dia)} ${nombre}` : nombre;
+  return dia ? `${Number(dia)} ${nombre} ${anio}` : `${nombre} ${anio}`;
+}
+
+/** Días entre dos fechas completas; null si alguna falta o es parcial. */
+export function diasEntre(desde: string | null | undefined, hasta: string | null | undefined): number | null {
+  if (desde?.length !== 10 || hasta?.length !== 10) return null;
+  return Math.round((Date.parse(hasta) - Date.parse(desde)) / 86_400_000);
 }
 
 /** Espacio duro entre miles desde cinco cifras, como en las fichas. */

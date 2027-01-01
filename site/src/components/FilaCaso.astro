@@ -4,14 +4,15 @@ import type { Caso } from "../lib/registro.ts";
 import { trazoEstado } from "../lib/textos.ts";
 import Riesgo from "./Riesgo.astro";
 import Verificacion from "./Verificacion.astro";
-interface Props { caso: Caso }
+interface Props { caso: Caso; nivel?: "h2" | "h3" }
 const { ficha, entidad, puntajes } = Astro.props.caso;
+const Titulo = Astro.props.nivel ?? "h3";
 const { publicacion } = ficha.fechas;
 ---
 <article class:list={["trazo", `trazo-${trazoEstado(ficha.verificacion.estado)}`]}>
   <time class="chica tenue" datetime={publicacion} title={fechaLarga(publicacion)}>{fechaCorta(publicacion)}</time>
   <div class="que">
-    <h3>{ficha.titulo}</h3>
+    <Titulo class="titulo"><a href={`/brecha/${ficha.id}/`}>{ficha.titulo}</a></Titulo>
     <p class="chica tenue">{entidad.nombre}</p>
   </div>
   <div class="ejes">
@@ -22,11 +23,13 @@ const { publicacion } = ficha.fechas;
 
 <style>
   article { display: grid; gap: var(--e1) var(--e4); background: var(--superficie); padding: var(--e3); }
-  h3 { font-size: var(--t-base); font-weight: 650; line-height: 1.3; letter-spacing: 0; text-wrap: pretty; }
+  .titulo { font-size: var(--t-base); font-weight: 650; line-height: 1.3; letter-spacing: 0; text-wrap: pretty; }
+  .titulo a { color: inherit; text-decoration-color: var(--linea); }
+  .titulo a:hover { text-decoration-color: currentColor; }
   .que p { margin-top: var(--e1); }
   .ejes { display: grid; gap: var(--e2); align-content: start; margin-top: var(--e2); }
   @media (min-width: 48rem) {
-    article { grid-template-columns: 3.5rem minmax(0, 1fr) 17rem; }
+    article { grid-template-columns: 5.5rem minmax(0, 1fr) 17rem; }
     time { padding-top: 0.15rem; }
     .ejes { margin-top: 0; }
   }

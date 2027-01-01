@@ -1,0 +1,41 @@
+---
+import FilaCaso from "../../components/FilaCaso.astro";
+import Base from "../../layouts/Base.astro";
+import { historiales, nombreTipo, termino, type Historial } from "../../lib/registro.ts";
+export const getStaticPaths = () => historiales.map((h) => ({ params: { slug: h.entidad.slug }, props: h }));
+type Props = Historial;
+const { entidad, propios, relacionados } = Astro.props;
+const NIVEL_GOBIERNO = { nacional: "nacional", regional: "regional", local: "local", autonomo: "autónoma" };
+const datos = [
+  nombreTipo(entidad.tipo) + (entidad.nivel_gobierno ? `, ${NIVEL_GOBIERNO[entidad.nivel_gobierno]}` : ""),
+  termino("sector", entidad.sector).nombre,
+  ...(entidad.departamento ? [termino("departamento", entidad.departamento).nombre] : []),
+];
+---
+<Base titulo={entidad.nombre} descripcion={`Casos del registro en los que aparece ${entidad.nombre}, con su estado de verificación.`}>
+  <h1>{entidad.nombre}</h1>
+  {entidad.alias && <p>También: {entidad.alias.join(", ")}</p>}
+  <p class="tenue">{datos.join(" · ")}</p>
+
+  {propios.length > 0 && (
+    <section aria-labelledby="casos">
+      <h2 id="casos">{propios.length === 1 ? "Un caso registrado" : `${propios.length} casos registrados`}</h2>
+      <p>Figurar aquí no significa que la filtración esté confirmada. Cada caso indica quién lo sostiene.</p>
+      <ol>{propios.map((caso) => <li><FilaCaso caso={caso} /></li>)}</ol>
+    </section>
+  )}
+  {relacionados.length > 0 && (
+    <section aria-labelledby="relacionados">
+      <h2 id="relacionados">Mencionada en casos de otras entidades</h2>
+      <ol>{relacionados.map(({ caso, rol }) => <li><p class="chica rol">{termino("rol_relacion", rol).nombre}</p><FilaCaso caso={caso} /></li>)}</ol>
+    </section>
+  )}
+</Base>
+
+<style>
+  h1 { font-size: clamp(1.75rem, 1.4rem + 1.8vw, 2.75rem); font-weight: 800; letter-spacing: -0.025em; max-width: 26ch; margin-block: var(--e4) var(--e3); }
+  section { margin-top: var(--e5); }
+  section > p { margin-top: var(--e2); }
+  ol { display: grid; gap: var(--e2); margin-top: var(--e3); }
+  .rol { font-weight: 650; margin-bottom: var(--e1); }
+</style>

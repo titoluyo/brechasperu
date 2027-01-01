@@ -266,7 +266,7 @@ Formato: **ID — nombre** · depende de · entregable · terminado cuando.
 ### Parte A — Sitio
 
 - **A-1 — Esqueleto y diseño.** *(Construido; falta activar el despliegue, ver [site/README.md](../site/README.md).)* Depende de: F0-1. Entrega: proyecto en `site/`, sistema de diseño, carga de `data/`, despliegue de vista previa. Terminado cuando construye en CI y despliega.
-- **A-2 — Registro y fichas.** Depende de: A-1, F0-3. Entrega: portada, listado con filtros, ficha de brecha, ficha de entidad. Terminado cuando los filtros funcionan sin servidor y las fichas muestran los tres ejes.
+- **A-2 — Registro y fichas.** *(Hecho.)* Depende de: A-1, F0-3. Entrega: portada, listado con filtros, ficha de brecha, ficha de entidad. Terminado cuando los filtros funcionan sin servidor y las fichas muestran los tres ejes.
 - **A-3 — Criterios, legal, RSS, SEO.** Depende de: A-1, F0-2. Entrega: páginas estáticas, `rss.xml`, sitemap, metadatos y datos estructurados.
 - **A-4 — Guías ciudadanas y plantillas.** Depende de: F0-2. Entrega: una guía por tipo de dato y el generador de solicitud de acceso.
 - **A-5 — Mis entidades.** Depende de: A-2. Entrega: lista local y cruce de datos expuestos, sin enviar nada al servidor.

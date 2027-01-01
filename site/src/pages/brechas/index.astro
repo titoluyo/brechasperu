@@ -1,0 +1,87 @@
+---
+import FilaCaso from "../../components/FilaCaso.astro";
+import Base from "../../layouts/Base.astro";
+import { normalizar } from "../../lib/filtros.ts";
+import { casos, nombreTipo, porGravedad, termino } from "../../lib/registro.ts";
+import { NIVELES } from "../../lib/textos.ts";
+
+const grave = new Map(porGravedad.map((c, i) => [c.ficha.id, i]));
+const filas = casos.map((caso) => {
+  const { ficha, entidad, puntajes: { riesgo } } = caso;
+  return {
+    caso,
+    atributos: {
+      "data-grave": grave.get(ficha.id),
+      "data-anio": ficha.fechas.publicacion.slice(0, 4),
+      "data-riesgo": [riesgo.confirmado, riesgo.potencial].filter(Boolean).join(" "),
+      "data-verificacion": ficha.verificacion.estado,
+      "data-sector": entidad.sector,
+      "data-dato": ficha.datos_expuestos.map((d) => d.tipo).join(" "),
+      "data-tipo": entidad.tipo,
+      "data-texto": normalizar([ficha.titulo, entidad.nombre, ...(entidad.alias ?? [])].join(" ")),
+    },
+  };
+});
+
+// Solo se ofrecen opciones que tienen algún caso.
+type Opcion = [valor: string, nombre: string];
+const opciones = (valores: string[], nombre: (v: string) => string): Opcion[] =>
+  [...new Set(valores)].map((v): Opcion => [v, nombre(v)]).sort((a, b) => a[1].localeCompare(b[1], "es"));
+const niveles = new Set(casos.flatMap((c) => [c.puntajes.riesgo.confirmado, c.puntajes.riesgo.potencial]));
+const controles: [nombre: string, etiqueta: string, todos: string, lista: Opcion[]][] = [
+  ["anio", "Año", "Todos", opciones(casos.map((c) => c.ficha.fechas.publicacion.slice(0, 4)), (v) => v).reverse()],
+  ["riesgo", "Riesgo", "Todos", NIVELES.filter((n) => niveles.has(n)).reverse().map((n) => [n, { bajo: "Bajo", medio: "Medio", alto: "Alto", muy_alto: "Muy alto" }[n]])],
+  ["verificacion", "Verificación", "Todas", opciones(casos.map((c) => c.ficha.verificacion.estado), (v) => termino("verificacion", v).nombre)],
+  ["sector", "Sector", "Todos", opciones(casos.map((c) => c.entidad.sector), (v) => termino("sector", v).nombre)],
+  ["dato", "Tipo de dato", "Todos", opciones(casos.flatMap((c) => c.ficha.datos_expuestos.map((d) => d.tipo)), (v) => termino("tipo_dato", v).nombre)],
+  ["tipo", "Tipo de entidad", "Todas", opciones(casos.map((c) => c.entidad.tipo), (v) => nombreTipo(v as "publica"))],
+];
+---
+<Base titulo="Todos los casos" descripcion="Listado de filtraciones de datos reportadas en Perú, con filtros por año, riesgo, verificación, sector y tipo de dato.">
+  <h1>Todos los casos</h1>
+  {casos.length === 0 ? <p>Todavía no hay casos publicados.</p> : (
+    <>
+      <form id="filtros" class="chica" hidden>
+        <label class="ancho">Buscar por entidad o título<input type="search" name="q" autocomplete="off" /></label>
+        <label>Orden
+          <select name="orden"><option value="fecha">Más recientes</option><option value="riesgo">Mayor riesgo</option></select>
+        </label>
+        {controles.map(([nombre, etiqueta, todos, lista]) => (
+          <label>{etiqueta}
+            <select name={nombre}>
+              <option value="">{todos}</option>
+              {lista.map(([valor, texto]) => <option value={valor}>{texto}</option>)}
+            </select>
+          </label>
+        ))}
+        <p class="ayuda tenue">El riesgo incluye el confirmado y el potencial. Los filtros funcionan en tu navegador y no nos envían nada.</p>
+      </form>
+      <div class="barra">
+        <p id="cuenta" role="status">{casos.length} casos</p>
+        <button type="button" data-limpiar hidden>Quitar filtros</button>
+      </div>
+      <ol id="casos">{filas.map(({ caso, atributos }) => <li {...atributos}><FilaCaso caso={caso} nivel="h2" /></li>)}</ol>
+      <div id="sin-resultados" hidden>
+        <p>Ningún caso coincide. Puede que no haya ocurrido, o que nadie lo haya publicado.</p>
+        <button type="button" data-limpiar>Quitar filtros</button>
+      </div>
+      <script>import "../../guiones/filtros.ts";</script>
+    </>
+  )}
+</Base>
+
+<style>
+  h1 { font-size: var(--t-portada); font-weight: 800; letter-spacing: -0.035em; margin-block: var(--e4); }
+  form { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr)); gap: var(--e3); }
+  form[hidden] { display: none; }
+  label { display: grid; gap: var(--e1); font-weight: 650; align-content: start; }
+  .ancho { grid-column: 1 / -1; }
+  @media (min-width: 64rem) { .ancho { grid-column: 1 / -2; } }
+  .ayuda { grid-column: 1 / -1; }
+  input, select { width: 100%; min-height: 2.75rem; padding: var(--e2); font: inherit; font-size: 1rem; font-weight: 400; color: var(--tinta); background: var(--superficie); border: 1px solid var(--tenue); border-radius: 0; }
+  button { min-height: 2.75rem; padding: var(--e2) var(--e3); font: inherit; font-weight: 650; color: var(--morado); background: none; border: 1px solid currentColor; cursor: pointer; }
+  .barra { display: flex; gap: var(--e3); align-items: center; justify-content: space-between; min-height: 2.75rem; margin-top: var(--e4); font-weight: 650; }
+  ol { display: grid; gap: var(--e2); margin-top: var(--e2); }
+  #sin-resultados { padding-block: var(--e4); }
+  #sin-resultados button { margin-top: var(--e3); }
+</style>

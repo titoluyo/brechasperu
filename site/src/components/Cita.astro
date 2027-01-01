@@ -1,23 +1,23 @@
 ---
 // Ningún dato se muestra sin decir quién lo afirma, en qué medio y cuándo.
-import type { Brecha } from "../generado/contrato.ts";
 import { fechaLarga } from "../lib/formato.ts";
-import { fuente } from "../lib/registro.ts";
+import { fuente, type Cita, type Nota } from "../lib/registro.ts";
 import { trazoCita } from "../lib/textos.ts";
-type Nota = Brecha["fuentes"][number];
-interface Props { nota: Nota; cita: Nota["citas"][number] }
-const { nota, cita } = Astro.props;
+interface Props { nota: Nota; cita: Cita; id?: string; enFuente?: boolean }
+const { nota, cita, id, enFuente } = Astro.props;
 ---
-<figure class:list={["trazo", `trazo-${trazoCita(cita.emisor.rol, cita.postura)}`]}>
+<figure id={id} class:list={["trazo", `trazo-${trazoCita(cita.emisor.rol, cita.postura)}`]}>
   <blockquote><p>«{cita.texto}»</p></blockquote>
   <figcaption class="chica tenue">
     <strong>{cita.emisor.nombre}</strong>{cita.postura === "niega" && ", que niega el hecho"}.{" "}
     {cita.tipo === "parafrasis" && "Lo cuenta el medio con sus palabras. "}
-    <a href={nota.url} rel="noopener nofollow">{fuente(nota.fuente).nombre}, {fechaLarga(nota.fecha)}</a>
+    {/* Dentro de la lista de fuentes, el medio y la fecha ya están en el encabezado. */}
+    {!enFuente && <a href={nota.url} rel="noopener nofollow">{fuente(nota.fuente).nombre}, {fechaLarga(nota.fecha)}</a>}
   </figcaption>
 </figure>
 
 <style>
+  figure:target { background: var(--superficie); outline: var(--e2) solid var(--superficie); }
   blockquote { margin: 0 0 var(--e2); }
   strong { color: var(--tinta); font-weight: 650; }
 </style>

@@ -1,0 +1,169 @@
+---
+import Cita from "../../components/Cita.astro";
+import Comunicacion from "../../components/Comunicacion.astro";
+import Riesgo from "../../components/Riesgo.astro";
+import Segun from "../../components/Segun.astro";
+import Verificacion from "../../components/Verificacion.astro";
+import Base from "../../layouts/Base.astro";
+import { diasEntre, fechaLarga, numero } from "../../lib/formato.ts";
+import { buscarCita, casos, fuente, nombreEntidad, termino, type Caso } from "../../lib/registro.ts";
+import { masGraves, NOMBRE_RESPUESTA, textoCifra, trazoDato, trazoEstado, VALOR_RESPUESTA } from "../../lib/textos.ts";
+
+export const getStaticPaths = () => casos.map((caso) => ({ params: { id: caso.ficha.id }, props: { caso } }));
+interface Props { caso: Caso }
+const { ficha, entidad, puntajes } = Astro.props.caso;
+const estado = termino("verificacion", ficha.verificacion.estado).nombre;
+
+const trazo = (respaldo: readonly string[]) => `trazo trazo-${trazoDato(respaldo.map((r) => buscarCita(ficha, r).cita.emisor.rol))}`;
+const graves = masGraves(ficha.datos_expuestos.map((d) => termino("tipo_dato", d.tipo)));
+const evaluado = puntajes.riesgo.confirmado ?? puntajes.riesgo.potencial;
+const respuestas = Object.entries(ficha.respuesta_entidad ?? {}) as [keyof typeof NOMBRE_RESPUESTA, { valor: keyof typeof VALOR_RESPUESTA; respaldo: string[] }][];
+const dias = diasEntre(ficha.fechas.deteccion, ficha.fechas.aviso_publico);
+---
+<Base titulo={`${ficha.titulo} (${estado.toLowerCase()})`} descripcion={`${estado}. ${ficha.titulo}.`}>
+  <header class={`trazo trazo-${trazoEstado(ficha.verificacion.estado)}`}>
+    <p><a href={`/entidad/${entidad.slug}/`}>{entidad.nombre}</a></p>
+    <h1>{ficha.titulo}</h1>
+    <p class="tenue">Publicado por primera vez el <time datetime={ficha.fechas.publicacion}>{fechaLarga(ficha.fechas.publicacion)}</time></p>
+  </header>
+
+  <div class="ejes">
+    <section aria-labelledby="verificacion">
+      <h2 id="verificacion">Verificación</h2>
+      <Verificacion verificacion={ficha.verificacion} />
+    </section>
+    <section aria-labelledby="riesgo">
+      <h2 id="riesgo">Riesgo para las personas</h2>
+      <Riesgo riesgo={puntajes.riesgo} />
+      <p class="chica tenue">
+        {evaluado ? `Lo más delicado que se menciona: ${graves.map((g) => g.nombre.replace(/^./, (l) => l.toLowerCase()).replace(/\bdni\b/i, "DNI")).join(", ")}.`
+          : ficha.verificacion.estado === "desmentido" ? "No se evalúa porque la entidad lo desmintió."
+          : "Las fuentes no permiten evaluarlo."}
+      </p>
+    </section>
+    <section aria-labelledby="comunicacion">
+      <h2 id="comunicacion">Cómo comunicó la entidad</h2>
+      <Comunicacion comunicacion={puntajes.comunicacion} />
+    </section>
+  </div>
+
+  <section aria-labelledby="que-paso">
+    <h2 id="que-paso">Qué se sabe</h2>
+    <p>{ficha.resumen}</p>
+    {ficha.vector && (
+      <p class={`${trazo(ficha.vector.respaldo)} via`}>{termino("vector", ficha.vector.tipo).nombre}<br /><Segun ficha={ficha} respaldo={ficha.vector.respaldo} /></p>
+    )}
+  </section>
+
+  <section aria-labelledby="datos">
+    <h2 id="datos">Qué datos se mencionan</h2>
+    {ficha.datos_expuestos.length ? (
+      <ul class="rejilla">{ficha.datos_expuestos.map((d) => (
+        <li class={trazo(d.respaldo)}>{termino("tipo_dato", d.tipo).nombre}<br /><Segun ficha={ficha} respaldo={d.respaldo} /></li>
+      ))}</ul>
+    ) : <p>Las fuentes citadas no precisan qué datos personales.</p>}
+  </section>
+
+  <section aria-labelledby="cuantas">
+    <h2 id="cuantas">A cuántas personas afectaría</h2>
+    {ficha.afectados.length ? (
+      <ul class="rejilla">{ficha.afectados.map((a) => (
+        <li class={trazo(a.respaldo)}><strong class="cifra">{textoCifra(a.precision)}{numero(a.cifra)}</strong> {a.unidad}<br /><Segun ficha={ficha} respaldo={a.respaldo} /></li>
+      ))}</ul>
+    ) : <p>Las fuentes citadas no dan una cifra.</p>}
+    {ficha.afectados.some((a) => a.unidad === "registros") && <p class="chica tenue nota">Una misma persona puede figurar en varios registros.</p>}
+  </section>
+
+  <section aria-labelledby="respuesta">
+    <h2 id="respuesta">Qué hizo la entidad</h2>
+    {respuestas.length ? (
+      <dl>{respuestas.map(([k, { valor, respaldo }]) => (
+        <div><dt>{NOMBRE_RESPUESTA[k]}</dt><dd><strong>{VALOR_RESPUESTA[valor]}</strong><br /><Segun ficha={ficha} respaldo={respaldo} /></dd></div>
+      ))}</dl>
+    ) : <p>Las fuentes citadas no recogen una respuesta de la entidad.</p>}
+    {dias !== null && <p class="nota">{dias === 0 ? "El aviso público fue el mismo día de la detección" : `Entre la detección y el aviso público pasaron ${dias} ${dias === 1 ? "día" : "días"}`}, según las fechas citadas.</p>}
+    {ficha.descargos?.map((d) => (
+      <blockquote class="trazo"><p>{d.texto}</p><p class="chica tenue">Descargo de la entidad, {fechaLarga(d.fecha)}{d.url && <>. <a href={d.url} rel="noopener nofollow">Documento</a></>}</p></blockquote>
+    ))}
+  </section>
+
+  {ficha.sanciones && (
+    <section aria-labelledby="sanciones">
+      <h2 id="sanciones">Sanciones</h2>
+      <ul class="pila">{ficha.sanciones.map((s) => (
+        <li class={trazo(s.respaldo)}>
+          <strong>{[s.monto_uit && `${String(s.monto_uit).replace(".", ",")} UIT`, s.monto_soles && `S/ ${numero(s.monto_soles)}`].filter(Boolean).join(", ") || "Sanción sin monto publicado"}</strong>
+          <br />{s.autoridad}, {fechaLarga(s.fecha)}. {{ impuesta: "Impuesta; no nos consta si quedó firme.", apelada: "Apelada.", firme: "Firme.", anulada: "Anulada." }[s.estado]}
+          {s.resolucion_url && <> <a href={s.resolucion_url} rel="noopener">{s.resolucion ?? "Resolución"}</a></>}
+          <br /><Segun ficha={ficha} respaldo={s.respaldo} />
+        </li>
+      ))}</ul>
+    </section>
+  )}
+
+  {ficha.entidades_relacionadas && (
+    <section aria-labelledby="relacionadas">
+      <h2 id="relacionadas">Otras entidades mencionadas</h2>
+      <ul class="rejilla">{ficha.entidades_relacionadas.map((r) => (
+        <li class={trazo(r.respaldo)}><a href={`/entidad/${r.entidad}/`}>{nombreEntidad(r.entidad)}</a>. {termino("rol_relacion", r.rol).nombre}<br /><Segun ficha={ficha} respaldo={r.respaldo} /></li>
+      ))}</ul>
+    </section>
+  )}
+
+  <section aria-labelledby="cronologia">
+    <h2 id="cronologia">Cronología</h2>
+    <ol class="tiempo">{ficha.cronologia.map((h) => (
+      <li><time class="chica" datetime={h.fecha}>{fechaLarga(h.fecha)}</time><div><p>{h.hecho}</p><Segun ficha={ficha} respaldo={h.respaldo} /></div></li>
+    ))}</ol>
+  </section>
+
+  <section aria-labelledby="fuentes">
+    <h2 id="fuentes">Fuentes</h2>
+    <ol class="fuentes">{ficha.fuentes.map((nota) => (
+      <li>
+        <h3><a href={nota.url} rel="noopener nofollow">{nota.titulo}</a></h3>
+        <p class="chica tenue">{fuente(nota.fuente).nombre}, {fechaLarga(nota.fecha)}</p>
+        {nota.nota && <p class="chica nota">Nota nuestra: {nota.nota}</p>}
+        <div class="pila">{nota.citas.map((cita) => <Cita id={`${nota.id}.${cita.id}`} nota={nota} cita={cita} enFuente />)}</div>
+      </li>
+    ))}</ol>
+  </section>
+
+  {ficha.contraste && (
+    <section aria-labelledby="contraste">
+      <h2 id="contraste">Qué hicimos para contrastarlo</h2>
+      <ol class="tiempo">{ficha.contraste.map((c) => <li><time class="chica" datetime={c.fecha}>{fechaLarga(c.fecha)}</time><p>{c.accion}{c.resultado && ` ${c.resultado}`}</p></li>)}</ol>
+    </section>
+  )}
+  {ficha.correcciones && (
+    <section aria-labelledby="correcciones">
+      <h2 id="correcciones">Correcciones</h2>
+      <ol class="tiempo">{ficha.correcciones.map((c) => <li><time class="chica" datetime={c.fecha}>{fechaLarga(c.fecha)}</time><p>{c.cambio}</p></li>)}</ol>
+    </section>
+  )}
+</Base>
+
+<style>
+  header { margin-block: var(--e4) var(--e5); }
+  h1 { font-size: clamp(1.75rem, 1.4rem + 1.8vw, 2.75rem); font-weight: 800; letter-spacing: -0.025em; max-width: 26ch; margin-block: var(--e2) var(--e3); }
+  main section, section { margin-top: var(--e5); }
+  section > h2 { margin-bottom: var(--e3); }
+  .ejes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1px; background: var(--linea); border: 1px solid var(--linea); }
+  .ejes section { margin: 0; padding: var(--e3); background: var(--superficie); }
+  .ejes h2 { font-size: var(--t-base); letter-spacing: 0; margin-bottom: var(--e2); }
+  .ejes section > p { margin-top: var(--e2); }
+  .via, .nota { margin-top: var(--e3); }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: var(--e3) var(--e4); }
+  .pila { display: grid; gap: var(--e4); }
+  .cifra { font-size: var(--t-media); font-weight: 750; }
+  dl { display: grid; max-width: 48rem; }
+  dl > div, .tiempo li { display: grid; gap: var(--e1) var(--e4); padding-block: var(--e3); border-top: 1px solid var(--linea); }
+  .tiempo { max-width: 48rem; }
+  .fuentes { display: grid; gap: var(--e5); }
+  h3 { font-size: var(--t-base); line-height: 1.35; letter-spacing: 0; max-width: var(--medida); }
+  .fuentes .pila { margin-top: var(--e3); }
+  blockquote { margin: var(--e4) 0 0; }
+  @media (min-width: 40rem) {
+    dl > div, .tiempo li { grid-template-columns: 13rem minmax(0, 1fr); }
+  }
+</style>

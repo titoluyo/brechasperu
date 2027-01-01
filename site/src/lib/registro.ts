@@ -20,6 +20,8 @@ export interface Puntajes {
   comunicacion: Comunicacion;
   confianza: number | null;
 }
+export type Nota = Brecha["fuentes"][number];
+export type Cita = Nota["citas"][number];
 export interface Caso { ficha: Brecha; entidad: Entidad; puntajes: Puntajes }
 interface Termino { id: string; nombre: string; riesgo?: Nivel; firme?: boolean }
 
@@ -58,3 +60,40 @@ export const casos: Caso[] = brechas
     puntajes: exigir(calculados[ficha.id], `el puntaje de ${ficha.id}`),
   }))
   .sort((a, b) => b.ficha.fechas.publicacion.localeCompare(a.ficha.fechas.publicacion) || a.ficha.id.localeCompare(b.ficha.id));
+
+const NIVEL = { bajo: 1, medio: 2, alto: 3, muy_alto: 4 };
+const gravedad = ({ puntajes: p }: Caso) => [
+  p.riesgo.confirmado ? NIVEL[p.riesgo.confirmado] : 0,
+  p.riesgo.potencial ? NIVEL[p.riesgo.potencial] : 0,
+  p.escala.nivel,
+];
+/** Riesgo confirmado, luego potencial, luego escala (docs/puntajes.md). Entre iguales, el más reciente. */
+export const porGravedad: Caso[] = casos.toSorted((a, b) => {
+  const [x, y] = [gravedad(a), gravedad(b)];
+  return y[0]! - x[0]! || y[1]! - x[1]! || y[2]! - x[2]!;
+});
+
+/** La nota y la cita a las que apunta una referencia como «f1.c2». */
+export function buscarCita(ficha: Brecha, ref: string): { nota: Nota; cita: Cita } {
+  const [f, c] = ref.split(".");
+  const nota = exigir(ficha.fuentes.find((x) => x.id === f), `${ficha.id} ${ref}`);
+  return { nota, cita: exigir(nota.citas.find((x) => x.id === c), `${ficha.id} ${ref}`) };
+}
+
+export interface Historial { entidad: Entidad; propios: Caso[]; relacionados: { caso: Caso; rol: string }[] }
+
+/** Entidades con al menos un caso visible. Las demás no tienen página. */
+export const historiales: Historial[] = listaEntidades
+  .map((entidad) => ({
+    entidad,
+    propios: casos.filter((c) => c.ficha.entidad === entidad.slug),
+    relacionados: casos.flatMap((caso) =>
+      (caso.ficha.entidades_relacionadas ?? []).filter((r) => r.entidad === entidad.slug).map((r) => ({ caso, rol: r.rol })),
+    ),
+  }))
+  .filter((h) => h.propios.length || h.relacionados.length);
+
+export const nombreEntidad = (slug: string): string => exigir(entidadesPorSlug.get(slug), `la entidad ${slug}`).nombre;
+
+const TIPO = { publica: "Pública", privada: "Privada", mixta: "Mixta" };
+export const nombreTipo = (tipo: Entidad["tipo"]): string => TIPO[tipo];

@@ -37,3 +37,29 @@ export const trazoEstado = (estado: string): Trazo => TRAZO_ESTADO[estado] ?? "d
 const TRAZO_ROL: Record<string, Trazo> = { entidad: "firme", entidad_relacionada: "firme", autoridad: "firme", atacante: "punteado" };
 export const trazoCita = (rol: string, postura: string): Trazo =>
   postura === "niega" ? "doble" : (TRAZO_ROL[rol] ?? "discontinuo");
+
+/** Un dato se dibuja según su mejor respaldo. */
+export function trazoDato(roles: readonly string[]): Trazo {
+  const trazos = roles.map((r) => trazoCita(r, "afirma"));
+  return trazos.find((t) => t === "firme") ?? trazos.find((t) => t === "discontinuo") ?? "punteado";
+}
+
+export function masGraves<T extends { riesgo?: Nivel }>(tipos: readonly T[]): T[] {
+  const nivel = (t: T) => (t.riesgo ? NIVELES.indexOf(t.riesgo) : -1);
+  const maximo = Math.max(...tipos.map(nivel));
+  return tipos.filter((t) => nivel(t) === maximo);
+}
+
+type Precision = Brecha["afectados"][number]["precision"];
+export const textoCifra = (precision: Precision): string =>
+  ({ exacta: "", aproximada: "Cerca de ", minimo: "Al menos ", maximo: "Hasta " })[precision ?? "exacta"];
+
+export const NOMBRE_RESPUESTA = {
+  comunicado_publico: "Comunicado público",
+  aviso_directo_afectados: "Aviso directo a los afectados",
+  detalle: "Detalle de lo ocurrido",
+  medidas: "Medidas",
+  seguimiento: "Informó novedades",
+  nego_y_luego_admitio: "Negó el hecho y luego lo admitió",
+};
+export const VALOR_RESPUESTA = { hecho: "Sí", parcial: "En parte", ausente: "No, a la fecha de la fuente" };

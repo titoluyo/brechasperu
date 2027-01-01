@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { fechaCorta, fechaLarga, numero } from "../src/lib/formato.ts";
-import { textoFalta, textoRiesgo, trazoCita, trazoEstado } from "../src/lib/textos.ts";
+import { diasEntre, fechaCorta, fechaLarga, numero } from "../src/lib/formato.ts";
+import { masGraves, textoFalta, textoRiesgo, trazoCita, trazoDato, trazoEstado } from "../src/lib/textos.ts";
 import { esVisible } from "../src/lib/visibilidad.ts";
 
 test("solo lo publicado se ve, salvo que se pidan borradores; lo retirado nunca", () => {
@@ -13,7 +13,9 @@ test("fechas completas e incompletas", () => {
   assert.equal(fechaLarga("2025-09-04"), "4 de setiembre de 2025");
   assert.equal(fechaLarga("2026-06"), "junio de 2026");
   assert.equal(fechaLarga("2018"), "2018");
-  assert.equal(fechaCorta("2025-09-04"), "4 set");
+  assert.equal(fechaCorta("2025-09-04"), "4 set 2025");
+  assert.equal(diasEntre("2026-10-07", "2026-10-13"), 6);
+  assert.equal(diasEntre("2018", "2019-12-03"), null);
 });
 
 test("miles con espacio duro desde cinco cifras", () => {
@@ -40,4 +42,15 @@ test("el trazo no presenta como firme lo que no está confirmado", () => {
   assert.equal(trazoEstado("no_confirmado"), "discontinuo");
   assert.equal(trazoCita("entidad", "niega"), "doble");
   assert.equal(trazoCita("prensa", "afirma"), "discontinuo");
+});
+
+test("un dato usa su mejor respaldo", () => {
+  assert.equal(trazoDato(["atacante"]), "punteado");
+  assert.equal(trazoDato(["atacante", "prensa"]), "discontinuo");
+  assert.equal(trazoDato(["prensa", "entidad"]), "firme");
+});
+
+test("los datos más graves son todos los del nivel más alto", () => {
+  const tipos = [{ riesgo: "alto" }, { riesgo: "bajo" }, { riesgo: "alto" }] as const;
+  assert.equal(masGraves(tipos).length, 2);
 });

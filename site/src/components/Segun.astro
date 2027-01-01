@@ -1,0 +1,10 @@
+---
+// «Según X», con enlace a la cita de la misma página.
+import type { Brecha } from "../generado/contrato.ts";
+import { buscarCita } from "../lib/registro.ts";
+interface Props { ficha: Brecha; respaldo: readonly string[] }
+const { ficha, respaldo } = Astro.props;
+// Un mismo emisor puede sostener el dato en varias citas: basta la primera.
+const emisores = [...Map.groupBy(respaldo, (r) => buscarCita(ficha, r).cita.emisor.nombre)].map(([nombre, refs]) => ({ nombre, ref: refs[0]! }));
+---
+<span class="chica tenue">Según {emisores.map(({ nombre, ref }, i) => <Fragment>{i > 0 && "; "}<a href={`#${ref}`}>{nombre}</a></Fragment>)}</span>

@@ -9,6 +9,7 @@ export default defineConfig({
   build: { inlineStylesheets: "never" },
   devToolbar: { enabled: false },
   vite: {
+    build: { assetsInlineLimit: 0 },
     define: { __BORRADORES__: JSON.stringify(borradores) },
     server: { fs: { allow: [".."] } }, // data/ está fuera de site/
   },

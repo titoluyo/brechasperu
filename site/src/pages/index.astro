@@ -3,7 +3,7 @@ import FilaCaso from "../components/FilaCaso.astro";
 import Leyenda from "../components/Leyenda.astro";
 import Base from "../layouts/Base.astro";
 import { casos } from "../lib/registro.ts";
-const porAnio = Map.groupBy(casos, (c) => c.ficha.fechas.publicacion.slice(0, 4));
+const recientes = casos.slice(0, 8);
 ---
 <Base descripcion="Registro público de brechas de seguridad y exposición de datos personales en Perú, con la fuente de cada afirmación.">
   <section class="portada">
@@ -16,19 +16,18 @@ const porAnio = Map.groupBy(casos, (c) => c.ficha.fechas.publicacion.slice(0, 4)
     <Leyenda />
   </section>
 
-  {casos.length === 0 && (
-    <section class="vacio">
+  {casos.length === 0 ? (
+    <section class="bloque">
       <h2>Todavía no hay casos publicados</h2>
       <p>Una persona revisa cada ficha antes de que aparezca aquí.</p>
     </section>
-  )}
-
-  {[...porAnio].map(([anio, lista]) => (
-    <section class="anio" aria-labelledby={`a${anio}`}>
-      <h2 id={`a${anio}`}>{anio}</h2>
-      <ol>{lista.map((caso) => <li><FilaCaso caso={caso} /></li>)}</ol>
+  ) : (
+    <section class="bloque" aria-labelledby="recientes">
+      <h2 id="recientes">Casos más recientes</h2>
+      <ol>{recientes.map((caso) => <li><FilaCaso caso={caso} /></li>)}</ol>
+      {casos.length > recientes.length && <p class="mas"><a href="/brechas/">Ver y filtrar los {casos.length} casos</a></p>}
     </section>
-  ))}
+  )}
 </Base>
 
 <style>
@@ -36,7 +35,8 @@ const porAnio = Map.groupBy(casos, (c) => c.ficha.fechas.publicacion.slice(0, 4)
   h1 { font-size: var(--t-portada); font-weight: 800; letter-spacing: -0.035em; line-height: 1; max-width: 18ch; }
   .portada p { margin-top: var(--e4); font-size: var(--t-media); line-height: 1.45; }
   .menor { font-size: var(--t-base); letter-spacing: 0; margin-bottom: var(--e3); }
-  .vacio, .anio { margin-top: var(--e6); }
-  .vacio p { margin-top: var(--e2); }
+  .bloque { margin-top: var(--e6); }
+  .bloque p { margin-top: var(--e2); }
   ol { display: grid; gap: var(--e2); margin-top: var(--e3); }
+  .bloque .mas { margin-top: var(--e4); font-weight: 650; }
 </style>
