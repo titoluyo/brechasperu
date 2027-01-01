@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:brechasperu:taxonomia:1",
+  "title": "Taxonomía",
+  "description": "Lista cerrada de términos.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "taxonomia",
+    "descripcion",
+    "terminos"
+  ],
+  "properties": {
+    "taxonomia": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+    },
+    "descripcion": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "terminos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "nombre"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+          },
+          "nombre": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "descripcion": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "riesgo": {
+            "enum": [
+              "muy_alto",
+              "alto",
+              "medio",
+              "bajo"
+            ]
+          },
+          "firme": {
+            "type": "boolean"
+          },
+          "exige_rol": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+          },
+          "puntaje_base": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    }
+  }
+}

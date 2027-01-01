@@ -1,0 +1,17 @@
+taxonomia: rol_emisor
+descripcion: Quién hace una afirmación citada
+terminos:
+  - id: entidad
+    nombre: "La entidad del caso"
+  - id: entidad_relacionada
+    nombre: "Otra entidad vinculada al caso"
+  - id: autoridad
+    nombre: "Autoridad o regulador"
+  - id: prensa
+    nombre: "Medio de comunicación"
+  - id: investigador
+    nombre: "Investigador o especialista"
+  - id: atacante
+    nombre: "Atacante o quien ofrece los datos"
+  - id: afectado
+    nombre: "Persona afectada, sin identificarla"

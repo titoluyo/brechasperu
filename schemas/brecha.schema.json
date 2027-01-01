@@ -1,0 +1,660 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:brechasperu:brecha:1",
+  "title": "Brecha",
+  "description": "Un incidente de una entidad. Los puntajes no se guardan aquí: se calculan. Las reglas cruzadas están en scripts/validar.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version_esquema",
+    "id",
+    "estado_editorial",
+    "entidad",
+    "titulo",
+    "resumen",
+    "fechas",
+    "datos_expuestos",
+    "afectados",
+    "verificacion",
+    "cronologia",
+    "fuentes"
+  ],
+  "properties": {
+    "version_esquema": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-\\d{4}-\\d{2}-\\d{2}$",
+      "description": "<entidad>-<fechas.publicacion>. Igual al nombre del archivo."
+    },
+    "estado_editorial": {
+      "enum": [
+        "borrador",
+        "publicado",
+        "retirado"
+      ],
+      "description": "El sitio solo muestra «publicado». Pasar a publicado exige revisión humana."
+    },
+    "entidad": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Entidad donde se originó o que reconoce el incidente."
+    },
+    "entidades_relacionadas": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entidad",
+          "rol",
+          "respaldo"
+        ],
+        "properties": {
+          "entidad": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "rol": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+          },
+          "respaldo": {
+            "$ref": "#/$defs/respaldo"
+          }
+        }
+      }
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "maxLength": 140
+    },
+    "resumen": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "maxLength": 1500,
+      "description": "Texto propio, sin valoraciones y con cada hecho atribuido."
+    },
+    "fechas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publicacion"
+      ],
+      "properties": {
+        "publicacion": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Primera comunicación o publicación documentada del caso."
+        },
+        "incidente": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+          "description": "AAAA-MM-DD, o AAAA-MM / AAAA si la fuente no da el día exacto. null si se desconoce."
+        },
+        "deteccion": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+          "description": "AAAA-MM-DD, o AAAA-MM / AAAA si la fuente no da el día exacto. null si se desconoce."
+        },
+        "aviso_publico": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+          "description": "AAAA-MM-DD, o AAAA-MM / AAAA si la fuente no da el día exacto. null si se desconoce."
+        },
+        "aviso_afectados": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+          "description": "AAAA-MM-DD, o AAAA-MM / AAAA si la fuente no da el día exacto. null si se desconoce."
+        },
+        "aviso_anpd": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+          "description": "AAAA-MM-DD, o AAAA-MM / AAAA si la fuente no da el día exacto. null si se desconoce."
+        }
+      },
+      "description": "Las fechas distintas de publicacion, si no son null, necesitan un hecho en la cronología con la misma fecha."
+    },
+    "datos_expuestos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tipo",
+          "respaldo"
+        ],
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+          },
+          "respaldo": {
+            "$ref": "#/$defs/respaldo"
+          }
+        }
+      },
+      "description": "Un elemento por tipo de dato. Quién lo afirma se deduce de las citas."
+    },
+    "afectados": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cifra",
+          "unidad",
+          "respaldo"
+        ],
+        "properties": {
+          "cifra": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "unidad": {
+            "enum": [
+              "personas",
+              "registros"
+            ]
+          },
+          "precision": {
+            "enum": [
+              "exacta",
+              "aproximada",
+              "minimo",
+              "maximo"
+            ]
+          },
+          "respaldo": {
+            "$ref": "#/$defs/respaldo"
+          }
+        }
+      },
+      "description": "Una entrada por cifra publicada, aunque se contradigan. Vacío si no se conoce ninguna."
+    },
+    "vector": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tipo",
+            "respaldo"
+          ],
+          "properties": {
+            "tipo": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+            },
+            "respaldo": {
+              "$ref": "#/$defs/respaldo"
+            }
+          }
+        }
+      ]
+    },
+    "verificacion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "estado",
+        "fecha"
+      ],
+      "properties": {
+        "estado": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+        },
+        "fecha": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Día en que se evaluó este estado."
+        },
+        "falta_confirmar": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "entidad",
+              "autoridad"
+            ]
+          }
+        },
+        "proxima_revision": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "respaldo": {
+          "$ref": "#/$defs/respaldo"
+        }
+      }
+    },
+    "respuesta_entidad": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Un componente omitido significa «sin datos», no «ausente».",
+      "properties": {
+        "comunicado_publico": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "respaldo"
+          ],
+          "properties": {
+            "valor": {
+              "enum": [
+                "hecho",
+                "parcial",
+                "ausente"
+              ]
+            },
+            "respaldo": {
+              "$ref": "#/$defs/respaldo"
+            }
+          }
+        },
+        "aviso_directo_afectados": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "respaldo"
+          ],
+          "properties": {
+            "valor": {
+              "enum": [
+                "hecho",
+                "parcial",
+                "ausente"
+              ]
+            },
+            "respaldo": {
+              "$ref": "#/$defs/respaldo"
+            }
+          }
+        },
+        "detalle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "respaldo"
+          ],
+          "properties": {
+            "valor": {
+              "enum": [
+                "hecho",
+                "parcial",
+                "ausente"
+              ]
+            },
+            "respaldo": {
+              "$ref": "#/$defs/respaldo"
+            }
+          }
+        },
+        "medidas": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "respaldo"
+          ],
+          "properties": {
+            "valor": {
+              "enum": [
+                "hecho",
+                "parcial",
+                "ausente"
+              ]
+            },
+            "respaldo": {
+              "$ref": "#/$defs/respaldo"
+            }
+          }
+        },
+        "seguimiento": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "respaldo"
+          ],
+          "properties": {
+            "valor": {
+              "enum": [
+                "hecho",
+                "parcial",
+                "ausente"
+              ]
+            },
+            "respaldo": {
+              "$ref": "#/$defs/respaldo"
+            }
+          }
+        },
+        "nego_y_luego_admitio": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "respaldo"
+          ],
+          "properties": {
+            "valor": {
+              "enum": [
+                "hecho",
+                "parcial",
+                "ausente"
+              ]
+            },
+            "respaldo": {
+              "$ref": "#/$defs/respaldo"
+            }
+          }
+        }
+      }
+    },
+    "contraste": {
+      "type": "array",
+      "description": "Qué se hizo para contrastar el caso.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fecha",
+          "accion"
+        ],
+        "properties": {
+          "fecha": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "accion": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "resultado": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "descargos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fecha",
+          "texto"
+        ],
+        "properties": {
+          "fecha": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://[^\\s]+$"
+          }
+        }
+      }
+    },
+    "sanciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "autoridad",
+          "fecha",
+          "estado",
+          "respaldo"
+        ],
+        "properties": {
+          "autoridad": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "monto_uit": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "monto_soles": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "resolucion": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "resolucion_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://[^\\s]+$"
+          },
+          "estado": {
+            "enum": [
+              "impuesta",
+              "apelada",
+              "firme",
+              "anulada"
+            ]
+          },
+          "respaldo": {
+            "$ref": "#/$defs/respaldo"
+          }
+        }
+      }
+    },
+    "cronologia": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fecha",
+          "hecho",
+          "respaldo"
+        ],
+        "properties": {
+          "fecha": {
+            "type": "string",
+            "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+            "description": "AAAA-MM-DD, o AAAA-MM / AAAA si la fuente no da el día exacto. null si se desconoce."
+          },
+          "hecho": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "respaldo": {
+            "$ref": "#/$defs/respaldo"
+          }
+        }
+      }
+    },
+    "correcciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fecha",
+          "cambio"
+        ],
+        "properties": {
+          "fecha": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "cambio": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      }
+    },
+    "fuentes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "fuente",
+          "url",
+          "titulo",
+          "fecha",
+          "citas"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^f[1-9]\\d*$"
+          },
+          "fuente": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://[^\\s]+$"
+          },
+          "titulo": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "nota": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "citas": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "texto",
+                "tipo",
+                "emisor"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^c[1-9]\\d*$"
+                },
+                "texto": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "maxLength": 500,
+                  "description": "Copia literal del fragmento de la fuente. Breve."
+                },
+                "tipo": {
+                  "enum": [
+                    "textual",
+                    "parafrasis"
+                  ],
+                  "description": "textual: palabras del emisor. parafrasis: el medio cuenta lo que dijo el emisor. El texto es literal del medio en ambos casos."
+                },
+                "emisor": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "rol",
+                    "nombre"
+                  ],
+                  "properties": {
+                    "rol": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+                    },
+                    "nombre": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
+                      "description": "Institución o medio. Nunca el nombre de una persona afectada o sindicada."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "respaldo": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^f[1-9]\\d*\\.c[1-9]\\d*$"
+      },
+      "description": "Citas que sostienen el dato, como f1.c2 (fuente f1, cita c2)."
+    }
+  }
+}

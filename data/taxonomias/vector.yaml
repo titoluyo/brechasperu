@@ -1,0 +1,19 @@
+taxonomia: vector
+descripcion: Cómo ocurrió el incidente
+terminos:
+  - id: acceso_no_autorizado
+    nombre: "Acceso no autorizado"
+  - id: uso_indebido_credenciales
+    nombre: "Uso indebido de un acceso autorizado"
+  - id: ransomware
+    nombre: "Ransomware"
+  - id: filtracion_interna
+    nombre: "Filtración por personal interno"
+  - id: exposicion_accidental
+    nombre: "Exposición accidental"
+  - id: phishing
+    nombre: "Phishing"
+  - id: relleno_credenciales
+    nombre: "Prueba masiva de contraseñas filtradas"
+  - id: perdida_fisica
+    nombre: "Pérdida o robo físico"

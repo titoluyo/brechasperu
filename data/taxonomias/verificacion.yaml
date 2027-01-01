@@ -1,0 +1,31 @@
+taxonomia: verificacion
+descripcion: Qué tan establecido está el caso. «firme» indica si el riesgo se muestra sin la palabra «potencial»
+terminos:
+  - id: confirmado_entidad
+    nombre: "Confirmado por la entidad"
+    firme: true
+    exige_rol: entidad
+  - id: confirmado_autoridad
+    nombre: "Confirmado por una autoridad"
+    firme: true
+    exige_rol: autoridad
+  - id: verificado
+    nombre: "Verificado con fuente primaria propia"
+    firme: true
+  - id: en_verificacion
+    nombre: "En verificación"
+    firme: false
+  - id: reportado
+    nombre: "Reportado, sin confirmación"
+    firme: false
+  - id: afirmado_por_atacante
+    nombre: "Afirmado solo por el atacante"
+    firme: false
+    exige_rol: atacante
+  - id: desmentido
+    nombre: "Desmentido por la entidad"
+    firme: false
+    exige_rol: entidad
+  - id: no_confirmado
+    nombre: "No se pudo confirmar"
+    firme: false

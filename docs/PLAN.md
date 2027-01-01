@@ -104,73 +104,24 @@ Dos partes y un contrato de datos entre ellas.
 6. **Derecho a descargo**: la entidad puede enviar su versión y se publica en la ficha.
 7. **Toda afirmación se atribuye** a quien la hizo, siguiendo las reglas de la sección 11. Una etiqueta como «por confirmar» nunca sustituye a la atribución.
 
-### 3.2 Contrato de datos (borrador; lo cierra el paquete F0-1)
+### 3.2 Contrato de datos
 
-Un archivo por entidad, por brecha y por fuente.
+Cerrado en la versión 1 por el paquete F0-1. La referencia es [contrato.md](contrato.md), con los esquemas en `schemas/` y el validador en `scripts/validar.py`. Un archivo por entidad, por brecha, por fuente y por taxonomía.
 
-```yaml
-# data/brechas/<entidad>-<AAAA-MM-DD>.yaml
-id: interbank-2024-10-30
-entidad: interbank                # → data/entidades/interbank.yaml
-titulo: "..."
-fechas:
-  incidente: 2024-10-28           # null si se desconoce
-  deteccion: null
-  aviso_publico: 2024-10-30
-  aviso_afectados: null
-  aviso_anpd: null
-resumen: "..."                    # qué pasó
-datos_expuestos: [dni, telefono, correo, cuenta_bancaria]
-afectados:
-  cifra: 3000000                  # null si se desconoce
-  tipo: declarado_por_atacante    # confirmado | estimado_prensa | declarado_por_atacante
-vector: acceso_no_autorizado      # ransomware | filtracion_interna | exposicion_accidental | proveedor | ...
-proveedor: null                   # → data/entidades/ si el origen fue un tercero
-verificacion: confirmado_entidad  # ver 4.2
-respuesta_entidad:                # insumo del puntaje de comunicación, ver 4.3
-  comunicado_publico: true
-  aviso_directo_afectados: false
-  detalla_datos: parcial
-  medidas_anunciadas: true
-  nego_inicialmente: false
-sancion: null                     # {autoridad, monto_uit, monto_soles, resolucion_url, estado}
-cronologia:
-  - {fecha: 2024-10-30, hecho: "...", fuente: f-001}
-fuentes:
-  - {id: f-001, fuente: gestion, url: "...", titulo: "...", fecha: 2024-10-30, tipo: prensa}
-puntajes:                         # calculados, nunca a mano
-  riesgo: alto
-  escala: 5
-  comunicacion: 42
-  confianza: 0.93
-```
+Diferencias con el primer borrador de este plan:
 
-```yaml
-# data/entidades/<slug>.yaml
-slug: interbank
-nombre: Interbank
-tipo: privada                     # publica | privada | mixta
-sector: banca
-ruc: "..."                        # dato público, sirve para desambiguar
-region: lima
-etiquetas: [supervisada_sbs]
-
-# data/fuentes/<slug>.yaml
-slug: gestion
-nombre: Gestión
-tipo: prensa_nacional             # oficial | prensa_nacional | prensa_regional | especializada | investigador | atacante
-url: "..."
-recoleccion: {metodo: rss, endpoint: "..."}
-reputacion: {nivel_base: B, aciertos: 0, rechazos: 0, primicias: 0, puntaje: 0.80}
-```
-
-Taxonomías cerradas (sector, tipo de dato, vector, verificación) en `data/taxonomias/*.yaml`, validadas por JSON Schema en CI.
+- **Atribución por dato.** Cada tipo de dato, cifra, vector y hecho apunta a las citas que lo respaldan, y cada cita dice quién habla. En un mismo caso la entidad puede confirmar la filtración y solo el atacante afirmar qué datos y cuántas personas.
+- **Varias cifras de afectados**, aunque se contradigan.
+- **Puntajes y reputación no se guardan en las fichas.** Se calculan al construir el sitio (F0-3) y desde los veredictos (B-8).
+- **`estado_editorial`** (borrador, publicado, retirado): el sitio solo muestra lo publicado.
 
 ### 3.3 Estructura del repositorio
 
 ```
 data/         registro: brechas, entidades, fuentes, taxonomías
 schemas/      JSON Schema del contrato
+scripts/      validador del registro
+tests/        pruebas del validador
 site/         sitio (Parte A)
 monitor/      pipeline (Parte B)
 docs/         este plan, criterios, decisiones

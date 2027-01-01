@@ -1,0 +1,39 @@
+taxonomia: sector
+descripcion: Actividad principal de la entidad
+terminos:
+  - id: gobierno
+    nombre: "Gobierno"
+  - id: seguridad_defensa
+    nombre: "Seguridad y defensa"
+  - id: justicia
+    nombre: "Justicia"
+  - id: salud
+    nombre: "Salud"
+  - id: educacion
+    nombre: "Educación"
+  - id: banca
+    nombre: "Banca y finanzas"
+  - id: seguros_pensiones
+    nombre: "Seguros y pensiones"
+  - id: telecomunicaciones
+    nombre: "Telecomunicaciones"
+  - id: comercio
+    nombre: "Comercio"
+  - id: transporte
+    nombre: "Transporte"
+  - id: turismo
+    nombre: "Turismo"
+  - id: energia_mineria
+    nombre: "Energía y minería"
+  - id: agua_saneamiento
+    nombre: "Agua y saneamiento"
+  - id: tecnologia
+    nombre: "Tecnología"
+  - id: medios
+    nombre: "Medios de comunicación"
+  - id: industria
+    nombre: "Industria"
+  - id: servicios
+    nombre: "Otros servicios"
+  - id: organizacion_social
+    nombre: "Partidos, ONG y gremios"

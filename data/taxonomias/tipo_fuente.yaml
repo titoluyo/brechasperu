@@ -1,0 +1,19 @@
+taxonomia: tipo_fuente
+descripcion: Clase de fuente
+terminos:
+  - id: oficial
+    nombre: "Oficial"
+  - id: prensa_nacional
+    nombre: "Prensa nacional"
+  - id: prensa_internacional
+    nombre: "Prensa internacional"
+  - id: prensa_regional
+    nombre: "Prensa regional"
+  - id: investigacion
+    nombre: "Periodismo de investigación"
+  - id: especializada
+    nombre: "Especializada en seguridad"
+  - id: investigador
+    nombre: "Investigador o sociedad civil"
+  - id: atacante
+    nombre: "Publicación del atacante"

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:brechasperu:entidad:1",
+  "title": "Entidad",
+  "description": "Organización pública o privada.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slug",
+    "nombre",
+    "tipo",
+    "sector"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "nombre": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "alias": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "tipo": {
+      "enum": [
+        "publica",
+        "privada",
+        "mixta"
+      ]
+    },
+    "sector": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+    },
+    "nivel_gobierno": {
+      "enum": [
+        "nacional",
+        "regional",
+        "local",
+        "autonomo"
+      ]
+    },
+    "departamento": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+    },
+    "ruc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(10|15|16|17|20)\\d{9}$"
+    },
+    "sitio_web": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://[^\\s]+$"
+    },
+    "matriz": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "etiquetas": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "tipo": {
+        "const": "publica"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "nivel_gobierno"
+    ]
+  }
+}

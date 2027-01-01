@@ -1,0 +1,11 @@
+taxonomia: rol_relacion
+descripcion: Vínculo de otra entidad con el caso
+terminos:
+  - id: proveedor
+    nombre: "Proveedor donde se originó"
+  - id: titular_base
+    nombre: "Titular de la base de datos consultada"
+  - id: coafectada
+    nombre: "También afectada"
+  - id: matriz
+    nombre: "Empresa matriz"
