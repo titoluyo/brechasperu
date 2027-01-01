@@ -342,12 +342,17 @@ class Comprobador:
     """Pasa un borrador por el esquema y por las mismas reglas que scripts/validar.py."""
 
     def __init__(self, hoy: date):
+        self.candado = threading.Lock()  # Validador acumula errores en sí mismo
         self.v = va.Validador(rc.RAIZ, hoy)
         self.v.validar()
         esquema = json.loads((rc.RAIZ / "schemas" / "brecha.schema.json").read_text("utf-8"))
         self.esquema = Draft202012Validator(esquema, format_checker=FormatChecker())
 
     def errores(self, ficha: dict) -> list[str]:
+        with self.candado:
+            return self._errores(ficha)
+
+    def _errores(self, ficha: dict) -> list[str]:
         if fallos := [f"{e.json_path}: no cumple «{e.validator}»" for e in self.esquema.iter_errors(ficha)]:
             return fallos
         self.v.res = va.Resultado()

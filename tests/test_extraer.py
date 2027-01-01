@@ -349,3 +349,17 @@ def test_elegir_no_usa_fuentes_que_rechazan_la_ia():
     pares = ee.elegir(FUENTES, 99)
     assert len(pares) > 30 and all(FUENTES[f["fuente"]]["recoleccion"]["ia"] != "rechaza" for _, f in pares)
     assert len({b["id"] for b, _ in pares}) == len(pares)
+
+
+@pytest.mark.parametrize("tope, salida, medidas", [("5", 1, 4), ("0", 2, 0)])
+def test_la_evaluacion_mide_y_respeta_el_tope(monkeypatch, capsys, tope, salida, medidas):
+    modelo = Modelo()
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
+    monkeypatch.setattr(ee.anthropic, "Anthropic", lambda **k: modelo)
+    monkeypatch.setattr(ee.ex, "Paginas", lambda: Paginas())
+    crear = modelo.create
+    monkeypatch.setattr(modelo, "create", lambda **p: SimpleNamespace(
+        **vars(crear(**p)), model="m", usage=SimpleNamespace(input_tokens=1000, output_tokens=1000)), raising=False)
+    monkeypatch.setattr(sys, "argv", ["x", "--maximo", "4", "--tope", tope])
+    assert ee.main() == salida and len(modelo.pedidos) == medidas
+    assert ("NO cumple" in capsys.readouterr().out) == (salida == 1)

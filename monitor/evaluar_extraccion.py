@@ -124,26 +124,33 @@ def main() -> int:
         except ex.SinTexto as e:
             return e
 
-    # Un hilo por sitio para las páginas; las preguntas van aparte, porque Comprobador no admite hilos.
+    # Un hilo por sitio: Paginas ya espera entre pedidos a un mismo sitio.
     with ThreadPoolExecutor(len({urlsplit(f["url"]).hostname for _, f in pares})) as hilos:
         textos = list(hilos.map(leer, pares))
     entra, sale = PRECIOS[a.modelo]
-    filas, sin_medir = [], 0
-    for (b, f), t in zip(pares, textos):
-        if (usd := (cliente.entrada * entra + cliente.salida * sale) / 1e6) >= a.tope:
-            print(f"\nSe llegó al tope de {a.tope} USD con {len(filas)} notas")
-            break
-        print(f"\n{b['id']} | {f['fuente']}")
+
+    def sacar(par, t):
+        """Lo extraído, o por qué no se midió. El tope se mira antes de cada pregunta: puede pasarse por las que ya iban."""
+        f = par[1]
         if isinstance(t, ex.SinTexto):
-            sin_medir += 1
-            print(f"  sin medir: {t}")
-            continue
+            return t
+        if (cliente.entrada * entra + cliente.salida * sale) / 1e6 >= a.tope:
+            return ex.SinTexto(f"se llegó al tope de {a.tope} USD")
         nota = {"fuente": f["fuente"], "medio": fuentes[f["fuente"]]["nombre"], "url": f["url"], "titulo": f["titulo"], "fecha": f["fecha"]}
         try:
-            r = ex.extraer(nota, t, cliente, comprobador, a.modelo)
+            return ex.extraer(nota, t, cliente, comprobador, a.modelo)
         except anthropic.APIError as e:
-            print(f"  {type(e).__name__}: {' '.join(str(e).split())[:200]}")
-            return 2
+            return ex.SinTexto(f"{type(e).__name__}: {' '.join(str(e).split())[:200]}")
+
+    with ThreadPoolExecutor(4) as hilos:
+        respuestas = list(hilos.map(sacar, pares, textos))
+    filas, sin_medir = [], 0
+    for (b, f), r in zip(pares, respuestas):
+        print(f"\n{b['id']} | {f['fuente']}")
+        if isinstance(r, ex.SinTexto):
+            sin_medir += 1
+            print(f"  sin medir: {r}".replace("::", " ").replace("##[", " "))
+            continue
         fila = comparar(b, f, entidades[b["entidad"]], r)
         filas.append({"id": b["id"], "extraccion": r, **fila})
         print("\n".join(f"  {d}".replace("::", " ").replace("##[", " ") for d in fila["diferencias"] or ["igual que la ficha"])
@@ -158,7 +165,7 @@ def main() -> int:
     print(f"{dict(cliente.modelos)}: {cliente.entrada} tokens de entrada y {cliente.salida} de salida; {usd:.4f} USD,"
           f" {usd / max(1, len(filas)):.5f} por nota")
     if len(filas) < len(pares) * 0.75:
-        print(f"Evaluación incompleta: {len(filas)} de {len(pares)} notas, {sin_medir} sin abrir")
+        print(f"Evaluación incompleta: {len(filas)} de {len(pares)} notas, {sin_medir} sin medir")
         return 2
     print("Cumple los mínimos" if cumple(total) else "NO cumple los mínimos")
     return 0 if cumple(total) else 1
