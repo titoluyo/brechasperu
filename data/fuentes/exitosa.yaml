@@ -1,0 +1,11 @@
+slug: exitosa
+nombre: Exitosa
+tipo: prensa_nacional
+nivel_base: c
+dominios: [exitosanoticias.pe]
+recoleccion:
+  metodo: manual
+  terminos:
+    url: https://www.exitosanoticias.pe/terminos-condiciones
+    nota: "Prohíbe colocar enlaces al sitio sin permiso escrito."
+  nota: "Tiene RSS, pero sus términos prohíben enlazarlo y cada caso necesita enlazar su fuente."

@@ -3,3 +3,11 @@ nombre: Radio Cutivalú
 tipo: prensa_regional
 nivel_base: c
 dominios: [cutivalu.pe]
+recoleccion:
+  metodo: rss
+  endpoint: "https://www.cutivalu.pe/feed/"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    url: https://www.cutivalu.pe/terminos-y-condiciones/
+    nota: "Permite copiar solo para uso personal no comercial; otro uso requiere permiso."

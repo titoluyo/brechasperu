@@ -1,0 +1,10 @@
+slug: lp-derecho
+nombre: LP Derecho
+tipo: especializada
+nivel_base: c
+dominios: [lpderecho.pe]
+recoleccion:
+  metodo: manual
+  terminos:
+    nota: "Su robots.txt admite búsqueda y referencia, y niega el entrenamiento de IA."
+  nota: "La dirección del RSS devuelve la portada."

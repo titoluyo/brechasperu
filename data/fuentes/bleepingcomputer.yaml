@@ -1,0 +1,14 @@
+slug: bleepingcomputer
+nombre: BleepingComputer
+tipo: especializada
+nivel_base: b
+dominios: [bleepingcomputer.com]
+recoleccion:
+  metodo: rss
+  endpoint: "https://www.bleepingcomputer.com/feed/"
+  comprobado: 2027-01-01
+  ia: rechaza
+  terminos:
+    url: https://www.bleepingcomputer.com/terms-of-use/
+    nota: "Permite uso personal no comercial de los aportes de usuarios y reserva los demás derechos."
+  nota: "La web bloquea a los lectores automáticos; solo el feed responde."

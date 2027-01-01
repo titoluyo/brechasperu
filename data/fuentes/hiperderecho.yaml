@@ -1,0 +1,13 @@
+slug: hiperderecho
+nombre: Hiperderecho
+tipo: investigador
+nivel_base: d
+dominios: [hiperderecho.org]
+recoleccion:
+  metodo: rss
+  endpoint: "https://hiperderecho.org/feed/"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    url: https://creativecommons.org/licenses/by/4.0/deed.es_ES
+    nota: "Licencia CC BY 4.0: pide atribución."

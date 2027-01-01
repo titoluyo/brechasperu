@@ -1,0 +1,12 @@
+slug: canal-n
+nombre: Canal N
+tipo: prensa_nacional
+nivel_base: b
+dominios: [canaln.pe]
+recoleccion:
+  metodo: rss
+  endpoint: "https://canaln.pe/feed"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    nota: "No encontramos términos de uso publicados."

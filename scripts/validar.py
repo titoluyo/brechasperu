@@ -128,8 +128,7 @@ class Validador:
         for slug, e in self.datos["entidad"].items():
             self._entidad(slug, e)
         for slug, f in self.datos["fuente"].items():
-            self._termino(f"fuentes/{slug}", "tipo_fuente", f["tipo"])
-            self._termino(f"fuentes/{slug}", "nivel_fuente", f["nivel_base"])
+            self._fuente(f"fuentes/{slug}", f)
         for id_, b in self.datos["brecha"].items():
             self._brecha(f"brechas/{id_}", b)
         return self.res
@@ -172,6 +171,15 @@ class Validador:
             self._error(donde, "el dígito verificador del RUC no es correcto")
         if "matriz" in e:
             self._existe(donde, "entidad", e["matriz"])
+
+    def _fuente(self, donde: str, f: dict) -> None:
+        self._termino(donde, "tipo_fuente", f["tipo"])
+        self._termino(donde, "nivel_fuente", f["nivel_base"])
+        r = f.get("recoleccion", {})
+        if "endpoint" in r and not _dominio_de(r["endpoint"], f["dominios"]):
+            self._error(donde, "el endpoint no pertenece a los dominios de la fuente")
+        if r.get("comprobado", "") > self.hoy.isoformat():
+            self._error(donde, "recoleccion.comprobado está en el futuro")
 
     def _brecha(self, donde: str, b: dict) -> None:
         if b["id"] != f"{b['entidad']}-{b['fechas']['publicacion']}":

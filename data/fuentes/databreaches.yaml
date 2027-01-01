@@ -1,0 +1,12 @@
+slug: databreaches
+nombre: DataBreaches.net
+tipo: especializada
+nivel_base: b
+dominios: [databreaches.net]
+recoleccion:
+  metodo: rss
+  endpoint: "https://databreaches.net/feed/"
+  comprobado: 2027-01-01
+  ia: rechaza
+  terminos:
+    nota: "Su robots.txt admite búsqueda y referencia, y niega el entrenamiento de IA. La web bloquea a los lectores automáticos; solo el feed responde."

@@ -1,0 +1,14 @@
+slug: ransomware-live
+nombre: Ransomware.live
+tipo: atacante
+nivel_base: e
+dominios: [ransomware.live]
+recoleccion:
+  metodo: api
+  endpoint: "https://api.ransomware.live/v2/countryvictims/PE"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    url: https://www.ransomware.live/api
+    nota: "La API v2 es gratuita, «solo de uso personal» y no apta para empresas, con un pedido por minuto. Falta leer sus condiciones completas, que solo se abren con JavaScript."
+  nota: "Registra lo que afirma el atacante. Descartar enlaces .onion, capturas y descripciones: las escribe el atacante y pueden traer datos personales. Solo Perú."

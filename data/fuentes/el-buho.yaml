@@ -1,0 +1,12 @@
+slug: el-buho
+nombre: El Búho
+tipo: prensa_regional
+nivel_base: c
+dominios: [elbuho.pe]
+recoleccion:
+  metodo: rss
+  endpoint: "https://elbuho.pe/feed/"
+  comprobado: 2027-01-01
+  ia: rechaza
+  terminos:
+    nota: "No encontramos términos de uso. Su robots.txt admite búsqueda y referencia, y niega el entrenamiento de IA."

@@ -1,0 +1,13 @@
+slug: el-peruano
+nombre: El Peruano
+tipo: oficial
+nivel_base: a
+dominios: [elperuano.pe]
+recoleccion:
+  metodo: sitemap
+  endpoint: "https://elperuano.pe/news-sitemap.xml"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    nota: "No encontramos términos de uso publicados."
+  nota: "Solo noticias. Su buscador de normas legales entrega un sitemap vacío."

@@ -20,6 +20,14 @@ python scripts/validar.py && pytest -q
 
 Qué se publica, cómo se redacta y cómo se corrige: [docs/criterios.md](docs/criterios.md). Base legal: [docs/normas.md](docs/normas.md).
 
+## Fuentes del monitor
+
+Qué medios se leen y cómo: [docs/fuentes.md](docs/fuentes.md). Para comprobar que siguen respondiendo:
+
+```bash
+python scripts/comprobar_fuentes.py
+```
+
 ## Sitio
 
 Está en `site/`, hecho con Astro. Cómo ejecutarlo y desplegarlo: [site/README.md](site/README.md).

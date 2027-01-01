@@ -1,0 +1,12 @@
+slug: wayka
+nombre: Wayka
+tipo: investigacion
+nivel_base: c
+dominios: [wayka.pe]
+recoleccion:
+  metodo: rss
+  endpoint: "https://wayka.pe/feed/"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    nota: "No encontramos términos de uso publicados."

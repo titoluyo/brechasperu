@@ -1,0 +1,14 @@
+slug: ransomlook
+nombre: RansomLook
+tipo: atacante
+nivel_base: e
+dominios: [ransomlook.io]
+recoleccion:
+  metodo: rss
+  endpoint: "https://www.ransomlook.io/rss.xml"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    url: https://www.ransomlook.io/about
+    nota: "Datos con licencia CC BY 4.0: pide atribución."
+  nota: "Registra lo que afirma el atacante. Descartar enlaces .onion, capturas y descripciones: las escribe el atacante y pueden traer datos personales. No filtra por país."

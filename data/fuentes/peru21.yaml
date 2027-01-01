@@ -1,0 +1,10 @@
+slug: peru21
+nombre: Perú21
+tipo: prensa_nacional
+nivel_base: b
+dominios: [peru21.pe]
+recoleccion:
+  metodo: manual
+  terminos:
+    nota: "No pudimos leerlos."
+  nota: "El sitio responde 403 a los lectores automáticos."

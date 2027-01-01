@@ -1,0 +1,10 @@
+slug: ojo-publico
+nombre: OjoPúblico
+tipo: investigacion
+nivel_base: b
+dominios: [ojo-publico.com]
+recoleccion:
+  metodo: manual
+  terminos:
+    nota: "No pudimos leerlos."
+  nota: "Exige una comprobación de navegador a los lectores automáticos. No se intenta eludirla."

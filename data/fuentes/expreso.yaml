@@ -1,0 +1,10 @@
+slug: expreso
+nombre: Expreso
+tipo: prensa_nacional
+nivel_base: b
+dominios: [expreso.com.pe]
+recoleccion:
+  metodo: manual
+  terminos:
+    nota: "No pudimos leerlos."
+  nota: "El sitio responde 403 a los lectores automáticos."

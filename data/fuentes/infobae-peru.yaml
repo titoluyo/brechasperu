@@ -3,3 +3,11 @@ nombre: Infobae Perú
 tipo: prensa_nacional
 nivel_base: b
 dominios: [infobae.com]
+recoleccion:
+  metodo: rss
+  endpoint: "https://www.infobae.com/arc/outboundfeeds/rss/category/peru/"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    url: https://www.infobae.com/terminos-y-condiciones/
+    nota: "Prohíbe copiar o reutilizar sin permiso y se opone a que reproducir sus páginas se considere cita, según la ley argentina."

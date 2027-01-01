@@ -135,7 +135,7 @@ docs/         este plan, criterios, decisiones
 | Sitio | Astro estático, TypeScript, desplegado en Cloudflare Pages | Mismo enfoque que las referencias; barato, rápido, buen SEO; filtros en el navegador. |
 | Monitor | Python 3.12 | Mejor ecosistema para scraping, feeds y LLM. Alternativa: escribir el recolector en Go como ejercicio; el contrato de datos lo permite sin tocar lo demás. |
 | Extracción | API de Claude: modelo pequeño para filtrar, modelo mayor para extraer con salida estructurada | El filtrado es alto volumen y barato; la extracción exige precisión. |
-| Estado del monitor | SQLite versionado fuera de `data/` (artículos vistos, candidatos, veredictos) | Sin infraestructura; migrable a Postgres si crece. |
+| Estado del monitor | SQLite fuera de `data/` (notas vistas, candidatos, veredictos). Guarda URL, título, fecha y hash, nunca el texto de la nota: el repositorio es público | Sin infraestructura; migrable a Postgres si crece. |
 | Orquestación | GitHub Actions con cron | Sin servidores; el PR es la interfaz de revisión. |
 | Avisos de lectores | Cloudflare Worker con cifrado en el navegador | Única pieza dinámica del sitio. |
 
@@ -190,7 +190,7 @@ Cambios frente al borrador:
 | D (0,40) | Investigadores y sociedad civil en redes | Cuentas de investigadores de seguridad, Hiperderecho |
 | E (0,25) | Afirmaciones de atacantes | Rastreadores públicos de anuncios de ransomware. Solo se registra que la afirmación existe; nunca se accede ni se enlaza al material |
 
-La lista exacta de endpoints la produce el paquete B-1, verificando términos de uso y `robots.txt` de cada fuente.
+La lista real, con endpoints comprobados y términos de uso, está en `data/fuentes/` y se explica en [fuentes.md](fuentes.md).
 
 ### 5.3 Reputación de fuentes
 
@@ -276,9 +276,9 @@ Formato: **ID — nombre** · depende de · entregable · terminado cuando.
 
 ### Parte B — Monitor
 
-- **B-1 — Inventario de fuentes.** Depende de: F0-1. Entrega: `data/fuentes/*.yaml` con al menos 25 fuentes, método de recolección comprobado y nota sobre términos de uso.
-- **B-2 — Recolector.** Depende de: B-1. Entrega: adaptadores RSS, sitemap y HTML; deduplicación; almacenamiento en SQLite; respeto de `robots.txt` y límites de frecuencia. Terminado cuando corre programado y es idempotente.
-- **B-3 — Filtro de relevancia.** Depende de: B-2. Entrega: prefiltro por palabras clave y clasificador LLM con motivo.
+- **B-1 — Inventario de fuentes.** *(Hecho: 31 automáticas y 7 manuales.)* Depende de: F0-1. Entrega: `data/fuentes/*.yaml` con al menos 25 fuentes, método de recolección comprobado y nota sobre términos de uso.
+- **B-2 — Recolector.** Depende de: B-1. Entrega: adaptadores RSS, sitemap y HTML; deduplicación; almacenamiento en SQLite; respeto de `robots.txt` y límites de frecuencia. Terminado cuando corre programado y es idempotente. Debe cumplir las reglas de [fuentes.md](fuentes.md): corre al menos cada 3 horas y no guarda el texto de las notas en el repositorio.
+- **B-3 — Filtro de relevancia.** Depende de: B-2. Entrega: prefiltro por palabras clave y clasificador LLM con motivo. Las fuentes con `ia: rechaza` usan solo palabras clave y pasan a una persona.
 - **B-4 — Extractor.** Depende de: B-3, F0-1. Entrega: extracción al esquema con cita por campo y validación.
 - **B-5 — Resolución de entidades y agrupamiento.** Depende de: B-4. Entrega: emparejamiento con entidades existentes y decisión nuevo, novedad o duplicado.
 - **B-6 — Puntuación y generación de PR.** Depende de: B-5, F0-3. Entrega: PR automático con YAML, citas, puntajes y lista de verificación para quien revisa.

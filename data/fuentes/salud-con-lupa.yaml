@@ -1,0 +1,13 @@
+slug: salud-con-lupa
+nombre: Salud con lupa
+tipo: investigacion
+nivel_base: b
+dominios: [saludconlupa.com]
+recoleccion:
+  metodo: rss
+  endpoint: "https://saludconlupa.com/feed/"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    url: https://saludconlupa.com/apoyanos/terminos-de-uso/
+    nota: "Contenido de acceso libre y gratuito. No limita la lectura automatizada."

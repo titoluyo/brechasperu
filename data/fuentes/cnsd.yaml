@@ -1,0 +1,13 @@
+slug: cnsd
+nombre: Centro Nacional de Seguridad Digital (alertas integradas)
+tipo: oficial
+nivel_base: a
+dominios: [www.gob.pe]
+recoleccion:
+  metodo: api
+  endpoint: "https://www.gob.pe/busquedas.json?contenido[]=publicaciones&institucion[]=pcm&sort_by=recent&term=alerta+integrada+de+seguridad+digital"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    nota: "No encontramos condiciones de uso que limiten la lectura. Ofrece un límite de 5 segundos entre pedidos a un rastreador; el monitor lo respeta."
+  nota: "Buscador de gob.pe. El detalle de cada alerta está en un PDF. Las alertas avisan de riesgos; no confirman una brecha por sí solas."

@@ -1,0 +1,13 @@
+slug: correo
+nombre: Diario Correo
+tipo: prensa_nacional
+nivel_base: b
+dominios: [diariocorreo.pe]
+recoleccion:
+  metodo: rss
+  endpoint: "https://diariocorreo.pe/arcio/rss/"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    url: https://diariocorreo.pe/terminos-y-condiciones/
+    nota: "Prohíbe reproducir o transformar los contenidos en todo o en parte. No menciona la lectura automatizada."

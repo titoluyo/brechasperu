@@ -3,3 +3,11 @@ nombre: La República
 tipo: prensa_nacional
 nivel_base: b
 dominios: [larepublica.pe]
+recoleccion:
+  metodo: sitemap
+  endpoint: "https://larepublica.pe/sitemap.xml"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    url: https://larepublica.pe/terminos-de-uso
+    nota: "Prohíbe reproducir, almacenar o transformar sin permiso escrito. Permite copias de uso personal y privado. Es el texto más restrictivo de la lista."

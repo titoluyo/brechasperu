@@ -1,0 +1,12 @@
+slug: the-record
+nombre: The Record
+tipo: especializada
+nivel_base: b
+dominios: [therecord.media]
+recoleccion:
+  metodo: rss
+  endpoint: "https://therecord.media/feed"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    nota: "No encontramos términos de uso publicados."

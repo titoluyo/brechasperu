@@ -58,6 +58,10 @@ Los **avisos** piden una lectura humana: «habría», «por confirmar», «incum
 
 No comprueba que una cita sea literal, que su postura esté bien elegida ni que una URL siga viva, ni reconoce nombres de personas. Eso le toca a quien revisa.
 
+## Fuentes
+
+El esquema de fuentes lleva su propia versión, hoy la 2. Cada fuente puede tener `recoleccion`, con el método, el endpoint, la fecha en que se comprobó y una nota sobre sus términos de uso. Con `ia: rechaza`, su texto no se envía a un modelo. Una fuente `manual` no tiene endpoint y explica por qué. El catálogo está descrito en [fuentes.md](fuentes.md).
+
 ## Cambios
 
 - **2:** cada cita lleva `postura`. Antes, la advertencia de un medio contaba como respaldo del hecho.

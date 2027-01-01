@@ -142,3 +142,14 @@ def test_ruc():
 
 def test_yaml_no_convierte_fechas_ni_no():
     assert yaml.load("a: 2024-10-30\nb: no\nc: true", Loader=Cargador) == {"a": "2024-10-30", "b": "no", "c": True}
+
+
+@pytest.mark.parametrize("cambio, esperado", [
+    (poner(["recoleccion", "endpoint"], "https://otro.pe/rss"), "no pertenece a los dominios"),
+    (poner(["recoleccion", "comprobado"], "2027-01-02"), "en el futuro"),
+    (poner(["recoleccion", "metodo"], "manual"), "recoleccion"),
+    (lambda d: d["recoleccion"].pop("ia"), "'ia' is a required property"),
+    (lambda d: d["recoleccion"].pop("terminos"), "'terminos' is a required property"),
+])
+def test_recoleccion_de_fuentes(repo, cambio, esperado):
+    assert esperado in "\n".join(editar(repo, cambio, "fuentes/rpp").errores)

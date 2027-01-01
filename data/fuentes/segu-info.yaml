@@ -1,0 +1,13 @@
+slug: segu-info
+nombre: Segu-Info
+tipo: especializada
+nivel_base: c
+dominios: [blog.segu-info.com.ar]
+recoleccion:
+  metodo: rss
+  endpoint: "https://blog.segu-info.com.ar/feeds/posts/default?alt=rss"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    url: https://creativecommons.org/licenses/by-nc-sa/2.5/ar/
+    nota: "Licencia CC BY-NC-SA 2.5 AR: pide atribución y uso no comercial."

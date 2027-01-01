@@ -1,0 +1,10 @@
+slug: convoca
+nombre: Convoca
+tipo: investigacion
+nivel_base: b
+dominios: [convoca.pe]
+recoleccion:
+  metodo: manual
+  terminos:
+    nota: "No encontramos términos de uso publicados."
+  nota: "El RSS responde, pero está desactualizado: su nota más reciente es de enero de 2026."

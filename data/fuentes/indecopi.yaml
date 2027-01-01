@@ -1,0 +1,12 @@
+slug: indecopi
+nombre: Indecopi
+tipo: oficial
+nivel_base: a
+dominios: [www.gob.pe]
+recoleccion:
+  metodo: html
+  endpoint: "https://www.gob.pe/institucion/indecopi/noticias"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    nota: "No encontramos condiciones de uso que limiten la lectura. Ofrece un límite de 5 segundos entre pedidos a un rastreador; el monitor lo respeta."

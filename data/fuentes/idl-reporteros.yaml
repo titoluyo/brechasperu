@@ -1,0 +1,10 @@
+slug: idl-reporteros
+nombre: IDL-Reporteros
+tipo: investigacion
+nivel_base: b
+dominios: [idl-reporteros.pe]
+recoleccion:
+  metodo: manual
+  terminos:
+    nota: "No pudimos leerlos."
+  nota: "Exige una comprobación de navegador a los lectores automáticos. No se intenta eludirla."

@@ -1,0 +1,14 @@
+slug: andina
+nombre: Agencia Andina
+tipo: prensa_nacional
+nivel_base: b
+dominios: [andina.pe]
+recoleccion:
+  metodo: rss
+  endpoint: "https://andina.pe/agencia/rss.aspx"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    url: https://andina.pe/agencia/legal/andinatyc.html
+    nota: "Prohíbe reproducir o distribuir sin permiso, salvo lo que permite la ley."
+  nota: "Agencia del Estado. Es prensa, no la voz de la entidad afectada."

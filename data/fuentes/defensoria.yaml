@@ -1,0 +1,12 @@
+slug: defensoria
+nombre: Defensoría del Pueblo
+tipo: oficial
+nivel_base: a
+dominios: [www.defensoria.gob.pe]
+recoleccion:
+  metodo: rss
+  endpoint: "https://www.defensoria.gob.pe/feed/"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    nota: "No encontramos términos de uso publicados."

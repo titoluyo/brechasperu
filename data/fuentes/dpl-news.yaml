@@ -1,0 +1,13 @@
+slug: dpl-news
+nombre: DPL News
+tipo: especializada
+nivel_base: c
+dominios: [dplnews.com]
+recoleccion:
+  metodo: rss
+  endpoint: "https://dplnews.com/feed/"
+  comprobado: 2027-01-01
+  ia: sin_restriccion
+  terminos:
+    url: https://dplnews.com/aviso-legal/
+    nota: "Prohíbe reproducir o transformar sin permiso."

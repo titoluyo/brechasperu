@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:brechasperu:fuente:1",
+  "$id": "urn:brechasperu:fuente:2",
   "title": "Fuente",
   "description": "Medio u organismo que publica información. La reputación calculada no se guarda aquí.",
   "type": "object",
@@ -44,7 +44,8 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "metodo"
+        "metodo",
+        "terminos"
       ],
       "properties": {
         "metodo": {
@@ -59,13 +60,69 @@
         "endpoint": {
           "type": "string",
           "format": "uri",
-          "pattern": "^https?://[^\\s]+$"
+          "pattern": "^https?://[^\\s]+$",
+          "description": "Dirección que lee el monitor. Comprobada con scripts/comprobar_fuentes.py."
         },
         "nota": {
           "type": "string",
           "minLength": 1,
           "pattern": "\\S"
+        },
+        "comprobado": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Último día en que el endpoint respondió con notas legibles."
+        },
+        "ia": {
+          "enum": [
+            "sin_restriccion",
+            "rechaza"
+          ],
+          "description": "«rechaza»: su robots.txt excluye a rastreadores de IA. El texto de esa fuente no se envía a un modelo."
+        },
+        "terminos": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nota"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://[^\\s]+$"
+            },
+            "nota": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
         }
+      },
+      "if": {
+        "properties": {
+          "metodo": {
+            "const": "manual"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "nota"
+        ],
+        "properties": {
+          "endpoint": false,
+          "comprobado": false
+        }
+      },
+      "else": {
+        "required": [
+          "endpoint",
+          "comprobado",
+          "ia"
+        ]
       }
     }
   }
