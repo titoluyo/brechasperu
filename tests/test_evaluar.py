@@ -80,6 +80,13 @@ def test_una_falla_de_la_api_no_cuenta_como_error_del_filtro():
     assert f"Sin medir: {len(CASOS)}" in ev.informe(filas)
 
 
+def test_el_informe_no_muestra_los_errores_de_la_reserva():
+    filas, _ = correr(lambda t: "ruido")
+    ajuste, reserva = (next(c["titular"] for c in CASOS if c["espera"] == "si" and c["grupo"] == g) for g in ("ajuste", "reserva"))
+    assert ajuste in ev.informe(filas) and reserva not in ev.informe(filas)
+    assert reserva in ev.informe(filas, con_reserva=True)
+
+
 def test_sin_clave_avisa_y_no_mide(monkeypatch, capsys):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.setattr(sys, "argv", ["evaluar.py"])

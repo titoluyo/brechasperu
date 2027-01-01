@@ -67,15 +67,21 @@ Elige una clase:
 - brecha_peru: alguien dice que se extrajeron, filtraron, vendieron, expusieron o consultaron sin permiso datos o \
 documentos de una organización que opera en Perú, o de personas en Perú. Cuenta aunque la entidad lo niegue, aunque \
 esté sin confirmar y aunque la nota trate de lo que vino después: un comunicado, una investigación, una multa, una \
-denuncia o un consejo a los afectados. También cuenta un ataque informático a una organización peruana, aunque el \
-titular no mencione datos.
+denuncia o un consejo a los afectados. También cuentan un ataque informático a una organización peruana, aunque el \
+titular no mencione datos, y la venta de bases de datos de peruanos, aunque no se sepa de dónde salieron.
 - brecha_fuera: lo mismo, pero en otro país y sin relación visible con Perú.
 - seguridad_sin_brecha: ciberseguridad o protección de datos sin un incidente concreto. Por ejemplo consejos, \
-estafas a personas, normas, eventos, productos o cifras generales.
+estafas a personas, normas, eventos, productos, balances o cifras generales. También que otros tomen la cuenta de una \
+entidad en una red social, si no se habla de datos de la entidad.
 - ruido: otro tema. Por ejemplo la filtración de un audio, un examen, un fichaje o agua.
-- no_se_puede_saber: el titular permite pensar en una brecha en Perú, pero no alcanza para decidir.
+- no_se_puede_saber: el titular permite pensar en una brecha en Perú, pero no alcanza para decidir. Úsala cuando la \
+autoridad peruana investiga, fiscaliza o multa a alguien por el uso o el cuidado de datos personales y el titular no \
+dice qué pasó: detrás puede haber una exposición. Úsala también cuando se cuestiona la seguridad de una organización \
+peruana concreta.
 
-Los medios peruanos suelen omitir el país cuando la nota es local; la sección de la dirección ayuda. Perder una \
+Para saber el país, mira a quién le ocurrió y la sección de la dirección. Los medios peruanos omiten el país cuando la \
+nota es local, pero también publican noticias de todo el mundo: que el medio sea peruano no prueba nada. En una \
+sección internacional o de tecnología, una empresa extranjera o sin nombre es brecha_fuera. Perder una \
 brecha es peor que revisar una nota de más: entre brecha_peru y otra clase, si dudas, usa no_se_puede_saber.
 
 En motivo escribe una frase corta en español que diga qué parte del titular decide. No agregues hechos que el \

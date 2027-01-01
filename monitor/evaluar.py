@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mide el filtro de relevancia con titulares etiquetados a mano. Ver docs/evaluacion.md.
 
-Uso: python monitor/evaluar.py [--sin-modelo] [--repeticiones N] [--grupo ajuste|reserva] [--salida RUTA]
+Uso: python monitor/evaluar.py [--sin-modelo] [--repeticiones N] [--grupo ajuste|reserva] [--ver-reserva] [--salida RUTA]
 Usa las mismas palabras clave, el mismo pedido y el mismo modelo que filtrar.py. Cada corrida con modelo cuesta dinero.
 Sale con 1 si no llega a los mínimos y con 2 si no se pudo medir.
 """
@@ -88,7 +88,8 @@ def metricas(filas: list[dict]) -> dict[str, tuple[int, int]]:
             "descartadas": (sum(not pasa(f) for f in ruido), len(ruido))}
 
 
-def informe(filas: list[dict]) -> str:
+def informe(filas: list[dict], con_reserva: bool = False) -> str:
+    """De la reserva solo da la cantidad: si se leen sus errores, al ajustar se termina memorizando."""
     partes = []
     for nombre, grupo in (("todos", filas), ("ajuste", [f for f in filas if f["grupo"] == "ajuste"]),
                           ("reserva", [f for f in filas if f["grupo"] == "reserva"])):
@@ -100,7 +101,10 @@ def informe(filas: list[dict]) -> str:
                           ("De más", [f for f in filas if f["espera"] == "no" and f["resultado"] not in ("no", "candidata", None)]),
                           ("Sin medir", [f for f in filas if f["etapa"] == "error"])):
         partes.append(f"{titulo}: {len(malas)}")
-        partes += [f"  {f['grupo']} | {f['etapa']} | {f['clase'] or f['resultado']} | {f['titular']} | {f['motivo']}" for f in malas]
+        ver = [f for f in malas if con_reserva or f["grupo"] == "ajuste"]
+        partes += [f"  {f['etapa']} | {f['clase'] or f['resultado']} | {f['titular']} | {f['motivo']}" for f in ver]
+        if len(ver) < len(malas):
+            partes.append(f"  … y {len(malas) - len(ver)} de la reserva")
     return "\n".join(partes)
 
 
@@ -114,6 +118,7 @@ def main() -> int:
     args.add_argument("--sin-modelo", action="store_true", help="solo las palabras clave, sin costo")
     args.add_argument("--repeticiones", type=int, default=1, help="veces que se pregunta cada titular")
     args.add_argument("--grupo", choices=("ajuste", "reserva"))
+    args.add_argument("--ver-reserva", action="store_true", help="mostrar también los errores de la reserva")
     args.add_argument("--salida", type=Path, help="guardar cada respuesta como JSON, una por línea")
     a = args.parse_args()
     cliente = None
@@ -128,7 +133,7 @@ def main() -> int:
         filas = list(hilos.map(lambda c: evaluar_caso(c, fuentes, peru, cliente), casos))
     if a.salida:
         a.salida.write_text("".join(json.dumps(f, ensure_ascii=False) + "\n" for f in filas), "utf-8")
-    texto = informe(filas).replace("::", " ").replace("##[", " ")  # órdenes de GitHub Actions; el título es ajeno
+    texto = informe(filas, a.ver_reserva).replace("::", " ").replace("##[", " ")  # órdenes de GitHub Actions; el título es ajeno
     print(texto)
     if cliente:
         print(f"Modelo que respondió: {dict(cliente.modelos)}. Tokens: {cliente.entrada} de entrada y {cliente.salida} de salida;"
