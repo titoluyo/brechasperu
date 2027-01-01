@@ -97,6 +97,18 @@ CREATE TABLE extracciones (                   -- lo que sacó monitor/extraer.py
     extraida TEXT NOT NULL                    -- último intento, en UTC
 );
 CREATE INDEX extracciones_estado ON extracciones(estado);
+""", """
+CREATE TABLE casos (                          -- lo que decidió monitor/agrupar.py; se recalcula en cada corrida
+    nota      INTEGER NOT NULL REFERENCES notas(id),
+    orden     INTEGER NOT NULL,               -- posición del caso en extracciones.datos
+    entidad   TEXT,                           -- slug, del registro o propuesto
+    propuesta TEXT,                           -- entidad nueva por completar, en JSON
+    decision  TEXT NOT NULL CHECK (decision IN ('nuevo', 'novedad', 'duplicado', 'revisar')),
+    brecha    TEXT,                           -- ficha del registro o identificador provisional del grupo
+    aporta    TEXT NOT NULL,                  -- lo que la nota agrega al caso, en JSON
+    motivo    TEXT NOT NULL,
+    PRIMARY KEY (nota, orden)
+) WITHOUT ROWID;
 """]
 
 

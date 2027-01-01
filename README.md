@@ -48,6 +48,12 @@ Y el [extractor](docs/extractor.md) abre esas notas y prepara un borrador con un
 python monitor/extraer.py
 ```
 
+Por último, la [agrupación](docs/agrupacion.md) decide si cada borrador es un caso nuevo o uno del registro:
+
+```bash
+python monitor/agrupar.py
+```
+
 ## Sitio
 
 Está en `site/`, hecho con Astro. Cómo ejecutarlo y desplegarlo: [site/README.md](site/README.md).

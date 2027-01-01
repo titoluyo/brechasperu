@@ -470,6 +470,7 @@ def copiar(con: sqlite3.Connection, ruta: Path) -> None:
         con.backup(copia)
         with copia:
             copia.execute("UPDATE extracciones SET datos = NULL")
+            copia.execute("DELETE FROM casos")  # nombra entidades en casos sin revisar
         copia.execute("VACUUM")  # sin esto, lo borrado sigue en el archivo
     finally:
         copia.close()

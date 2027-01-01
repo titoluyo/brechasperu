@@ -48,6 +48,10 @@ jobs:
         timeout-minutes: 8
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      # Une los borradores con las fichas del registro. Son reglas, sin costo. Ver docs/agrupacion.md.
+      - run: python monitor/agrupar.py
+        if: (success() || failure()) && steps.leer.outputs.leidas != '0'
+        timeout-minutes: 2
       # Se guarda aunque haya fallas: lo leído hasta ahí vale y las fallas se cuentan.
       - uses: actions/cache/save@v4
         if: always() && steps.leer.outputs.leidas != '0'

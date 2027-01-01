@@ -39,6 +39,6 @@ Cómo las cumple: [recolector.md](recolector.md).
 
 ## Límites conocidos
 
-- **Mismo dueño.** El Comercio, Gestión, Correo y Trome son del mismo grupo y pueden republicarse entre sí. El puntaje de confianza los cuenta hoy como fuentes independientes. Lo debe resolver B-5 o una revisión de `puntajes.md`.
+- **Mismo dueño.** El Comercio, Gestión, Correo y Trome son del mismo grupo y pueden republicarse entre sí. El puntaje de confianza los cuenta hoy como fuentes independientes. Lo debe resolver B-8 o una revisión de `puntajes.md`.
 - **Términos sin leer.** Cada ficha dice cuándo no los encontramos o no pudimos abrirlos.
 - **Poca prensa regional.** Solo Piura (Cutivalú) y Arequipa (El Búho).

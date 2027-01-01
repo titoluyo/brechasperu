@@ -87,4 +87,4 @@ Con Haiku. Las dos primeras corridas usan las mismas 24 notas, con las que se aj
 
 - Si un medio corrige o amplía una nota, no se vuelve a leer.
 - No reconoce nombres de personas. Las instrucciones los prohíben, pero quien revisa debe mirarlo.
-- La entidad sale con el nombre que usa la nota. Unirla con las de `data/entidades/` es trabajo de B-5.
+- La entidad sale con el nombre que usa la nota. La une con las de `data/entidades/` la [agrupación](agrupacion.md).
