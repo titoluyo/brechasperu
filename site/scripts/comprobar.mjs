@@ -1,7 +1,8 @@
 // Revisa el sitio ya construido. Uso: node scripts/comprobar.mjs <carpeta> [--borradores]
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { parse } from "yaml";
+import { base, config } from "../src/config.ts";
 
 const [carpeta, modo] = process.argv.slice(2);
 const borradores = modo === "--borradores";
@@ -33,10 +34,12 @@ if (!paginas.length) fallas.push("no hay páginas");
 for (const f of paginas) {
   const html = readFileSync(f, "utf8");
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) fallas.push(`${f}: debe tener un solo h1`);
-  if (!html.includes('name="robots" content="noindex')) fallas.push(`${f}: falta noindex`);
+  const indexable = config.lanzado && !borradores && !f.endsWith("404.html");
+  if (html.includes('name="robots" content="noindex') === indexable) fallas.push(`${f}: ${indexable ? "sobra" : "falta"} noindex`);
   // Lo bloquearía la política de seguridad de _headers, o avisaría a un tercero de la visita.
-  if (/<style|<script(?![^>]*\ssrc="\/)|\sstyle=/.test(html)) fallas.push(`${f}: estilo o script en línea`);
-  if (/<(?:link|img|iframe|source)[^>]+(?:href|src)="(?:https?:)?\/\//.test(html)) fallas.push(`${f}: recurso de otro dominio`);
+  // Los datos estructurados no se ejecutan: la política no los alcanza.
+  if (/<style|<script(?![^>]*\ssrc="\/)(?! type="application\/ld\+json">)|\sstyle=/.test(html)) fallas.push(`${f}: estilo o script en línea`);
+  if (/<(?:link(?! rel="canonical")|img|iframe|source)[^>]+(?:href|src)="(?:https?:)?\/\//.test(html)) fallas.push(`${f}: recurso de otro dominio`);
   for (const [, ruta] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
     if (!existsSync(join(carpeta, ruta.endsWith("/") ? `${ruta}index.html` : ruta))) fallas.push(`${f}: enlace roto a ${ruta}`);
   }
@@ -48,6 +51,27 @@ for (const f of paginas) {
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   if (new Set(ids).size !== ids.length) fallas.push(`${f}: id repetido`);
   for (const [, ancla] of html.matchAll(/href="#([^"]+)"/g)) if (!ids.includes(ancla)) fallas.push(`${f}: ancla rota a #${ancla}`);
+}
+
+for (const f of paginas) {
+  for (const [, json] of readFileSync(f, "utf8").matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
+    try { JSON.parse(json); } catch { fallas.push(`${f}: datos estructurados ilegibles`); }
+  }
+}
+
+// Las direcciones del RSS y del mapa del sitio existen, y el mapa no olvida ninguna página.
+const rutasDe = (archivo, etiqueta) =>
+  [...readFileSync(join(carpeta, archivo), "utf8").matchAll(new RegExp(`<${etiqueta}>([^<]+)`, "g"))].map(([, url]) => {
+    if (!url.startsWith(`${base}/`)) fallas.push(`${archivo}: ${url} no es de este sitio`);
+    return url.slice(base.length);
+  });
+const mapa = rutasDe("sitemap.xml", "loc");
+for (const ruta of [...mapa, ...rutasDe("rss.xml", "link")]) if (!existsSync(join(carpeta, ruta, "index.html"))) fallas.push(`RSS o mapa del sitio: no existe ${ruta}`);
+const indexables = paginas.map((f) => `/${relative(carpeta, f).replace(/index\.html$/, "")}`).filter((r) => !["/404.html", "/sistema/"].includes(r));
+if (indexables.sort().join() !== mapa.toSorted().join()) fallas.push("el mapa del sitio no coincide con las páginas");
+
+if (config.lanzado === readFileSync(join(carpeta, "_headers"), "utf8").includes("X-Robots-Tag")) {
+  fallas.push("X-Robots-Tag en public/_headers no coincide con «lanzado» en src/config.ts");
 }
 
 if (fallas.length) {

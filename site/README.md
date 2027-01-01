@@ -24,6 +24,7 @@ npm run dev
 
 | Ruta | Contenido |
 |---|---|
+| `src/config.ts` | Dirección, responsable, contacto y lanzamiento |
 | `src/lib/registro.ts` | Única lectura de `data/`. Las páginas usan lo que exporta |
 | `src/lib/textos.ts` | Textos y trazos que dicen quién sostiene cada cosa |
 | `src/lib/filtros.ts` | Lógica de los filtros, sin tocar la página. `src/guiones/filtros.ts` la conecta |
@@ -40,12 +41,25 @@ npm run dev
 | `/brechas/` | Todos los casos, con filtros. Su estado va tras `#` en la dirección: se puede compartir y no llega al servidor |
 | `/brecha/<id>/` | Ficha: verificación, riesgo y comunicación, y cada dato con enlace a su cita |
 | `/entidad/<slug>/` | Casos de una entidad. Solo existe si tiene alguno visible |
+| `/criterios/`, `/puntajes/` | Resumen público de `docs/criterios.md` y `docs/puntajes.md`. Los pesos y niveles se leen de los datos; el resto del texto se actualiza a mano |
+| `/rectificacion/`, `/correcciones/` | Cómo pedir un cambio, y qué se corrigió o retiró |
+| `/legal/` | Responsable, alcance y privacidad |
+| `/rss.xml` | Casos y correcciones. Los casos van sin fecha de publicación, porque la que conocemos es la de su divulgación |
+| `/sitemap.xml`, `/robots.txt` | Para buscadores |
 
 La confianza de `puntajes.py` no se muestra: junto a «sin confirmación», un número alto se leería como una afirmación del sitio.
 
 ## Diseño
 
 La línea lateral dice quién sostiene lo que se lee: continua si lo confirma la entidad o una autoridad, discontinua si lo informa la prensa, punteada si solo lo afirma el atacante y doble si la entidad lo niega. Siempre va con un texto que lo repite. El rocoto se reserva para el riesgo.
+
+## Lanzar
+
+1. Completar `url`, `responsable` y `contacto` en `src/config.ts`, y confirmar `plazos`.
+2. Poner `lanzado: true`. Si falta un dato, la construcción se detiene y dice cuál.
+3. Quitar `X-Robots-Tag` de `public/_headers`. `npm run comprobar` avisa si no coincide con el paso anterior.
+
+Mientras no haya `url`, el RSS y el mapa del sitio usan `brechasperu.invalid`, que no existe. Las vistas con borradores nunca se indexan.
 
 ## Despliegue
 
@@ -63,4 +77,4 @@ El proyecto se crea una sola vez:
 npx wrangler@4.177.0 pages project create brechasperu --production-branch produccion
 ```
 
-Siempre se despliega como vista previa, en `vista-previa.brechasperu.pages.dev` si el nombre está libre. **Esa dirección es pública**: antes de usar `SITIO_BORRADORES=1`, conviene protegerla con Cloudflare Access. Todo el sitio lleva `noindex` hasta el lanzamiento.
+Siempre se despliega como vista previa, en `vista-previa.brechasperu.pages.dev` si el nombre está libre. **Esa dirección es pública**: antes de usar `SITIO_BORRADORES=1`, conviene protegerla con Cloudflare Access. Además, para llegar al dominio definitivo hay que cambiar `--branch=vista-previa` en `sitio.yml`.

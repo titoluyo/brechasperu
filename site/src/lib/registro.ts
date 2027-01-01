@@ -3,6 +3,7 @@
 import { parse } from "yaml";
 import type { Brecha, Entidad, Fuente } from "../generado/contrato.ts";
 import puntajes from "../generado/puntajes.json";
+import { novedades, type Novedad } from "./novedades.ts";
 import type { Nivel, Riesgo } from "./textos.ts";
 import { esVisible } from "./visibilidad.ts";
 
@@ -60,6 +61,11 @@ export const casos: Caso[] = brechas
     puntajes: exigir(calculados[ficha.id], `el puntaje de ${ficha.id}`),
   }))
   .sort((a, b) => b.ficha.fechas.publicacion.localeCompare(a.ficha.fechas.publicacion) || a.ficha.id.localeCompare(b.ficha.id));
+
+export const cambios: Novedad[] = novedades(casos.map((c) => c.ficha), brechas.filter((b) => b.estado_editorial === "retirado"));
+
+export const metodo = puntajes.metodo;
+export const terminos = (taxonomia: string): Termino[] => [...exigir(taxonomias.get(taxonomia), taxonomia).values()];
 
 const NIVEL = { bajo: 1, medio: 2, alto: 3, muy_alto: 4 };
 const gravedad = ({ puntajes: p }: Caso) => [

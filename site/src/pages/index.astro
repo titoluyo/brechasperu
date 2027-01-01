@@ -2,13 +2,15 @@
 import FilaCaso from "../components/FilaCaso.astro";
 import Leyenda from "../components/Leyenda.astro";
 import Base from "../layouts/Base.astro";
+import { absoluta } from "../config.ts";
 import { casos } from "../lib/registro.ts";
 const recientes = casos.slice(0, 8);
 ---
-<Base descripcion="Registro público de brechas de seguridad y exposición de datos personales en Perú, con la fuente de cada afirmación.">
+<Base descripcion="Registro público de brechas de seguridad y exposición de datos personales en Perú, con la fuente de cada afirmación."
+  datos={{ "@type": "WebSite", name: "brechasperu", url: absoluta("/"), inLanguage: "es-PE" }}>
   <section class="portada">
     <h1>Filtraciones de datos reportadas en Perú y quién lo dice</h1>
-    <p>Reunimos lo que publicaron la prensa, las entidades y las autoridades. Cada dato lleva su fuente.</p>
+    <p>Reunimos lo que publicaron la prensa, las entidades y las autoridades. Cada dato lleva su fuente. <a href="/criterios/">Cómo lo hacemos</a></p>
   </section>
 
   <section aria-labelledby="leer">

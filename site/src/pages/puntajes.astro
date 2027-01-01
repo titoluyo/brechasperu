@@ -1,0 +1,58 @@
+---
+import Texto from "../layouts/Texto.astro";
+import { metodo, terminos } from "../lib/registro.ts";
+import { NIVELES } from "../lib/textos.ts";
+const NIVEL = { bajo: "Bajo", medio: "Medio", alto: "Alto", muy_alto: "Muy alto" };
+const COMPONENTE: Record<keyof typeof metodo.pesos, string> = {
+  rapidez: "Rapidez entre la detección y el aviso público",
+  reconocimiento: "Comunicado público. Vale menos si antes lo negó",
+  aviso_directo_afectados: "Aviso directo a las personas afectadas",
+  detalle: "Detalle: qué datos, cuántas personas y cómo ocurrió",
+  medidas: "Medidas que anunció",
+  seguimiento: "Novedades posteriores",
+};
+const pesos = Object.entries(metodo.pesos) as [keyof typeof COMPONENTE, number][];
+const tramos = metodo.tramos_rapidez as [number, number][];
+const porcentaje = (v: number) => `${Math.round(v * 100)} %`;
+---
+<Texto titulo="Puntajes" descripcion="Cómo calculamos el riesgo de un caso y cómo evaluamos la comunicación de la entidad.">
+  <p>Son una valoración nuestra con un método público. No los emite ni los respalda ninguna autoridad.</p>
+  <ul>
+    <li>Distinguimos lo confirmado de lo que solo se reportó o afirmó.</li>
+    <li>Lo que no se sabe no cuenta contra la entidad.</li>
+    <li>Un caso desmentido no recibe puntajes.</li>
+  </ul>
+
+  <h2>Riesgo para las personas</h2>
+  <p>Es el nivel del dato más delicado que se menciona en el caso.</p>
+  <p>Se llama <strong>riesgo</strong> cuando la entidad o una autoridad confirman ese dato, o cuando lo comprobamos nosotros. En los demás casos se llama <strong>riesgo potencial</strong>.</p>
+  <div class="tabla"><table>
+    <thead><tr><th scope="col">Nivel</th><th scope="col">Datos</th></tr></thead>
+    <tbody>{NIVELES.toReversed().map((n) => <tr><th scope="row">{NIVEL[n]}</th><td>{terminos("tipo_dato").filter((t) => t.riesgo === n).map((t) => t.nombre).join("; ")}</td></tr>)}</tbody>
+  </table></div>
+
+  <h2>Cómo comunicó la entidad</h2>
+  <p>Va de 0 a 100 y solo se calcula en casos confirmados. Suma estos puntos:</p>
+  <div class="tabla"><table>
+    <thead><tr><th scope="col">Qué se mira</th><th scope="col">Puntos</th></tr></thead>
+    <tbody>{pesos.map(([k, v]) => <tr><th scope="row">{COMPONENTE[k]}</th><td class="n">{v}</td></tr>)}</tbody>
+  </table></div>
+  <p>Algo hecho en parte vale la mitad. El resultado se calcula sobre los puntos que se conocen. Si se conocen menos de {metodo.cobertura_minima}, no se publica. Junto al puntaje mostramos el rango posible si lo que falta fuera bueno o malo.</p>
+  <h3>Rapidez</h3>
+  <div class="tabla"><table>
+    <thead><tr><th scope="col">Días hasta el aviso público</th><th scope="col">Parte de los puntos</th></tr></thead>
+    <tbody>
+      {tramos.map(([dias, valor], i) => <tr><th scope="row">{i ? `De ${tramos[i - 1]![0] + 1} a ${dias}` : `Hasta ${dias}`}</th><td class="n">{porcentaje(valor)}</td></tr>)}
+      <tr><th scope="row">Más de {tramos.at(-1)![0]}</th><td class="n">0 %</td></tr>
+    </tbody>
+  </table></div>
+  <p>Este tramo no dice si la entidad cumplió la ley. El plazo legal de 48 horas es para avisar a la autoridad y a las personas, no al público.</p>
+
+  <h2>Límites</h2>
+  <ul>
+    <li>Los pesos son una decisión editorial. Otra persona podría elegir otros.</li>
+    <li>Solo vemos lo que se publicó. Una entidad pudo avisar a las personas sin que se supiera.</li>
+    <li>Dos puntajes solo se pueden comparar si se conocen al menos {metodo.cobertura_comparable} de los 100 puntos en ambos.</li>
+  </ul>
+  <p>El cálculo completo está en <a href="https://github.com/titoluyo/brechasperu/blob/HEAD/docs/puntajes.md">la metodología</a> y en <a href="https://github.com/titoluyo/brechasperu/blob/HEAD/scripts/puntajes.py">el código</a>. Si crees que un puntaje se apoya en un dato equivocado, <a href="/rectificacion/">pide una corrección</a>.</p>
+</Texto>

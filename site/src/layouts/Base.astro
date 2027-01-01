@@ -1,18 +1,41 @@
 ---
 import "../estilos/base.css";
+import { absoluta, config } from "../config.ts";
 import { conBorradores } from "../lib/registro.ts";
-interface Props { titulo?: string; descripcion: string }
-const { titulo, descripcion } = Astro.props;
+import { jsonSeguro } from "../lib/xml.ts";
+interface Props { titulo?: string; descripcion: string; datos?: Record<string, unknown>; error?: boolean }
+const { titulo, descripcion, datos, error } = Astro.props;
+const completo = titulo ? `${titulo} · brechasperu` : "brechasperu: registro de brechas de datos en Perú";
+const direccion = absoluta(Astro.url.pathname);
+const indexable = config.lanzado && !conBorradores && !error;
 ---
 <!doctype html>
 <html lang="es-PE">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{titulo ? `${titulo} · brechasperu` : "brechasperu: registro de brechas de datos en Perú"}</title>
+    <title>{completo}</title>
     <meta name="description" content={descripcion} />
-    {/* Se quita al lanzar, junto con X-Robots-Tag en public/_headers. */}
-    <meta name="robots" content="noindex, nofollow" />
+    {/* Depende de «lanzado» en src/config.ts. */}
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    {!error && (
+      <>
+        {config.url && <link rel="canonical" href={direccion} />}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="brechasperu" />
+        <meta property="og:locale" content="es_PE" />
+        <meta property="og:title" content={titulo ?? completo} />
+        <meta property="og:description" content={descripcion} />
+        <meta property="og:url" content={direccion} />
+        <meta property="og:image" content={absoluta("/compartir.png")} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="brechasperu: filtraciones de datos reportadas en Perú y quién lo dice" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
+    <link rel="alternate" type="application/rss+xml" title="brechasperu" href="/rss.xml" />
+    {datos && <script is:inline type="application/ld+json" set:html={jsonSeguro({ "@context": "https://schema.org", ...datos })} />}
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f3f7" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17111c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -33,13 +56,24 @@ const { titulo, descripcion } = Astro.props;
       </a>
       <nav aria-label="Principal">
         <a href="/brechas/">Todos los casos</a>
+        <a href="/criterios/">Criterios</a>
         {conBorradores && <a href="/sistema/">Sistema de diseño</a>}
       </nav>
     </header>
     <main id="contenido" class="contenedor"><slot /></main>
     <footer class="contenedor pie chica tenue">
-      <p>No publicamos ni enlazamos datos filtrados, y no nombramos a personas afectadas.</p>
-      <p><a href="https://github.com/titoluyo/brechasperu">Código y datos en GitHub</a></p>
+      <div>
+        <p>No publicamos ni enlazamos datos filtrados, y no nombramos a personas afectadas.</p>
+        <p>{config.responsable ? `Dirige: ${config.responsable.nombre}. ${config.responsable.direccion}` : "Responsable y dirección: por definir antes del lanzamiento."}</p>
+      </div>
+      <nav aria-label="Sobre el registro">
+        <a href="/rectificacion/">Pedir una corrección</a>
+        <a href="/correcciones/">Correcciones</a>
+        <a href="/puntajes/">Puntajes</a>
+        <a href="/legal/">Aviso legal y privacidad</a>
+        <a href="/rss.xml">RSS</a>
+        <a href="https://github.com/titoluyo/brechasperu">GitHub</a>
+      </nav>
     </footer>
   </body>
 </html>
@@ -54,4 +88,6 @@ const { titulo, descripcion } = Astro.props;
   .marca { display: inline-flex; gap: var(--e2); align-items: center; color: var(--tinta); font-size: var(--t-media); font-weight: 750; letter-spacing: -0.02em; text-decoration: none; }
   .marca path { stroke: var(--morado); stroke-width: 4; fill: none; }
   .pie { display: flex; flex-wrap: wrap; gap: var(--e2) var(--e5); justify-content: space-between; margin-top: var(--e6); padding-block: var(--e4) var(--e5); border-top: 1px solid var(--linea); }
+  .pie p + p { margin-top: var(--e2); }
+  .pie nav { align-content: start; max-width: 26rem; }
 </style>

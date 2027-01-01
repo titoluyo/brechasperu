@@ -1,0 +1,66 @@
+---
+import Leyenda from "../components/Leyenda.astro";
+import Texto from "../layouts/Texto.astro";
+import { terminos } from "../lib/registro.ts";
+const SIGNIFICA: Record<string, string> = {
+  confirmado_entidad: "La propia entidad reconoció el hecho.",
+  confirmado_autoridad: "Lo estableció una autoridad.",
+  verificado: "Lo comprobamos con una fuente primaria.",
+  en_verificacion: "Estamos buscando más fuentes.",
+  reportado: "Lo informó un medio o un investigador. Nadie más lo confirma.",
+  afirmado_por_atacante: "Lo dice quien asegura tener los datos. Puede ser falso.",
+  desmentido: "La entidad lo niega. No calculamos riesgo ni comunicación.",
+  no_confirmado: "Buscamos y no encontramos cómo confirmarlo.",
+};
+---
+<Texto titulo="Criterios" descripcion="Qué casos entran al registro, qué no publicamos y cómo decimos quién afirma cada cosa.">
+  <p>Reunimos información que ya es pública, la ordenamos y decimos de dónde sale. No investigamos ataques ni accedemos a datos filtrados.</p>
+
+  <h2>Qué casos entran</h2>
+  <ul>
+    <li>Afectan a una organización que opera en Perú y se divulgaron desde 2019.</li>
+    <li>Una fuente identificada dice que se extrajeron o expusieron datos. También entran los casos desmentidos, con ese estado.</li>
+    <li>Hay al menos una fuente que se puede leer completa.</li>
+    <li>Una persona revisó la ficha con las fuentes a la vista.</li>
+  </ul>
+  <p>Si un caso sin confirmar solo lo sostienen atacantes o cuentas sueltas, no lo publicamos.</p>
+
+  <h2>Qué no publicamos</h2>
+  <ul>
+    <li>Datos filtrados, muestras, capturas con datos ni enlaces a ese material.</li>
+    <li>Nombres de personas afectadas o acusadas.</li>
+    <li>Casos sobre la información de una sola persona.</li>
+    <li>Instrucciones para repetir un ataque.</li>
+    <li>Avisos de lectores que no tengan otra fuente.</li>
+  </ul>
+  <p>Tampoco hay un buscador para saber si tu DNI está en una filtración: para responderte tendríamos que guardar esos datos.</p>
+
+  <h2>Quién lo dice</h2>
+  <p>Cada dato lleva una cita breve con su autor, su medio y su fecha. La línea que lo acompaña resume quién lo sostiene:</p>
+  <Leyenda />
+
+  <h2>Estados de un caso</h2>
+  <div class="tabla"><table>
+    <thead><tr><th scope="col">Estado</th><th scope="col">Qué significa</th></tr></thead>
+    <tbody>{terminos("verificacion").map((t) => <tr><th scope="row">{t.nombre}</th><td>{SIGNIFICA[t.id]}</td></tr>)}</tbody>
+  </table></div>
+  <p>Un caso sin confirmar dice quién falta que lo confirme y a qué fecha. Lo revisamos cada 30 días.</p>
+
+  <h2>Cómo escribimos</h2>
+  <ul>
+    <li>No calificamos los hechos ni a las entidades.</li>
+    <li>Lo desconocido se dice como desconocido. Que no encontremos un comunicado no significa que no exista.</li>
+    <li>No afirmamos que una entidad incumplió la ley. Contamos los días entre hechos con fecha y fuente.</li>
+  </ul>
+
+  <h2>El plazo de 48 horas</h2>
+  <p>El reglamento de la Ley de Protección de Datos Personales (Decreto Supremo 016-2024-JUS, artículo 34) rige desde el 31 de marzo de 2025. Da 48 horas para avisar a la autoridad cuando el incidente expone muchos datos, puede afectar a muchas personas, incluye datos sensibles o causa un perjuicio evidente. También obliga a avisar a las personas si afecta otros de sus derechos.</p>
+  <p>No exige un aviso público. Por eso la fecha de un comunicado no permite saber si se cumplió.</p>
+
+  <h2>Más detalles</h2>
+  <ul>
+    <li><a href="/puntajes/">Cómo calculamos el riesgo y la comunicación</a></li>
+    <li><a href="/rectificacion/">Cómo pedir una corrección o enviar un descargo</a></li>
+    <li><a href="/correcciones/">Qué hemos corregido</a></li>
+  </ul>
+</Texto>

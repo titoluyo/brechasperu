@@ -1,0 +1,34 @@
+// Lo que decide quien publica el sitio. Lo que está en null falta definirlo.
+export interface Config {
+  /** Dirección definitiva, con https y sin barra final. */
+  url: string | null;
+  /** La Ley 26775, art. 2, pide mostrar el nombre de quien dirige el medio y su dirección. */
+  responsable: { nombre: string; direccion: string } | null;
+  /** Correo para descargos y rectificaciones. */
+  contacto: string | null;
+  /** Días para acusar recibo y para responder una rectificación. */
+  plazos: { acuse: number; respuesta: number };
+  /** true permite que los buscadores indexen el sitio. También hay que quitar X-Robots-Tag de public/_headers. */
+  lanzado: boolean;
+}
+
+export const config: Config = {
+  url: null,
+  responsable: null,
+  contacto: null,
+  plazos: { acuse: 2, respuesta: 7 },
+  lanzado: false,
+};
+
+/** Lo que falta para poder lanzar. Si `lanzado` es true y falta algo, la construcción se detiene. */
+export function faltantes(c: Config): string[] {
+  return [
+    !/^https:\/\/[^/]+$/.test(c.url ?? "") && "url",
+    !(c.responsable?.nombre.trim() && c.responsable.direccion.trim()) && "responsable",
+    !/^\S+@\S+\.\S+$/.test(c.contacto ?? "") && "contacto",
+  ].filter((x) => x !== false);
+}
+
+// «.invalid» nunca resuelve: un enlace absoluto de prueba no puede llevar al sitio de otra persona.
+export const base = config.url ?? "https://brechasperu.invalid";
+export const absoluta = (ruta: string): string => new URL(ruta, base).href;

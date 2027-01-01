@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:brechasperu:brecha:2",
+  "$id": "urn:brechasperu:brecha:3",
   "title": "Brecha",
   "description": "Un incidente de una entidad. Los puntajes no se guardan aquí: se calculan. Las reglas cruzadas están en scripts/validar.py.",
   "type": "object",
@@ -21,7 +21,7 @@
   ],
   "properties": {
     "version_esquema": {
-      "const": 2
+      "const": 3
     },
     "id": {
       "type": "string",
@@ -652,6 +652,27 @@
           }
         }
       }
+    },
+    "retiro": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fecha",
+        "motivo"
+      ],
+      "description": "Por qué se retiró. El sitio lo publica sin decir de qué caso se trata.",
+      "properties": {
+        "fecha": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "motivo": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
     }
   },
   "$defs": {
@@ -665,5 +686,17 @@
       },
       "description": "Citas que sostienen el dato, como f1.c2 (fuente f1, cita c2)."
     }
+  },
+  "if": {
+    "properties": {
+      "estado_editorial": {
+        "const": "retirado"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "retiro"
+    ]
   }
 }
