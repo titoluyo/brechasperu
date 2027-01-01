@@ -277,7 +277,7 @@ Formato: **ID — nombre** · depende de · entregable · terminado cuando.
 ### Parte B — Monitor
 
 - **B-1 — Inventario de fuentes.** *(Hecho: 31 automáticas y 7 manuales.)* Depende de: F0-1. Entrega: `data/fuentes/*.yaml` con al menos 25 fuentes, método de recolección comprobado y nota sobre términos de uso.
-- **B-2 — Recolector.** Depende de: B-1. Entrega: adaptadores RSS, sitemap y HTML; deduplicación; almacenamiento en SQLite; respeto de `robots.txt` y límites de frecuencia. Terminado cuando corre programado y es idempotente. Debe cumplir las reglas de [fuentes.md](fuentes.md): corre al menos cada 3 horas y no guarda el texto de las notas en el repositorio.
+- **B-2 — Recolector.** *(Construido; falta activar el cron en la rama por defecto, ver [recolector.md](recolector.md).)* Depende de: B-1. Entrega: adaptadores RSS, sitemap y HTML; deduplicación; almacenamiento en SQLite; respeto de `robots.txt` y límites de frecuencia. Terminado cuando corre programado y es idempotente. Debe cumplir las reglas de [fuentes.md](fuentes.md): corre al menos cada 3 horas y no guarda el texto de las notas en el repositorio.
 - **B-3 — Filtro de relevancia.** Depende de: B-2. Entrega: prefiltro por palabras clave y clasificador LLM con motivo. Las fuentes con `ia: rechaza` usan solo palabras clave y pasan a una persona.
 - **B-4 — Extractor.** Depende de: B-3, F0-1. Entrega: extracción al esquema con cita por campo y validación.
 - **B-5 — Resolución de entidades y agrupamiento.** Depende de: B-4. Entrega: emparejamiento con entidades existentes y decisión nuevo, novedad o duplicado.

@@ -28,6 +28,14 @@ Qué medios se leen y cómo: [docs/fuentes.md](docs/fuentes.md). Para comprobar 
 python scripts/comprobar_fuentes.py
 ```
 
+## Recolector
+
+Lee las fuentes y anota las notas nuevas en una base local. Cómo funciona y cada cuánto corre: [docs/recolector.md](docs/recolector.md).
+
+```bash
+python monitor/recolectar.py
+```
+
 ## Sitio
 
 Está en `site/`, hecho con Astro. Cómo ejecutarlo y desplegarlo: [site/README.md](site/README.md).
