@@ -1,6 +1,8 @@
 # Criterios editoriales
 
-Qué publica brechasperu, cómo lo redacta y cómo se corrige. Es la base de la página pública `/criterios/`. Las afirmaciones legales se apoyan en [normas.md](normas.md).
+brechasperu difunde noticias ya publicadas sobre brechas de datos: las revisa, trata de validarlas, las clasifica y cita la fuente de origen. No acusa ni investiga por su cuenta, y no copia las notas completas.
+
+Este documento dice qué publica, cómo lo redacta y cómo se corrige. Es la base de la página pública `/criterios/`. Las afirmaciones legales se apoyan en [normas.md](normas.md).
 
 ## Qué se publica
 

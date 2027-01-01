@@ -13,7 +13,7 @@ export interface Config {
 }
 
 export const config: Config = {
-  url: null,
+  url: "https://brechas.org.pe",
   responsable: null,
   contacto: null,
   plazos: { acuse: 2, respuesta: 7 },

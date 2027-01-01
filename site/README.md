@@ -64,11 +64,11 @@ El texto de la solicitud sigue el artículo 64 del reglamento de la Ley 29733 (v
 
 ## Lanzar
 
-1. Completar `url`, `responsable` y `contacto` en `src/config.ts`, y confirmar `plazos`.
+1. Completar `responsable` y `contacto` en `src/config.ts`, y confirmar `plazos`.
 2. Poner `lanzado: true`. Si falta un dato, la construcción se detiene y dice cuál.
 3. Quitar `X-Robots-Tag` de `public/_headers`. `npm run comprobar` avisa si no coincide con el paso anterior.
 
-Mientras no haya `url`, el RSS y el mapa del sitio usan `brechasperu.invalid`, que no existe. Las vistas con borradores nunca se indexan.
+Las vistas con borradores nunca se indexan.
 
 ## Despliegue
 
@@ -86,4 +86,4 @@ El proyecto se crea una sola vez:
 npx wrangler@4.177.0 pages project create brechasperu --production-branch produccion
 ```
 
-Siempre se despliega como vista previa, en `vista-previa.brechasperu.pages.dev` si el nombre está libre. **Esa dirección es pública**: antes de usar `SITIO_BORRADORES=1`, conviene protegerla con Cloudflare Access. Además, para llegar al dominio definitivo hay que cambiar `--branch=vista-previa` en `sitio.yml`.
+Siempre se despliega como vista previa, en `vista-previa.brechasperu.pages.dev` si el nombre está libre. **Esa dirección es pública**: antes de usar `SITIO_BORRADORES=1`, conviene protegerla con Cloudflare Access. Además, para llegar al dominio definitivo, `brechas.org.pe`, hay que cambiar `--branch=vista-previa` en `sitio.yml` y agregar el dominio al proyecto de Pages (Custom domains).
