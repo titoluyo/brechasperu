@@ -1,6 +1,6 @@
 # Semilla histórica
 
-39 casos divulgados entre diciembre de 2019 y noviembre de 2026 (paquete F0-4). Todos están en `borrador` hasta que una persona los revise.
+39 casos divulgados entre diciembre de 2019 y noviembre de 2026 (paquete F0-4). Cada uno está en `borrador` hasta que una persona lo revisa y pasa a `publicado`.
 
 ## Criterio de inclusión
 
