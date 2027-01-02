@@ -1,19 +1,20 @@
 version_esquema: 3
 id: pnp-2025-09-04
-estado_editorial: borrador
+estado_editorial: publicado
 entidad: pnp
 titulo: Un grupo difundió documentos de la dirección de inteligencia de la PNP
 resumen: >-
   La noche del 4 de setiembre de 2025 un grupo difundió en Telegram documentos de la Dirección de
-  Inteligencia de la Policía. Según El Comercio, incluían nombres, fotos, teléfonos y puestos de agentes. La
-  Policía habló de una posible vulneración de sus servidores, suspendió servicios y abrió una investigación;
-  una nota posterior de Infobae dice que la confirmó. El Ministerio del Interior dijo que tomó medidas para
-  proteger a sus agentes. Este registro no reproduce nombres ni contenidos de los documentos.
+  Inteligencia de la Policía. Según El Comercio, incluían nombres, fotos, teléfonos y puestos de
+  agentes. La Policía habló primero de una posible vulneración de sus servidores y suspendió servicios.
+  Luego su comandante general negó un ataque externo y dijo que fue una filtración desde accesos
+  autorizados. El ministro del Interior informó de investigaciones administrativas y de una del
+  Ministerio Público. Este registro no reproduce nombres ni contenidos de los documentos.
 fechas:
   publicacion: 2025-09-04
   incidente: null
   deteccion: 2025-09-04
-  aviso_publico: null
+  aviso_publico: 2025-09-05
   aviso_afectados: null
   aviso_anpd: null
 datos_expuestos:
@@ -22,28 +23,47 @@ datos_expuestos:
   - {tipo: telefono, respaldo: [f1.c1]}
   - {tipo: laboral_educativo, respaldo: [f1.c1]}
 afectados: []
-vector: {tipo: acceso_no_autorizado, respaldo: [f2.c1]}
+vector: {tipo: filtracion_interna, respaldo: [f4.c2]}
 verificacion:
   estado: confirmado_entidad
-  fecha: 2027-01-01
-  respaldo: [f2.c1]
+  fecha: 2027-01-02
+  respaldo: [f2.c1, f4.c2]
 respuesta_entidad:
   comunicado_publico: {valor: hecho, respaldo: [f1.c3]}
+  detalle: {valor: parcial, respaldo: [f4.c1, f4.c2]}
   medidas: {valor: hecho, respaldo: [f1.c2]}
+  seguimiento: {valor: parcial, respaldo: [f4.c3, f5.c1]}
 cronologia:
   - fecha: 2025-09-04
     hecho: Un grupo difunde los documentos y el personal de seguridad digital de la Policía da la alerta.
     respaldo: [f1.c4, f3.c1]
+  - fecha: 2025-09-05
+    hecho: El comandante general de la Policía niega un ataque externo y dice que fue una filtración desde accesos autorizados.
+    respaldo: [f4.c1, f4.c2]
   - fecha: 2025-09-06
     hecho: El Comercio informa del comunicado de la Policía.
     respaldo: [f1.c2, f1.c3]
+  - fecha: 2025-09-09
+    hecho: El ministro del Interior informa de investigaciones administrativas y de una investigación del Ministerio Público.
+    respaldo: [f5.c1]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las fuentes citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en la web un pronunciamiento de una autoridad y noticias posteriores.
+    resultado: >-
+      Agregamos la versión del comandante general, que niega un ataque externo y confirma una filtración desde dentro, y la del ministro del Interior. No encontramos el resultado de las investigaciones.
 fuentes:
   - id: f1
     fuente: el-comercio
     url: https://elcomercio.pe/lima/sucesos/investigan-filtracion-de-datos-de-la-division-de-inteligencia-pnp-las-versiones-e-hipotesis-que-explican-los-hechos-tlcnota-noticia/
     titulo: "Investigan filtración de datos de división de Inteligencia PNP: quién está detrás y cuáles son los riesgos"
     fecha: 2025-09-06
-    nota: El primer comunicado no confirma el ataque. La confirmación se apoya en f2, de marzo de 2026.
+    nota: El primer comunicado habla de una posible vulneración y no confirma el ataque.
     citas:
       - id: c1
         texto: "se detallan los nombres y apellidos de los agentes, así como sus fotos, teléfonos, áreas en las que laboraron, sus cambios de puestos desde el 2022, entre otros datos personales"
@@ -87,3 +107,40 @@ fuentes:
         tipo: textual
         postura: afirma
         emisor: {rol: prensa, nombre: Infobae}
+  - id: f4
+    fuente: infobae-peru
+    url: https://www.infobae.com/peru/2025/09/06/victor-zanabria-jefe-de-la-pnp-desmiente-hackeo-a-inteligencia-y-apunta-a-filtracion-interna-de-datos/
+    titulo: "Víctor Zanabria, jefe de la PNP, desmiente hackeo a Inteligencia y apunta a filtración interna de datos"
+    fecha: 2025-09-06
+    citas:
+      - id: c1
+        texto: "No ha habido un acceso mediante hackers"
+        tipo: textual
+        postura: contexto
+        emisor: {rol: entidad, nombre: "Comandancia General de la Policía Nacional del Perú"}
+      - id: c2
+        texto: "La información es de acceso a los usuarios, lo cual es una filtración"
+        tipo: textual
+        postura: afirma
+        emisor: {rol: entidad, nombre: "Comandancia General de la Policía Nacional del Perú"}
+      - id: c3
+        texto: "está haciendo la auditoría al detalle para determinar qué usuario policial es el que ha hecho estas consultas"
+        tipo: textual
+        postura: contexto
+        emisor: {rol: entidad, nombre: "Comandancia General de la Policía Nacional del Perú"}
+  - id: f5
+    fuente: gestion
+    url: https://gestion.pe/peru/politica/carlos-malaver-no-descarta-responsabilidad-de-altos-mandos-de-la-pnp-por-filtracion-de-datos-de-la-dirin-noticia/
+    titulo: "Malaver no descarta responsabilidad de altos mandos de la PNP por filtración de datos de la DIRIN"
+    fecha: 2025-09-09
+    citas:
+      - id: c1
+        texto: "Se ha dispuesto las investigaciones administrativas correspondientes, no solamente por Inspectoría General, sino también por la Oficina de Integridad"
+        tipo: textual
+        postura: contexto
+        emisor: {rol: entidad_relacionada, nombre: "Ministerio del Interior"}
+      - id: c2
+        texto: "la parte penal tengo conocimiento que el Ministerio Público ya ha aperturado investigación"
+        tipo: textual
+        postura: contexto
+        emisor: {rol: entidad_relacionada, nombre: "Ministerio del Interior"}

@@ -182,11 +182,11 @@ def test_ejemplos_del_registro():
     r = p.puntuar_registro(RAIZ)["brechas"]
 
     ib = r["interbank-2024-10-30"]
-    assert ib["riesgo"] == {"confirmado": None, "potencial": "muy_alto"}
+    assert ib["riesgo"] == {"confirmado": "alto", "potencial": "muy_alto"}
     assert ib["escala"] == {"nivel": 6, "cifra": 3_000_000, "respaldo": "afirmado_por_atacante"}
     c = ib["comunicacion"]
     assert (c["puntaje"], c["minimo"], c["maximo"], c["cobertura"]) == (77, 43, 88, 55)
-    assert ib["confianza"] == 0.96
+    assert ib["confianza"] == 0.99
 
     mi = r["mininter-2025-04-04"]
     assert mi["riesgo"] == {"confirmado": None, "potencial": "alto"}

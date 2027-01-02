@@ -72,10 +72,10 @@ Límite conocido: dos medios que copian la misma nota cuentan como independiente
 ## Ejemplos calculados a mano
 
 **Interbank, octubre de 2024**
-- Riesgo: el banco no dijo qué datos; el atacante habla de tarjetas. Confirmado: ninguno. Potencial: muy alto.
+- Riesgo: la autoridad constató números de DNI entre los datos difundidos; el atacante habla de tarjetas. Confirmado: alto. Potencial: muy alto.
 - Escala: 3 millones, según el atacante. Nivel 6.
 - Comunicación: reconocimiento 20 + detalle 7,5 + medidas 10 + seguimiento 5 = 42,5 de 55 conocidos. Puntaje 77, entre 43 y 88. No comparable.
-- Confianza: Gestión e Infobae, 1 − 0,2 × 0,2 = 0,96.
+- Confianza: Gestión e Infobae dejan 0,2 × 0,2 = 0,04 de duda; con la autoridad de datos personales el resultado llega al tope de 0,99.
 
 **Mininter, abril de 2025**
 - Riesgo: los tipos de dato los reporta la prensa. Confirmado: ninguno. Potencial: alto, por las firmas.

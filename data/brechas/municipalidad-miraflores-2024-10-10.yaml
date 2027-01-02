@@ -1,14 +1,15 @@
 version_esquema: 3
 id: municipalidad-miraflores-2024-10-10
-estado_editorial: borrador
+estado_editorial: publicado
 entidad: municipalidad-miraflores
 titulo: Enlaces públicos de la Municipalidad de Miraflores expusieron datos de vecinos, según La Encerrona
 resumen: >-
-  La Encerrona reveló el 10 de octubre de 2024 que datos de 82 mil vecinos de Miraflores circulaban en un
-  foro y que seis enlaces públicos de la web municipal permitían consultarlos. Según El Comercio, la
+  La Encerrona reveló el 10 de octubre de 2024 que datos de 82 mil vecinos de Miraflores circulaban en
+  un foro y que seis enlaces públicos de la web municipal permitían consultarlos. Según El Comercio, la
   publicación en el foro era del 28 de agosto. Una funcionaria de la Autoridad Nacional de Protección de
   Datos Personales declaró a ese diario que había una pérdida de confidencialidad de los datos de los
-  contribuyentes. El municipio respondió que sus plataformas cuentan con resguardo y protección de datos.
+  contribuyentes. El municipio respondió que sus plataformas cuentan con resguardo y protección de
+  datos. En agosto de 2025 el alcalde atribuyó el caso a un extrabajador que tenía la base de datos.
 fechas:
   publicacion: 2024-10-10
   incidente: null
@@ -27,11 +28,12 @@ afectados:
 vector: {tipo: exposicion_accidental, respaldo: [f2.c2]}
 verificacion:
   estado: confirmado_autoridad
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   respaldo: [f1.c1]
 respuesta_entidad:
   comunicado_publico: {valor: hecho, respaldo: [f2.c3]}
   medidas: {valor: parcial, respaldo: [f3.c2]}
+  seguimiento: {valor: parcial, respaldo: [f4.c1]}
 cronologia:
   - fecha: 2024-08-28
     hecho: Un usuario publica los datos en un foro, según El Comercio.
@@ -45,6 +47,20 @@ cronologia:
   - fecha: 2024-10-15
     hecho: El Comercio publica la declaración de la autoridad de datos personales.
     respaldo: [f1.c1]
+  - fecha: 2025-08-23
+    hecho: Infobae publica la versión del alcalde, que atribuye el caso a un extrabajador que tenía la base de datos.
+    respaldo: [f4.c1]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las fuentes citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en gob.pe una sanción por este caso y noticias posteriores.
+    resultado: >-
+      Agregamos la versión que dio el alcalde en 2025. Las resoluciones que encontramos son del caso de 2023, no de este.
 fuentes:
   - id: f1
     fuente: el-comercio
@@ -106,3 +122,14 @@ fuentes:
         tipo: parafrasis
         postura: contexto
         emisor: {rol: entidad, nombre: Municipalidad de Miraflores}
+  - id: f4
+    fuente: infobae-peru
+    url: https://www.infobae.com/peru/2025/08/23/alcalde-de-miraflores-pide-disculpas-a-vecinos-por-hackeo-y-filtracion-de-datos-de-103-mil-miraflorinos/
+    titulo: "Alcalde de Miraflores pide disculpas a vecinos por hackeo y filtración de datos de 103 mil miraflorinos"
+    fecha: 2025-08-23
+    citas:
+      - id: c1
+        texto: "La segunda fue una filtración de un ex trabajador que tenía la base de datos, sobre todo la dirección, el teléfono y el mail del contribuyente."
+        tipo: textual
+        postura: afirma
+        emisor: {rol: entidad, nombre: "Alcaldía de Miraflores"}

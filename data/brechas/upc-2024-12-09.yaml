@@ -1,6 +1,6 @@
 version_esquema: 3
 id: upc-2024-12-09
-estado_editorial: borrador
+estado_editorial: publicado
 entidad: upc
 titulo: La UPC investigó la difusión de datos de estudiantes en un foro
 resumen: >-
@@ -25,7 +25,7 @@ afectados: []
 vector: {tipo: acceso_no_autorizado, respaldo: [f3.c1]}
 verificacion:
   estado: confirmado_entidad
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   respaldo: [f3.c1]
 respuesta_entidad:
   comunicado_publico: {valor: hecho, respaldo: [f1.c2]}
@@ -41,6 +41,17 @@ cronologia:
   - fecha: 2024-12-13
     hecho: La universidad actualiza su comunicado, según Infobae.
     respaldo: [f3.c1]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las fuentes citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en gob.pe una sanción por este caso y noticias posteriores.
+    resultado: >-
+      No encontramos una decisión de la autoridad de datos personales sobre este caso. Una resolución de agosto de 2025 sobre la universidad trata de otro asunto.
 fuentes:
   - id: f1
     fuente: infobae-peru

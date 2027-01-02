@@ -1,6 +1,6 @@
 version_esquema: 3
 id: upao-2025-09-20
-estado_editorial: borrador
+estado_editorial: publicado
 entidad: upao
 titulo: Se filtraron más de 27 mil fotos de alumnos y docentes de la UPAO
 resumen: >-
@@ -23,7 +23,7 @@ afectados:
 vector: null
 verificacion:
   estado: confirmado_entidad
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   respaldo: [f1.c1]
 respuesta_entidad:
   comunicado_publico: {valor: ausente, respaldo: [f1.c3]}
@@ -36,6 +36,17 @@ cronologia:
   - fecha: 2025-09-23
     hecho: Infobae informa de la comunicación interna de la universidad.
     respaldo: [f1.c1, f1.c3]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las fuentes citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en la web un pronunciamiento de una autoridad y noticias posteriores.
+    resultado: >-
+      No encontramos un pronunciamiento de una autoridad sobre este caso ni novedades posteriores.
 fuentes:
   - id: f1
     fuente: infobae-peru

@@ -43,6 +43,11 @@ def sin_resolver(**extra):
     return poner(["verificacion"], {"estado": "reportado", "fecha": "2026-12-20", **extra})
 
 
+def verificado_sin_contraste(doc):
+    poner(["verificacion", "estado"], "verificado")(doc)
+    doc.pop("contraste", None)
+
+
 def test_el_registro_real_es_valido():
     res = Validador(RAIZ).validar()
     assert res.errores == []
@@ -78,7 +83,7 @@ def test_el_registro_real_es_valido():
     (poner(["fuentes", 0, "citas", 0, "postura"], "contexto"), "tenga postura afirma"),
     (poner(["verificacion", "estado"], "desmentido"), "tenga postura niega"),
     (poner(["verificacion"], {"estado": "afirmado_por_atacante", "fecha": "2026-12-20", "respaldo": ["f1.c3"]}), "solo lo afirma el atacante"),
-    (poner(["verificacion", "estado"], "verificado"), "exige describir el contraste"),
+    (verificado_sin_contraste, "exige describir el contraste"),
     (sin_resolver(proxima_revision="2027-01-10"), "falta_confirmar"),
     (sin_resolver(falta_confirmar=["entidad"]), "exige proxima_revision"),
     (sin_resolver(falta_confirmar=["entidad"], proxima_revision="2027-03-01"), "30 días"),

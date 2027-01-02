@@ -1,14 +1,15 @@
 version_esquema: 3
 id: interseguro-2026-10-11
-estado_editorial: borrador
+estado_editorial: publicado
 entidad: interseguro
 titulo: Interseguro informó un acceso no autorizado a datos de clientes
 resumen: >-
-  Interseguro informó que el 7 de octubre de 2026 detectó un acceso no autorizado a sus sistemas y que avisó
-  a los clientes cuyos datos pudieron verse comprometidos y a las autoridades. Según Infobae, los clientes
-  recibieron el correo el domingo 11. La empresa precisó que eran principalmente datos de identificación, de
-  contacto y números de póliza, y que no podía decir aún cuántos clientes ni desde cuándo. Un grupo de
-  extorsión afirmó tener 2,5 terabytes, con DNI y datos financieros; la empresa no comentó esa afirmación.
+  Interseguro informó que el 7 de octubre de 2026 detectó un acceso no autorizado a sus sistemas y que
+  avisó a las autoridades y a los clientes cuyos datos pudieron verse comprometidos. Precisó que eran
+  principalmente datos de identificación, de contacto y números de póliza, y que no podía decir aún
+  cuántos clientes ni desde cuándo. La Superintendencia de Banca y Seguros confirmó que fue notificada y
+  que supervisa el caso. Un grupo de extorsión afirmó haber extraído unos 2,5 terabytes, con DNI y datos
+  financieros; las notas citadas no recogen una respuesta de la empresa a esa afirmación.
 fechas:
   publicacion: 2026-10-11
   incidente: null
@@ -23,12 +24,12 @@ afectados: []
 vector: {tipo: acceso_no_autorizado, respaldo: [f1.c1]}
 verificacion:
   estado: confirmado_entidad
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   respaldo: [f1.c1, f1.c2]
 respuesta_entidad:
   comunicado_publico: {valor: hecho, respaldo: [f1.c1]}
   aviso_directo_afectados: {valor: hecho, respaldo: [f1.c3]}
-  detalle: {valor: parcial, respaldo: [f1.c2, f1.c5]}
+  detalle: {valor: parcial, respaldo: [f1.c2, f1.c5, f3.c2]}
   medidas: {valor: hecho, respaldo: [f1.c4]}
 cronologia:
   - fecha: 2026-10-07
@@ -40,6 +41,20 @@ cronologia:
   - fecha: 2026-10-13
     hecho: Interseguro comparte un comunicado con El Comercio.
     respaldo: [f1.c1, f1.c2]
+  - fecha: 2026-10-15
+    hecho: La Superintendencia de Banca y Seguros confirma que fue notificada y que supervisa el caso. Indecopi informa de cuatro reclamos.
+    respaldo: [f3.c1, f4.c1]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las fuentes citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en la web un pronunciamiento de una autoridad y noticias posteriores.
+    resultado: >-
+      Agregamos lo que dijeron la Superintendencia de Banca y Seguros e Indecopi. No encontramos una cifra de afectados ni una decisión de la autoridad de datos personales.
 fuentes:
   - id: f1
     fuente: el-comercio
@@ -89,3 +104,35 @@ fuentes:
         tipo: parafrasis
         postura: afirma
         emisor: {rol: atacante, nombre: "Grupo de extorsión, citado por Infobae"}
+  - id: f3
+    fuente: el-comercio
+    url: https://elcomercio.pe/economia/sbs-sobre-posible-filtracion-de-datos-de-interseguro-estamos-realizando-el-seguimiento-y-las-acciones-de-supervision-que-corresponden-noticia/
+    titulo: "SBS sobre posible filtración de datos de Interseguro: “Estamos ya realizando el seguimiento y las acciones de supervisión que corresponden”"
+    fecha: 2026-10-15
+    citas:
+      - id: c1
+        texto: "ha sido notificada oficialmente por Interseguro sobre el incidente y viene efectuando un seguimiento de la evolución de este y las acciones adoptadas por la compañía"
+        tipo: parafrasis
+        postura: contexto
+        emisor: {rol: autoridad, nombre: "Superintendencia de Banca, Seguros y AFP"}
+      - id: c2
+        texto: "el 7 de octubre de 2026 la empresa tomó conocimiento, mediante un correo electrónico de un tercero no identificado, de evidencias relacionadas con documentos, tablas, columnas e información de bases de datos presuntamente filtradas"
+        tipo: parafrasis
+        postura: afirma
+        emisor: {rol: autoridad, nombre: "Superintendencia de Banca, Seguros y AFP"}
+      - id: c3
+        texto: "afirmó que extrajo aproximadamente 2,5 terabytes de información"
+        tipo: parafrasis
+        postura: afirma
+        emisor: {rol: atacante, nombre: "Grupo de extorsión, citado por El Comercio"}
+  - id: f4
+    fuente: el-comercio
+    url: https://elcomercio.pe/economia/indecopi-se-pronuncia-sobre-presunta-filtracion-de-datos-en-interseguro-noticia/
+    titulo: "Indecopi se pronuncia sobre presunta filtración de datos en Interseguro"
+    fecha: 2026-10-15
+    citas:
+      - id: c1
+        texto: "ha recibido cuatro reclamos relacionados con este incidente"
+        tipo: parafrasis
+        postura: contexto
+        emisor: {rol: autoridad, nombre: "Indecopi"}

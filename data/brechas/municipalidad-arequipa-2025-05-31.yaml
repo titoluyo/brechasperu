@@ -1,6 +1,6 @@
 version_esquema: 3
 id: municipalidad-arequipa-2025-05-31
-estado_editorial: borrador
+estado_editorial: publicado
 entidad: municipalidad-arequipa
 titulo: La Municipalidad de Arequipa confirmó un ataque a su portal; un grupo difundió documentos internos
 resumen: >-
@@ -20,7 +20,7 @@ afectados: []
 vector: {tipo: acceso_no_autorizado, respaldo: [f1.c2]}
 verificacion:
   estado: confirmado_entidad
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   respaldo: [f1.c2]
 respuesta_entidad:
   comunicado_publico: {valor: hecho, respaldo: [f1.c2]}
@@ -29,6 +29,17 @@ cronologia:
   - fecha: 2025-05-31
     hecho: Un grupo interviene el portal y la municipalidad confirma el ataque.
     respaldo: [f1.c2, f1.c3]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las fuentes citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en la web un pronunciamiento de una autoridad y noticias posteriores.
+    resultado: >-
+      No encontramos un pronunciamiento de una autoridad sobre este caso ni novedades posteriores.
 fuentes:
   - id: f1
     fuente: la-republica

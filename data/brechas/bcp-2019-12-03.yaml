@@ -1,50 +1,59 @@
 version_esquema: 3
 id: bcp-2019-12-03
-estado_editorial: borrador
+estado_editorial: publicado
 entidad: bcp
 titulo: BCP reconoció que terceros accedieron en 2018 a datos de un grupo de clientes
 resumen: >-
   El 3 de diciembre de 2019 el BCP comunicó que un ataque de 2018 permitió a terceros acceder a datos de
-  identificación de un grupo de clientes y, en algunos casos, a números de tarjetas, cuentas y saldos. Dijo
-  que no se sustrajeron claves y que la brecha ya fue cerrada. Gestión informó que el aviso llegó tras
-  circular parte de esa información en redes sociales. Según el Ministerio de Justicia, el banco había
-  comunicado el hecho a la autoridad de datos personales el 26 de julio y el 23 de noviembre de 2018. En
-  setiembre de 2020 esa autoridad informó una multa de 40 UIT en primera instancia.
+  identificación de un grupo de clientes y, en algunos casos, a números de tarjetas, cuentas y saldos.
+  Dijo que no se sustrajeron claves y que la brecha ya fue cerrada. El banco había informado de dos
+  hechos a la autoridad de datos personales, en julio y noviembre de 2018; el segundo alcanzó a 1 116
+  242 clientes. La autoridad lo multó con 40 UIT en 2020 y confirmó la multa en segunda instancia.
 fechas:
   publicacion: 2019-12-03
-  incidente: "2018"
-  deteccion: null
+  incidente: 2018-07-07
+  deteccion: 2018-07-07
   aviso_publico: 2019-12-03
   aviso_afectados: null
   aviso_anpd: 2018-07-26
 datos_expuestos:
+  - {tipo: nombre, respaldo: [f4.c3]}
+  - {tipo: fecha_nacimiento, respaldo: [f4.c3]}
+  - {tipo: direccion, respaldo: [f4.c3]}
+  - {tipo: correo, respaldo: [f4.c3]}
   - {tipo: cuenta_bancaria, respaldo: [f1.c1, f3.c1]}
   - {tipo: movimientos_financieros, respaldo: [f1.c1, f3.c1]}
-afectados: []
+afectados:
+  - {cifra: 1116242, unidad: personas, precision: exacta, respaldo: [f5.c3, f5.c4]}
 vector: {tipo: acceso_no_autorizado, respaldo: [f1.c1]}
 verificacion:
   estado: confirmado_entidad
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   respaldo: [f1.c1]
 respuesta_entidad:
   comunicado_publico: {valor: hecho, respaldo: [f1.c1]}
-  aviso_directo_afectados: {valor: parcial, respaldo: [f1.c3]}
+  aviso_directo_afectados: {valor: hecho, respaldo: [f4.c4]}
   detalle: {valor: parcial, respaldo: [f1.c1]}
   medidas: {valor: hecho, respaldo: [f1.c2]}
 sanciones:
   - autoridad: Autoridad Nacional de Protección de Datos Personales
-    fecha: 2020-09-17
+    fecha: 2020-06-30
     monto_uit: 40
     monto_soles: 166000
+    resolucion: Resolución Directoral N.º 1169-2020-JUS/DGTAIPD-DPDP
+    resolucion_url: https://cdn.www.gob.pe/uploads/document/file/1537201/RD%201169-2020.pdf.pdf
     estado: impuesta
-    respaldo: [f3.c2]
+    respaldo: [f3.c2, f5.c1]
 cronologia:
-  - fecha: "2018"
-    hecho: Terceros acceden a datos de un grupo de clientes, según el banco.
-    respaldo: [f1.c1]
+  - fecha: 2018-07-07
+    hecho: El BCP identifica un comportamiento inusual en un aplicativo, según informó a la autoridad.
+    respaldo: [f4.c1, f4.c4]
   - fecha: 2018-07-26
     hecho: El BCP comunica el hecho a la autoridad de datos personales, según esta. Hace una segunda comunicación el 23 de noviembre.
     respaldo: [f3.c1]
+  - fecha: 2018-11-12
+    hecho: El BCP identifica una segunda sustracción de datos en otro aplicativo.
+    respaldo: [f4.c5]
   - fecha: 2019-12-03
     hecho: El BCP reconoce el ataque en un comunicado.
     respaldo: [f1.c1]
@@ -54,6 +63,20 @@ cronologia:
   - fecha: 2020-09-17
     hecho: La autoridad informa una multa de 40 UIT en primera instancia.
     respaldo: [f3.c2]
+  - fecha: 2020-11-10
+    hecho: En segunda instancia se confirma la multa y se modifica la medida correctiva, que pasa a ser entregar nuevos números de tarjeta.
+    respaldo: [f5.c1, f5.c2]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las fuentes citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en gob.pe las resoluciones del caso y el resultado de la apelación.
+    resultado: >-
+      Encontramos la resolución de multa y la de apelación, que confirma las 40 UIT, y las agregamos.
 fuentes:
   - id: f1
     fuente: gestion
@@ -104,3 +127,56 @@ fuentes:
         tipo: textual
         postura: afirma
         emisor: {rol: autoridad, nombre: Autoridad Nacional de Protección de Datos Personales}
+  - id: f4
+    fuente: minjusdh
+    url: https://cdn.www.gob.pe/uploads/document/file/1537201/RD%201169-2020.pdf.pdf
+    titulo: "Resolución Directoral N° 1169-2020-JUS/DGTAIPD-DPDP"
+    fecha: 2020-06-30
+    nota: La resolución está fechada el 31 de julio en su primera página y se cita como del 30 de junio en la de apelación.
+    citas:
+      - id: c1
+        texto: "identificó un comportamiento inusual en uno de sus aplicativos, hecho que generó sospecha de una intrusión informática"
+        tipo: parafrasis
+        postura: afirma
+        emisor: {rol: entidad, nombre: "BCP, citado por la Autoridad Nacional de Protección de Datos Personales"}
+      - id: c3
+        texto: "Nombre completo - Fecha de nacimiento - Dirección - Correo electrónico - Número de tarjetas de débito"
+        tipo: parafrasis
+        postura: afirma
+        emisor: {rol: entidad, nombre: "BCP, citado por la Autoridad Nacional de Protección de Datos Personales"}
+      - id: c4
+        texto: "La administrada ha evidenciado haber mantenido comunicación con novecientos sesenta y nueve mil ciento cuarenta y siete (969 147) clientes, afectados por los ataques ocurridos los días 7 de julio y 12 de noviembre de 2018, mediante correos electrónicos y/o mensajes de texto (SMS)"
+        tipo: textual
+        postura: afirma
+        emisor: {rol: autoridad, nombre: "Autoridad Nacional de Protección de Datos Personales"}
+      - id: c5
+        texto: "El 12 de noviembre de 2018 identificó que se estaba produciendo sustracción de información (datos personales) de sus clientes a través de uno de sus aplicativos"
+        tipo: parafrasis
+        postura: afirma
+        emisor: {rol: entidad, nombre: "BCP, citado por la Autoridad Nacional de Protección de Datos Personales"}
+  - id: f5
+    fuente: minjusdh
+    url: https://cdn.www.gob.pe/uploads/document/file/1537165/RD%2049.pdf.pdf
+    titulo: "Resolución Directoral Nro. 49-2020-JUS/DGTAIPD"
+    fecha: 2020-11-10
+    citas:
+      - id: c1
+        texto: "Sancionar a BANCO DE CRÉDITO DEL PERÚ S.A., con una multa ascendente a cuarenta unidades impositivas tributarias (40 UIT)"
+        tipo: textual
+        postura: afirma
+        emisor: {rol: autoridad, nombre: "Autoridad Nacional de Protección de Datos Personales"}
+      - id: c2
+        texto: "acreditar que ha entregado nuevos números de tarjetas de crédito y débito a los clientes cuyos números de tarjetas vinculados a sus nombres y/o número de documento de identidad fueron sustraídos"
+        tipo: textual
+        postura: afirma
+        emisor: {rol: autoridad, nombre: "Autoridad Nacional de Protección de Datos Personales"}
+      - id: c3
+        texto: "de la brecha de noviembre se obtuvo información de 1'116, 242 clientes"
+        tipo: textual
+        postura: afirma
+        emisor: {rol: autoridad, nombre: "Autoridad Nacional de Protección de Datos Personales"}
+      - id: c4
+        texto: "las consultas identificadas corresponden a un millón ciento dieciséis mil doscientos cuarenta y dos (1'116,242)"
+        tipo: parafrasis
+        postura: afirma
+        emisor: {rol: entidad, nombre: "BCP, citado por la Autoridad Nacional de Protección de Datos Personales"}

@@ -1,14 +1,15 @@
 version_esquema: 3
 id: mindef-2022-10-07
-estado_editorial: borrador
+estado_editorial: publicado
 entidad: mindef
 titulo: El Ministerio de Defensa anunció un análisis forense tras la difusión de correos de las Fuerzas Armadas
 resumen: >-
   El 7 de octubre de 2022 el Ministerio de Defensa informó que realizaba un análisis forense y que había
   restringido los accesos a las redes del Comando Conjunto y de las instituciones armadas. El comunicado
   siguió a la difusión de correos del Ejército y del Comando Conjunto por un grupo que también publicó
-  archivos militares de otros países. La República, que cita al medio chileno Ciper, habló de más de 283 mil
-  correos. Las notas citadas describen documentos militares y no precisan si había datos personales.
+  archivos militares de otros países. La República, que cita al medio chileno Ciper, habló de más de 283
+  mil correos. El 10 de octubre el ministro dijo que, hasta ese momento, no había información sensible.
+  Las notas citadas no precisan si había datos personales.
 fechas:
   publicacion: 2022-10-07
   incidente: null
@@ -21,15 +22,30 @@ afectados: []
 vector: {tipo: acceso_no_autorizado, respaldo: [f2.c1]}
 verificacion:
   estado: confirmado_entidad
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   respaldo: [f1.c1, f1.c3]
 respuesta_entidad:
   comunicado_publico: {valor: hecho, respaldo: [f1.c1]}
   medidas: {valor: hecho, respaldo: [f1.c1, f1.c2]}
+  seguimiento: {valor: parcial, respaldo: [f3.c1]}
 cronologia:
   - fecha: 2022-10-07
     hecho: La República informa de la difusión de los correos y, más tarde, del comunicado del ministerio.
     respaldo: [f1.c1, f2.c1]
+  - fecha: 2022-10-10
+    hecho: El ministro de Defensa dice que el análisis forense tiene 35 % de avance y que hasta el momento no hay información sensible.
+    respaldo: [f3.c1]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las fuentes citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en la web un pronunciamiento de una autoridad y noticias posteriores.
+    resultado: >-
+      Agregamos la declaración del ministro de Defensa del 10 de octubre. No encontramos el resultado del análisis forense.
 fuentes:
   - id: f1
     fuente: la-republica
@@ -69,3 +85,19 @@ fuentes:
         tipo: textual
         postura: afirma
         emisor: {rol: prensa, nombre: La República}
+  - id: f3
+    fuente: la-republica
+    url: https://larepublica.pe/politica/gobierno/2022/10/10/daniel-barragan-ministro-de-defensa-descarto-que-se-haya-filtrado-informacion-sensible-sobre-caso-de-ataque-de-hackers-guacamaya-leaks/
+    titulo: "Ministro de Defensa descartó que se haya filtrado “información sensible” sobre caso de ataque de hackers"
+    fecha: 2022-10-10
+    citas:
+      - id: c1
+        texto: "Estamos en un 35% de avance. No hay información sensible hasta el momento."
+        tipo: textual
+        postura: contexto
+        emisor: {rol: entidad, nombre: "Ministerio de Defensa"}
+      - id: c2
+        texto: "rompió el sistema de ciberseguridad de las cuentas de correos electrónicos del Comando Conjunto de las Fuerzas Armadas"
+        tipo: parafrasis
+        postura: afirma
+        emisor: {rol: autoridad, nombre: "Dirección Nacional de Inteligencia, citada por La República"}

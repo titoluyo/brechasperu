@@ -1,6 +1,6 @@
 version_esquema: 3
 id: inkafarma-2025-02-07
-estado_editorial: borrador
+estado_editorial: publicado
 entidad: inkafarma
 titulo: Inkafarma dijo que los datos de clientes ofrecidos en un foro venían de un incidente ya resuelto
 resumen: >-
@@ -27,7 +27,7 @@ afectados:
 vector: null
 verificacion:
   estado: confirmado_entidad
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   respaldo: [f2.c1]
 respuesta_entidad:
   comunicado_publico: {valor: hecho, respaldo: [f2.c1]}
@@ -40,6 +40,17 @@ cronologia:
   - fecha: 2025-02-28
     hecho: Gestión informa de la respuesta de Inkafarma.
     respaldo: [f2.c1, f2.c2]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las fuentes citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en la web un pronunciamiento de una autoridad y noticias posteriores.
+    resultado: >-
+      No encontramos una decisión de la autoridad de datos personales. Otras notas del 28 de febrero repiten el mismo comunicado y no precisan cuándo ocurrió el incidente.
 fuentes:
   - id: f1
     fuente: infobae-peru

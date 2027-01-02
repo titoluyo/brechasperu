@@ -1,6 +1,6 @@
 # Semilla histórica
 
-39 casos divulgados entre diciembre de 2019 y noviembre de 2026 (paquete F0-4). Cada uno está en `borrador` hasta que una persona lo revisa y pasa a `publicado`.
+39 casos divulgados entre diciembre de 2019 y noviembre de 2026 (paquete F0-4). Todos se revisaron en enero de 2027 y están en `publicado`. Un caso nuevo entra en `borrador` hasta que una persona lo revisa.
 
 ## Criterio de inclusión
 
@@ -27,5 +27,6 @@
 
 - Predomina lo ocurrido desde 2024: 32 de 39 casos. No hay ninguno de 2020. Esto refleja la prensa encontrada, no la frecuencia real de las brechas.
 - Faltan cajas, cooperativas, gobiernos regionales, energía y transporte.
-- 12 casos se apoyan en una sola nota.
+- 9 casos se apoyan en una sola nota.
+- Las multas se buscaron en la [colección de resoluciones de la autoridad de datos personales](https://www.gob.pe/institucion/anpd/colecciones/1801-resoluciones-de-los-procedimientos-sancionadores). Una resolución posterior al 2 de enero de 2027 no figura hasta la siguiente revisión.
 - La Encerrona, Punto Final, Hildebrandt en sus Trece y Noticias Trujillo se citan a través de otros medios. Conviene ir al original.
