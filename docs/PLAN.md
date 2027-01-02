@@ -305,7 +305,7 @@ Tras F0-1, las ramas A y B avanzan en paralelo; F0-2 corre aparte. Primer hito v
 | Afirmaciones de atacantes | **Hoy:** aparte, rotuladas, con `noindex` y fuera del conteo | No incluirlas |
 | Licencias | Por definir. Con el repositorio privado, abrir los datos (CC BY 4.0) ya no encaja | Código MIT en un repositorio aparte |
 | Responsable legal | **Decidido:** el sitio se publica a nombre del proyecto, sin datos personales. Queda en tensión con la Ley 26775, art. 2, que exige mostrar nombre y dirección | Constituir una persona jurídica y usar su razón social, RUC y oficina |
-| Dominio y nombre | **Decidido:** `brechas.org.pe`, con DNS en Cloudflare. El nombre sigue siendo brechasperu | — |
+| Dominio y nombre | **Decidido:** `brechaspe.com`, registrado y administrado en Cloudflare. El nombre sigue siendo brechasperu | — |
 
 ---
 

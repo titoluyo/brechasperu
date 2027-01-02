@@ -37,14 +37,14 @@ git config user.name "brechasperu"
 ```
 
 ```bash
-git config user.email "legal@brechas.org.pe"
+git config user.email "legal@brechaspe.com"
 ```
 
 Al fusionar desde la web de GitHub, el commit lleva la cuenta que fusiona. En Settings → Emails de esa cuenta, activar **Keep my email addresses private**.
 
 ## 4. Dominio
 
-Consultar el WHOIS de `brechas.org.pe` y ver qué nombre y correo muestra. Si son personales, pedir a punto.pe la opción de privacidad o cambiar el titular. No hemos comprobado qué ofrece.
+Consultar el WHOIS de `brechaspe.com` y ver qué nombre y correo muestra. Si son personales, revisar la privacidad del registro en Cloudflare Registrar. No hemos comprobado qué ofrece.
 
 ## 5. Vistas previas antiguas
 

@@ -18,10 +18,10 @@ export interface Config {
   lanzado: boolean;
 }
 
-const contacto = "rectificacion@brechas.org.pe";
+const contacto = "rectificacion@brechaspe.com";
 
 export const config: Config = {
-  url: "https://brechas.org.pe",
+  url: "https://brechaspe.com",
   titular: { nombre: limpio(SITIO_RESPONSABLE) ?? "brechasperu", direccion: limpio(SITIO_DIRECCION) },
   contacto,
   correoActivo: limpio(SITIO_CONTACTO)?.toLowerCase() === contacto,
