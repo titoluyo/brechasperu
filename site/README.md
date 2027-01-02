@@ -72,7 +72,7 @@ Las vistas con borradores nunca se indexan.
 
 ## Despliegue
 
-`.github/workflows/sitio.yml` construye y comprueba en cada push. El despliegue a Cloudflare Pages queda apagado hasta configurar en GitHub (Settings → Secrets and variables → Actions):
+`.github/workflows/sitio.yml` construye y comprueba en cada push. Solo la rama principal se despliega a Cloudflare Pages, con esta configuración en GitHub (Settings → Secrets and variables → Actions):
 
 | Tipo | Nombre | Valor |
 |---|---|---|

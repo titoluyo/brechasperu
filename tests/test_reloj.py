@@ -53,3 +53,9 @@ def test_el_recolector_acepta_lo_que_envia_el_reloj():
     flujo = yaml.safe_load((FLUJOS / "recolector.yml").read_text("utf-8"))
     assert "minutos" in flujo[True]["workflow_dispatch"]["inputs"]  # YAML lee «on» como verdadero
     assert "inputs[minutos]=" in (FLUJOS / "reloj.yml").read_text("utf-8")
+
+
+def test_solo_la_rama_principal_toca_lo_publico():
+    principal = "github.ref_name == github.event.repository.default_branch"
+    for archivo, trabajo in (("sitio.yml", "desplegar"), ("recolector.yml", "proponer")):
+        assert principal in yaml.safe_load((FLUJOS / archivo).read_text("utf-8"))["jobs"][trabajo]["if"]

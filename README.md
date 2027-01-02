@@ -4,6 +4,19 @@ Registro público de brechas de seguridad y exposición de datos personales en P
 
 El proyecto está en construcción (la Fase 0 está casi completa y la base del sitio, construida). El plan de alto nivel, con los paquetes de trabajo, está en [docs/PLAN.md](docs/PLAN.md).
 
+## Ramas
+
+| Rama | Para qué |
+|---|---|
+| `main` | Lo que está activo: el monitor corre aquí y el sitio se despliega desde aquí |
+| `feature/<tema>` | Algo nuevo |
+| `bug/<tema>` | Un arreglo |
+| `monitor/<caso>` | Las crea y las borra el monitor, una por [PR](docs/propuestas.md) |
+
+Cada `feature/` o `bug/` sale de `main`, dura lo que dura su tarea y se borra al integrarla. Las sesiones de Claude en la nube crean además ramas `claude/…`, con la misma regla.
+
+No hay que renombrar ni reemplazar `main` sin más: la memoria del monitor está en la caché de GitHub Actions, que es propia de cada rama. Una rama nueva solo ve la suya y la de la rama principal.
+
 ## Validar el registro
 
 Las primeras fichas son la [semilla histórica](docs/semilla.md). Las fichas de `data/` siguen el [contrato de datos](docs/contrato.md). Los puntajes se calculan con [esta metodología](docs/puntajes.md). Para comprobarlas:

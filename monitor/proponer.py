@@ -359,6 +359,15 @@ class GitHub:
         self.pedir("PATCH", f"pulls/{pr['number']}", {"title": q.titulo, "body": q.cuerpo})
         return "actualizado"
 
+    def limpiar_ramas(self, prs: list[dict]) -> int:
+        """Borra las ramas de los PR ya cerrados. GitHub permite restaurarlas desde cada PR."""
+        abiertas = {p["head"]["ref"] for p in prs if p["state"] == "open"}
+        cerradas = {p["head"]["ref"] for p in prs if p["state"] == "closed"} - abiertas
+        existen = {r["ref"].removeprefix("refs/heads/") for r in self.pedir("GET", f"git/matching-refs/heads/{PREFIJO}")}
+        for rama in sorted(cerradas & existen):
+            self.pedir("DELETE", f"git/refs/heads/{rama}")
+        return len(cerradas & existen)
+
 
 # --- corrida -------------------------------------------------------------------
 
@@ -379,6 +388,8 @@ def calcular(con: sqlite3.Connection, aceptadas: set[str], rechazadas: dict[str,
 
 def correr(con: sqlite3.Connection, github, hoy: date) -> int:
     prs = github.propios()
+    if borradas := github.limpiar_ramas(prs):
+        print(f"Ramas de PR cerrados, borradas: {borradas}")
     abiertos = [p for p in prs if p["state"] == "open"]
     aceptadas = {c for p in prs if p.get("merged_at") for c in notas_de(p["body"])}
     rechazadas = {c: p["html_url"] for p in prs if p["state"] == "closed" and not p.get("merged_at") for c in notas_de(p["body"])}

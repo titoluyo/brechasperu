@@ -77,6 +77,8 @@ class Falso(pr.GitHub):
         partes = ruta.split("?")[0].split("/")
         if metodo == "GET" and partes == ["pulls"]:
             return self.prs if "page=1" in ruta.split("&") else []
+        if metodo == "GET" and partes[:2] == ["git", "matching-refs"]:
+            return [{"ref": f"refs/heads/{r}"} for r in self.ramas if r.startswith("/".join(partes[3:]))]
         if metodo == "GET" and partes[:2] == ["git", "commits"]:
             return {"tree": {"sha": "arbol-" + partes[2]}}
         if metodo == "POST" and partes == ["git", "trees"]:
@@ -274,6 +276,17 @@ def test_aceptado_no_vuelve(tmp_path):
     gh.prs[0] |= {"state": "closed", "merged_at": "2027-01-01"}
     pr.correr(con, gh, HOY)
     assert len(gh.prs) == 1
+
+
+@pytest.mark.parametrize("fusion", [None, "2027-01-01"])
+def test_la_rama_se_borra_al_cerrar_el_pr(tmp_path, fusion):
+    gh, con = Falso(), base(tmp_path, [[("Zapatería Quipu", ficha())], [("Librería Chaski", ficha(**OTRA))]])
+    pr.correr(con, gh, HOY)
+    gh.ramas |= {"main": "base0", "feature/x": "base0", "monitor/de-una-persona": "base0"}
+    gh.prs[0] |= {"state": "closed", "merged_at": fusion}
+    pr.correr(con, gh, HOY)
+    pr.correr(con, gh, HOY)
+    assert set(gh.ramas) == {gh.prs[1]["head"]["ref"], "main", "feature/x", "monitor/de-una-persona"}
 
 
 def test_una_nota_con_dos_casos(tmp_path):

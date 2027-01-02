@@ -29,7 +29,7 @@ Un PR que no pasa la validación se abre como borrador de GitHub, que no se pued
 
 ## Topes
 
-5 PR nuevos por corrida y 10 abiertos a la vez, porque revisa una sola persona. Los demás esperan. Los borradores que no dicen de qué entidad hablan no generan un PR: van a la [bandeja](bandeja.md).
+5 PR nuevos por corrida y 10 abiertos a la vez, porque revisa una sola persona. Los demás esperan. Al cerrar o fusionar un PR, la corrida siguiente borra su rama; desde el PR se puede restaurar. Los borradores que no dicen de qué entidad hablan no generan un PR: van a la [bandeja](bandeja.md).
 
 ## Permisos
 
@@ -43,4 +43,3 @@ Hay que activar **Settings → Actions → General → Workflow permissions → 
 - GitHub deja los flujos de un PR abierto por Actions en espera, hasta que una persona los apruebe desde el PR. No hace falta para decidir: el monitor valida antes de abrirlo y dice el resultado.
 - Lo aceptado y lo rechazado se lee de los propios PR, por una marca oculta en el texto. No depende de la caché. Si se borra la marca, el caso se propone otra vez.
 - Cuando se agrega una nota a un caso nuevo, el título y el resumen siguen siendo los de la primera.
-- Las ramas `monitor/…` de los PR cerrados no se borran solas.
