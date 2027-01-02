@@ -1,0 +1,85 @@
+version_esquema: 3
+id: mininter-2022-04-27
+estado_editorial: borrador
+entidad: mininter
+titulo: Un grupo de extorsión afirmó tener documentos de la dirección de inteligencia del Mininter
+resumen: >-
+  La República informó el 29 de abril de 2022, con base en un reportaje de Sudaca, que un grupo de extorsión
+  exigía un pago para no divulgar documentos de la Dirección General de Inteligencia del Ministerio del
+  Interior, que según el grupo estaban clasificados como secretos. Dos días antes, una alerta del Centro
+  Nacional de Seguridad Digital ya recogía que el grupo decía haber extraído información sensible sin cifrar
+  la red. Las fuentes citadas no precisan qué datos contenían los documentos ni recogen una versión del
+  ministerio.
+fechas:
+  publicacion: 2022-04-27
+  incidente: null
+  deteccion: null
+  aviso_publico: null
+  aviso_afectados: null
+  aviso_anpd: null
+datos_expuestos: []
+afectados: []
+vector: {tipo: acceso_no_autorizado, respaldo: [f1.c1, f2.c1]}
+verificacion:
+  estado: afirmado_por_atacante
+  fecha: 2027-01-02
+  falta_confirmar: [entidad, autoridad]
+  proxima_revision: 2027-02-01
+  respaldo: [f1.c1, f2.c1]
+cronologia:
+  - fecha: 2022-04-27
+    hecho: El Centro Nacional de Seguridad Digital difunde una alerta sobre la extorsión.
+    respaldo: [f2.c1, f2.c2]
+  - fecha: 2022-04-29
+    hecho: La República informa de la exigencia de pago.
+    respaldo: [f1.c1, f1.c2]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las fuentes citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en gob.pe y en la web una versión del ministerio, la alerta oficial y noticias posteriores.
+    resultado: >-
+      Encontramos la alerta oficial y la agregamos. No encontramos una versión del ministerio. Retiramos una nota de RPP que no pudimos comprobar.
+fuentes:
+  - id: f1
+    fuente: la-republica
+    url: https://larepublica.pe/politica/2022/04/29/hackers-rusos-exigen-pago-millonario-al-ministerio-del-interior-ministerio-del-interior-pedro-castillo-mdga
+    titulo: "Hackers rusos exigen pago millonario al Ministerio del Interior"
+    fecha: 2022-04-29
+    citas:
+      - id: c1
+        texto: "Los cibercriminales afirman haber accedido a los sistemas de la Dirección General de Inteligencia (Digimin) del Ministerio del Interior"
+        tipo: parafrasis
+        postura: afirma
+        emisor: {rol: atacante, nombre: "Grupo de extorsión, citado por La República"}
+      - id: c2
+        texto: "exige un pago millonario al Gobierno peruano a cambio de no divulgar información sensible"
+        tipo: parafrasis
+        postura: afirma
+        emisor: {rol: atacante, nombre: "Grupo de extorsión, citado por La República"}
+      - id: c3
+        texto: "Casi todos los documentos descargados están clasificados como secretos"
+        tipo: textual
+        postura: afirma
+        emisor: {rol: atacante, nombre: "Grupo de extorsión, citado por La República"}
+  - id: f2
+    fuente: cnsd
+    url: https://cdn.www.gob.pe/uploads/document/file/3048084/Alerta%20integrada%20de%20seguridad%20digital%20N%C2%B0%20116-2022-CNSD.pdf.pdf
+    titulo: "Alerta integrada de seguridad digital N° 116-2022-CNSD"
+    fecha: 2022-04-27
+    nota: La alerta se basa en un mensaje publicado en una red social y no confirma por su cuenta la extracción.
+    citas:
+      - id: c1
+        texto: "solo han realizado el exfiltrado de información sensible, que en caso de no pagar el rescate será hecho público"
+        tipo: parafrasis
+        postura: afirma
+        emisor: {rol: atacante, nombre: "Grupo de extorsión, citado por el Centro Nacional de Seguridad Digital"}
+      - id: c2
+        texto: "Dirección General de Inteligencia del Ministerio del Interior (DIGIMIN) víctima de extorsión"
+        tipo: textual
+        postura: contexto
+        emisor: {rol: autoridad, nombre: Centro Nacional de Seguridad Digital}

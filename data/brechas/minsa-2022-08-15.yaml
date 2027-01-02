@@ -5,11 +5,10 @@ entidad: minsa
 titulo: Un usuario de un foro ofreció una base de datos atribuida al Minsa, según una alerta de la PCM
 resumen: >-
   Una alerta de seguridad digital de la Presidencia del Consejo de Ministros, del 15 de agosto de 2022,
-  reportó que un usuario de un foro ofrecía una base de datos atribuida al Ministerio de Salud, con
-  información de más de 44 mil pacientes. Según RPP, el usuario dijo que incluía nombres, fechas de
-  nacimiento, historias clínicas y domicilios. La alerta recomendó contactar a los administradores de las
-  bases del ministerio para determinar si la información era veraz. Gestión señaló que no se sabía si el
-  ministerio había reportado el hecho a la policía.
+  advirtió que se ofrecía en un foro una base de datos atribuida al Ministerio de Salud, con información de
+  44 mil pacientes. Según Gestión, los datos ofrecidos incluían documentos de identidad, nombres, género,
+  historia clínica y domicilio. La nota señaló que no se sabía si el ministerio había reportado el hecho a
+  la policía, y no recoge una versión de la entidad.
 fechas:
   publicacion: 2022-08-15
   incidente: null
@@ -18,55 +17,41 @@ fechas:
   aviso_afectados: null
   aviso_anpd: null
 datos_expuestos:
-  - {tipo: nombre, respaldo: [f1.c2]}
-  - {tipo: fecha_nacimiento, respaldo: [f1.c2]}
-  - {tipo: salud, respaldo: [f1.c2]}
-  - {tipo: direccion, respaldo: [f1.c2]}
-  - {tipo: perfil, respaldo: [f1.c2]}
+  - {tipo: nombre, respaldo: [f1.c3]}
+  - {tipo: salud, respaldo: [f1.c3]}
+  - {tipo: direccion, respaldo: [f1.c3]}
+  - {tipo: perfil, respaldo: [f1.c3]}
 afectados:
-  - {cifra: 44000, unidad: personas, precision: minimo, respaldo: [f1.c1]}
+  - {cifra: 44000, unidad: personas, precision: aproximada, respaldo: [f1.c2]}
 vector: null
 verificacion:
   estado: afirmado_por_atacante
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   falta_confirmar: [entidad, autoridad]
-  proxima_revision: 2027-01-31
-  respaldo: [f1.c2]
+  proxima_revision: 2027-02-01
+  respaldo: [f1.c3]
 cronologia:
-  - fecha: 2022-08-04
-    hecho: Un usuario publica la oferta en un foro, según la alerta citada por RPP.
-    respaldo: [f1.c1]
   - fecha: 2022-08-15
     hecho: La Presidencia del Consejo de Ministros difunde la alerta.
-    respaldo: [f1.c1, f2.c2]
+    respaldo: [f1.c2]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las fuentes citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en gob.pe y en la web la alerta original, una versión del ministerio y noticias posteriores.
+    resultado: >-
+      Leímos la alerta original, pero no la enlazamos porque reproduce datos de pacientes. No encontramos una versión del ministerio. Retiramos una nota de RPP que no pudimos comprobar.
 fuentes:
   - id: f1
-    fuente: rpp
-    url: https://rpp.pe/tecnologia/mas-tecnologia/minsa-hacker-vende-datos-privados-de-44-mil-pacientes-noticia-1425567
-    titulo: "Hacker vende base de datos de 44 mil pacientes del Ministerio de Salud en internet"
-    fecha: 2022-08-18
-    nota: La nota habla de «documento de identidad» sin decir cuál; por eso no se registra DNI.
-    citas:
-      - id: c1
-        texto: "una base de datos del Ministerio de Salud (Minsa) con más de 44 mil pacientes está siendo vendido en internet"
-        tipo: parafrasis
-        postura: contexto
-        emisor: {rol: autoridad, nombre: "Presidencia del Consejo de Ministros, citada por RPP"}
-      - id: c2
-        texto: "asegura que los datos están actualizados hasta marzo de 2022 y mantiene el nombre completo del paciente, su fecha de nacimiento, historia clínica, su ubigeo, sus datos de domicilio, características físicas y números de documento de identidad"
-        tipo: parafrasis
-        postura: afirma
-        emisor: {rol: atacante, nombre: "Usuario de un foro, citado por RPP"}
-      - id: c3
-        texto: "se pide contactar a los administradores de las bases de datos del Minsa para determinar la veracidad de la información"
-        tipo: parafrasis
-        postura: contexto
-        emisor: {rol: autoridad, nombre: "Presidencia del Consejo de Ministros, citada por RPP"}
-  - id: f2
     fuente: gestion
     url: https://gestion.pe/tendencias/en-la-mira-hacker-roba-base-de-datos-de-44-mil-pacientes-del-minsa-ciberseguridad-seguridad-digital-noticia/
     titulo: "En la mira: hacker roba base de datos de 44 mil pacientes del Minsa"
     fecha: 2022-08-18
+    nota: La nota habla de «documentos de identidad» sin decir cuáles; por eso no se registra DNI.
     citas:
       - id: c1
         texto: "no se sabe si este ha sido reportado por el Minsa"
@@ -74,7 +59,12 @@ fuentes:
         postura: contexto
         emisor: {rol: prensa, nombre: Gestión}
       - id: c2
-        texto: "El último 15 de agosto, el informe “Alerta integrada de seguridad digital”"
-        tipo: textual
+        texto: "advirtió de una filtración de datos de 44 mil pacientes del Minsa"
+        tipo: parafrasis
         postura: contexto
-        emisor: {rol: prensa, nombre: Gestión}
+        emisor: {rol: autoridad, nombre: "Presidencia del Consejo de Ministros, citada por Gestión"}
+      - id: c3
+        texto: "incluían documentos de identidad, nombres completos, género, historia clínica, domicilio, entre otros"
+        tipo: parafrasis
+        postura: afirma
+        emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Gestión"}

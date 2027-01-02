@@ -4,14 +4,15 @@ estado_editorial: borrador
 entidad: reniec
 entidades_relacionadas:
   - {entidad: sunarp, rol: coafectada, respaldo: [f2.c1]}
-titulo: Una plataforma ofreció datos de Reniec y otras entidades; la autoridad señaló cuentas de entidades públicas
+titulo: La autoridad multó a Reniec por datos de su servicio de consultas que se vendieron en una plataforma
 resumen: >-
   En mayo de 2022 la Asociación de Bancos advirtió al Gobierno de una plataforma que ofrecía datos
   administrados por entidades públicas como Reniec y Sunarp. La Autoridad Nacional de Protección de Datos
-  Personales inició una fiscalización y dijo haber detectado que se estarían usando cuentas asignadas a
-  diversas entidades públicas para vender datos de identificación. No precisó qué entidades. Las fuentes
-  citadas no recogen una versión de Reniec ni una cifra de personas afectadas. El caso se registra en Reniec
-  como titular del banco de datos; eso no indica que la extracción se originara allí.
+  Personales comprobó que allí se vendía información extraída del servicio de consultas en línea de Reniec y
+  de otras fuentes, y que se usaban cuentas asignadas a otras entidades. En octubre de 2023 multó a Reniec
+  con 19,12 UIT por no cumplir el deber de confidencialidad. Reniec apeló: sostuvo que los datos salieron con
+  usuarios de otras dos entidades y que no era responsable. En enero de 2024 la autoridad confirmó la
+  sanción. Las fuentes citadas no dan una cifra de personas afectadas.
 fechas:
   publicacion: 2022-05-20
   incidente: null
@@ -29,15 +30,37 @@ datos_expuestos:
 afectados: []
 vector: {tipo: uso_indebido_credenciales, respaldo: [f1.c1]}
 verificacion:
-  estado: en_verificacion
-  fecha: 2027-01-01
-  falta_confirmar: [entidad, autoridad]
-  proxima_revision: 2027-01-31
-  respaldo: [f1.c1]
+  estado: confirmado_autoridad
+  fecha: 2027-01-02
+  respaldo: [f3.c1]
+sanciones:
+  - autoridad: Autoridad Nacional de Protección de Datos Personales
+    fecha: 2023-10-27
+    monto_uit: 19.12
+    resolucion: Resolución Directoral N.º 3350-2023-JUS/DGTAIPD-DPDP
+    estado: impuesta
+    respaldo: [f3.c2, f3.c4]
 cronologia:
   - fecha: 2022-05-20
     hecho: La autoridad de datos personales informa que inició una fiscalización.
     respaldo: [f1.c1]
+  - fecha: 2023-10-27
+    hecho: La autoridad multa a Reniec con 19,12 UIT.
+    respaldo: [f3.c2, f3.c4]
+  - fecha: 2024-01-26
+    hecho: La autoridad declara infundada la apelación de Reniec y confirma la sanción.
+    respaldo: [f3.c3, f3.c4]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las fuentes citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en gob.pe y en la web el resultado de la investigación y una versión de Reniec.
+    resultado: >-
+      Encontramos la resolución de 2024 que confirma la multa y recoge los argumentos de Reniec. Con ella el caso pasó de «en verificación» a «confirmado por una autoridad».
 fuentes:
   - id: f1
     fuente: minjusdh
@@ -86,3 +109,35 @@ fuentes:
         tipo: parafrasis
         postura: contexto
         emisor: {rol: prensa, nombre: "Infobae, que cita a El Comercio"}
+  - id: f3
+    fuente: minjusdh
+    url: https://cdn.www.gob.pe/uploads/document/file/5889651/5218235-rd-08-2024.pdf
+    titulo: "Resolución Directoral N.º 08-2024-JUS/DGTAIPD"
+    fecha: 2024-01-26
+    nota: Resuelve la apelación de Reniec. El documento dice «nueve» en letras y 19,12 en cifras; usamos la cifra.
+    citas:
+      - id: c1
+        texto: "se comercializa información de ciudadanos (personas naturales), dicha información corresponde a data extraída del Servicio de Consultas en Línea de RENIEC y otras fuentes como operadores de telefonía e información financiera"
+        tipo: textual
+        postura: afirma
+        emisor: {rol: autoridad, nombre: Autoridad Nacional de Protección de Datos Personales}
+      - id: c2
+        texto: "Sancionar al Registro Nacional de Identificación y Estado Civil - Reniec con la multa ascendente a nueve Unidades Impositivas Tributarias (19,12 UIT)"
+        tipo: textual
+        postura: contexto
+        emisor: {rol: autoridad, nombre: Autoridad Nacional de Protección de Datos Personales}
+      - id: c3
+        texto: "Declarar INFUNDADO el recurso de apelación presentado por Registro Nacional de Identificación y Estado Civil – RENIEC"
+        tipo: textual
+        postura: contexto
+        emisor: {rol: autoridad, nombre: Autoridad Nacional de Protección de Datos Personales}
+      - id: c4
+        texto: "CONFIRMAR la Resolución Directoral N.º 3350-2023-JUS/DGTAIPD-DPDP de 27 de octubre de 2023, en todos sus extremos"
+        tipo: textual
+        postura: contexto
+        emisor: {rol: autoridad, nombre: Autoridad Nacional de Protección de Datos Personales}
+      - id: c5
+        texto: "se habría ejecutado mediante usuarios de MINEM y CGR, no siendo responsable la administrada"
+        tipo: parafrasis
+        postura: contexto
+        emisor: {rol: entidad, nombre: "Reniec, en su apelación"}
