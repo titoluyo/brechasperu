@@ -44,7 +44,9 @@ Al fusionar desde la web de GitHub, el commit lleva la cuenta que fusiona. En Se
 
 ## 4. Dominio
 
-Consultar el WHOIS de `brechaspe.com` y ver qué nombre y correo muestra. Si son personales, revisar la privacidad del registro en Cloudflare Registrar. No hemos comprobado qué ofrece.
+**Hecho.** El WHOIS de `brechaspe.com`, revisado el 2 de enero de 2027, no muestra nombre, correo ni dirección: solo «Lima, PE» y el contacto de Cloudflare. Vence el 2 de enero de 2028; conviene dejar activa la renovación automática.
+
+Falta revisar el de `brechas.org.pe`, el dominio anterior. Ya no se usa, pero figura en el historial del repositorio y su registro podría mostrar datos personales.
 
 ## 5. Vistas previas antiguas
 
