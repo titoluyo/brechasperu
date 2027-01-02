@@ -1,18 +1,19 @@
 version_esquema: 3
 id: dini-2026-03-03
-estado_editorial: borrador
+estado_editorial: publicado
 entidad: dini
 titulo: La PCM negó un ataque a la DINI tras la difusión de supuestas credenciales en redes
 resumen: >-
-  Desde la noche del 3 de marzo de 2026 dos grupos difundieron en redes supuestas credenciales y bases de
-  datos de la Dirección Nacional de Inteligencia. La Presidencia del Consejo de Ministros, a la que está
-  adscrita, negó que sus sistemas fueran vulnerados y dijo que las credenciales difundidas no corresponden a
-  sistemas activos. La nota citada no precisa qué datos personales se atribuían a la entidad.
+  Desde la noche del 3 de marzo de 2026 dos grupos difundieron en redes supuestas credenciales y bases
+  de datos de la Dirección Nacional de Inteligencia. La Presidencia del Consejo de Ministros, a la que
+  está adscrita, negó que sus sistemas fueran vulnerados y dijo que las credenciales difundidas no
+  corresponden a sistemas activos. Según La República, uno de los grupos insistió después en que el
+  ataque sí ocurrió. Las notas citadas no precisan qué datos personales se atribuían a la entidad.
 fechas:
   publicacion: 2026-03-03
   incidente: null
   deteccion: null
-  aviso_publico: null
+  aviso_publico: 2026-03-04
   aviso_afectados: null
   aviso_anpd: null
 datos_expuestos:
@@ -21,9 +22,9 @@ afectados: []
 vector: null
 verificacion:
   estado: desmentido
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   falta_confirmar: [autoridad]
-  respaldo: [f1.c1]
+  respaldo: [f1.c1, f2.c1]
 respuesta_entidad:
   comunicado_publico: {valor: hecho, respaldo: [f1.c1]}
 cronologia:
@@ -31,8 +32,19 @@ cronologia:
     hecho: Dos grupos difunden las supuestas credenciales.
     respaldo: [f1.c3]
   - fecha: 2026-03-04
-    hecho: Infobae informa del comunicado de la PCM.
-    respaldo: [f1.c1]
+    hecho: La prensa informa del comunicado de la PCM y de la réplica de uno de los grupos.
+    respaldo: [f1.c1, f2.c1, f2.c2]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las fuentes citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en la web un pronunciamiento de una autoridad y noticias posteriores.
+    resultado: >-
+      No encontramos un pronunciamiento de una autoridad sobre este caso ni novedades posteriores. Agregamos la nota de La República, que recoge el comunicado y la réplica del grupo.
 fuentes:
   - id: f1
     fuente: infobae-peru
@@ -55,3 +67,19 @@ fuentes:
         tipo: parafrasis
         postura: afirma
         emisor: {rol: atacante, nombre: "Grupos que se atribuyeron el hecho, citados por Infobae"}
+  - id: f2
+    fuente: la-republica
+    url: https://larepublica.pe/politica/2026/03/04/presidencia-del-consejo-de-ministros-niega-que-direccion-nacional-de-inteligencia-haya-sufrido-hackeo-cibernetico-hnews-387640
+    titulo: "Presidencia del Consejo de Ministros niega que Dirección Nacional de Inteligencia haya sufrido hackeo cibernético"
+    fecha: 2026-03-04
+    citas:
+      - id: c1
+        texto: "negó que la Dirección Nacional de Inteligencia (DINI) haya sido hackeada"
+        tipo: parafrasis
+        postura: niega
+        emisor: {rol: entidad, nombre: "Presidencia del Consejo de Ministros, a la que está adscrita la DINI"}
+      - id: c2
+        texto: "aseguró que el hackeo sí se llevó a cabo y que lograron obtener las credenciales necesarias"
+        tipo: parafrasis
+        postura: afirma
+        emisor: {rol: atacante, nombre: "Grupo que se atribuyó el hecho, citado por La República"}

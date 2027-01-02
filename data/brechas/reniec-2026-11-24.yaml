@@ -1,6 +1,6 @@
 version_esquema: 3
 id: reniec-2026-11-24
-estado_editorial: borrador
+estado_editorial: publicado
 entidad: reniec
 titulo: Reniec negó una vulneración tras el anuncio de venta de datos de 33 millones de peruanos
 resumen: >-
@@ -24,7 +24,7 @@ afectados:
 vector: null
 verificacion:
   estado: desmentido
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   falta_confirmar: [autoridad]
   respaldo: [f1.c3]
 respuesta_entidad:
@@ -34,6 +34,17 @@ cronologia:
   - fecha: 2026-11-24
     hecho: Un usuario publica la oferta y Reniec niega una vulneración.
     respaldo: [f1.c2, f1.c3]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las fuentes citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en la web un pronunciamiento de una autoridad y noticias posteriores.
+    resultado: >-
+      No encontramos un pronunciamiento de una autoridad sobre este caso ni novedades posteriores.
 fuentes:
   - id: f1
     fuente: el-comercio
@@ -61,3 +72,13 @@ fuentes:
         tipo: textual
         postura: contexto
         emisor: {rol: prensa, nombre: El Comercio}
+      - id: c5
+        texto: "la institución no registra información biométrica del iris"
+        tipo: parafrasis
+        postura: niega
+        emisor: {rol: entidad, nombre: "Reniec"}
+      - id: c6
+        texto: "exhortó a la Policía Nacional del Perú, a través de la Dirección de Ciberdelincuencia, a investigar a los responsables"
+        tipo: parafrasis
+        postura: contexto
+        emisor: {rol: entidad, nombre: "Reniec"}

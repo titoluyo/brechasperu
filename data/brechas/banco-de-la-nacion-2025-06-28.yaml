@@ -1,6 +1,6 @@
 version_esquema: 3
 id: banco-de-la-nacion-2025-06-28
-estado_editorial: borrador
+estado_editorial: publicado
 entidad: banco-de-la-nacion
 titulo: Banco de la Nación dijo no hallar vulnerabilidades tras el aviso de venta de datos de clientes
 resumen: >-
@@ -25,7 +25,7 @@ afectados:
 vector: null
 verificacion:
   estado: desmentido
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   falta_confirmar: [autoridad]
   respaldo: [f1.c3, f2.c1]
 respuesta_entidad:
@@ -34,6 +34,17 @@ cronologia:
   - fecha: 2025-06-28
     hecho: La prensa informa del comunicado del banco.
     respaldo: [f1.c3, f2.c1]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las fuentes citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en la web un pronunciamiento de una autoridad y noticias posteriores.
+    resultado: >-
+      No encontramos un pronunciamiento de una autoridad sobre este caso ni novedades posteriores.
 fuentes:
   - id: f1
     fuente: infobae-peru
@@ -56,6 +67,11 @@ fuentes:
         tipo: textual
         postura: niega
         emisor: {rol: entidad, nombre: Banco de la Nación}
+      - id: c4
+        texto: "no se ha rechazado la premisa de que esos datos sí sean o no de clientes del banco"
+        tipo: textual
+        postura: contexto
+        emisor: {rol: prensa, nombre: "Infobae"}
   - id: f2
     fuente: la-republica
     url: https://larepublica.pe/economia/2025/06/28/banco-de-la-nacion-niega-filtracion-de-datos-sensibles-de-clientes-tras-denuncia-en-redes-sociales-no-se-han-detectado-vulnerabilidades-atmp-1987412

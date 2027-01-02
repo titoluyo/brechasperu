@@ -36,6 +36,12 @@ export function textoAclaracion({ verificacion, fuentes }: Pick<Brecha, "verific
   return `Al ${fecha}, las fuentes citadas no recogen que la entidad haya confirmado ni descartado lo informado.`;
 }
 
+/** La cita en que la entidad niega el hecho, para mostrarla arriba. Prefiere sus palabras a las del medio. */
+export function declaracionEntidad({ fuentes }: Pick<Brecha, "fuentes">) {
+  const niega = fuentes.flatMap((nota) => nota.citas.map((cita) => ({ nota, cita }))).filter(({ cita }) => cita.emisor.rol === "entidad" && cita.postura === "niega");
+  return niega.find(({ cita }) => cita.tipo === "textual") ?? niega[0] ?? null;
+}
+
 /** Cómo se dibuja la línea lateral: quién sostiene lo que se lee. */
 export type Trazo = "firme" | "discontinuo" | "punteado" | "doble";
 

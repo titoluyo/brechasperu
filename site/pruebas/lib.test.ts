@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { diasEntre, fechaCorta, fechaLarga, numero } from "../src/lib/formato.ts";
-import { masGraves, textoAclaracion, textoFalta, textoRiesgo, trazoCita, trazoDato, trazoEstado } from "../src/lib/textos.ts";
+import { masGraves, declaracionEntidad, textoAclaracion, textoFalta, textoRiesgo, trazoCita, trazoDato, trazoEstado } from "../src/lib/textos.ts";
 import { esVisible } from "../src/lib/visibilidad.ts";
 
 test("solo lo publicado se ve, salvo que se pidan borradores; lo retirado nunca", () => {
@@ -50,6 +50,15 @@ test("la aclaración dice qué recogen las fuentes, sin afirmar que la entidad c
   assert.match(texto(["entidad", "contexto"], ["entidad", "niega"]), /^La entidad niega lo informado/);
   assert.match(texto(["entidad", "afirma"], ["entidad", "niega"]), /versiones distintas/);
   assert.equal(textoAclaracion(caso([["entidad", "afirma"]], false)), null);
+});
+
+test("la declaración de la entidad se muestra con sus palabras si las hay", () => {
+  type Args = Parameters<typeof declaracionEntidad>[0];
+  const cita = (rol: string, postura: string, tipo: string, texto: string) => ({ emisor: { rol }, postura, tipo, texto });
+  const de = (...citas: ReturnType<typeof cita>[]) => declaracionEntidad({ fuentes: [{ citas }] } as unknown as Args)?.cita.texto ?? null;
+  assert.equal(de(cita("entidad", "niega", "parafrasis", "a"), cita("entidad", "niega", "textual", "b")), "b");
+  assert.equal(de(cita("entidad", "niega", "parafrasis", "a")), "a");
+  assert.equal(de(cita("autoridad", "niega", "textual", "a"), cita("entidad", "contexto", "textual", "b")), null);
 });
 
 test("el trazo no presenta como firme lo que no está confirmado", () => {
