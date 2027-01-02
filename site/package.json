@@ -15,7 +15,8 @@
     "comprobar": "node scripts/comprobar.mjs dist && node scripts/comprobar.mjs dist-borradores --borradores"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^6.0.2",
+    "@fontsource-variable/inter": "^6.0.3",
+    "@fontsource-variable/source-serif-4": "^6.0.3",
     "astro": "^7.5.8",
     "yaml": "^2.9.1"
   },

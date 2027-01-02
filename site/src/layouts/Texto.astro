@@ -1,26 +1,28 @@
 ---
 // Páginas de lectura: criterios, método, avisos.
 import Base from "./Base.astro";
-interface Props { titulo: string; descripcion: string }
+interface Props { titulo: string; descripcion: string; ancho?: boolean }
+const { ancho = false, ...resto } = Astro.props;
 ---
-<Base {...Astro.props}>
-  <article>
+<Base {...resto} angosto={!ancho}>
+  <article class:list={{ lectura: !ancho }}>
     <h1>{Astro.props.titulo}</h1>
     <slot />
   </article>
 </Base>
 
 <style is:global>
-  article > h1 { font-size: var(--t-portada); font-weight: 800; letter-spacing: -0.035em; max-width: 18ch; margin-block: var(--e4); }
-  article > h2 { margin-top: var(--e5); }
-  article > h3 { margin-top: var(--e4); font-size: var(--t-base); letter-spacing: 0; }
+  article > h2 { margin-top: 3rem; }
+  article > h3 { margin-top: var(--e4); font-size: 1.0625rem; }
   article > :is(p, ul, ol, dl, .tabla) { margin-top: var(--e3); }
+  .lectura > :is(p, ul, ol):not([class]) { font-family: var(--serif); font-size: var(--t-lectura); line-height: 1.65; letter-spacing: 0; color: var(--texto); }
   article > :is(ul, ol):not([class]) { display: grid; gap: var(--e2); max-width: var(--medida); padding-inline-start: 1.2em; }
   article > ul:not([class]) { list-style: disc; }
   article > ol:not([class]) { list-style: decimal; }
   article .tabla { overflow-x: auto; }
-  article table { border-collapse: collapse; width: 100%; max-width: 48rem; }
-  article :is(th, td) { padding: var(--e2) var(--e3) var(--e2) 0; border-bottom: 1px solid var(--linea); text-align: start; vertical-align: top; }
-  article th { font-weight: 650; }
+  article table { border-collapse: collapse; width: 100%; }
+  article :is(th, td) { padding: 0.75rem var(--e3) 0.75rem 0; border-bottom: 1px solid var(--linea); text-align: start; vertical-align: top; }
+  article thead th { font-size: var(--t-mini); font-weight: 400; color: var(--tenue); }
+  article tbody th { font-weight: 600; }
   article td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
 </style>

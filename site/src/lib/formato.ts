@@ -26,3 +26,13 @@ export function numero(n: number): string {
   const s = String(n);
   return s.length < 5 ? s : s.replace(/\B(?=(\d{3})+$)/g, "\u00a0");
 }
+
+const VACIAS = new Set(["de", "del", "la", "las", "los", "el", "y", "e", "en", "para", "por"]);
+
+/** Dos letras para identificar a una entidad sin usar su logotipo. Una sigla entre paréntesis manda. */
+export function iniciales(nombre: string): string {
+  const sigla = /\(([^)\s]+)\)/.exec(nombre)?.[1];
+  const palabras = (sigla ?? nombre).split(/[\s/–-]+/).filter((p) => /^[\p{L}\d]/u.test(p) && !VACIAS.has(p.toLowerCase()));
+  const letras = palabras.length > 1 ? palabras[0]![0]! + palabras[1]![0]! : (palabras[0] ?? nombre).slice(0, 2);
+  return letras.toUpperCase();
+}

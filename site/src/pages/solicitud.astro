@@ -54,15 +54,12 @@ import { redactar, VACIA } from "../lib/solicitud.ts";
 <style>
   form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: var(--e3); max-width: 38rem; margin-top: var(--e4); }
   form[hidden], .botones[hidden] { display: none; }
-  label { display: grid; gap: var(--e1); font-size: var(--t-chica); font-weight: 650; align-content: start; }
+  label { display: grid; gap: var(--e1); font-size: var(--t-chica); font-weight: 600; align-content: start; }
   .ancho { grid-column: 1 / -1; }
   #ejemplo { margin-top: calc(-1 * var(--e2)); }
-  input:not([type="checkbox"]), select { width: 100%; min-height: 2.75rem; padding: var(--e2); font: inherit; font-size: 1rem; font-weight: 400; color: var(--tinta); background: var(--superficie); border: 1px solid var(--tenue); border-radius: 0; }
   .casilla { grid-template-columns: auto 1fr; gap: var(--e2); align-items: center; min-height: 2.75rem; }
-  .casilla input { width: 1.25rem; height: 1.25rem; accent-color: var(--morado); }
-  #carta { max-width: 44rem; margin-top: var(--e3); padding: var(--e4); white-space: pre-wrap; background: var(--superficie); border: 1px solid var(--linea); }
+  #carta { max-width: 44rem; margin-top: var(--e3); padding: var(--e4); white-space: pre-wrap; background: var(--relieve); border-radius: var(--radio); }
   .botones { display: flex; flex-wrap: wrap; gap: var(--e3); align-items: center; margin-top: var(--e3); }
-  button { min-height: 2.75rem; padding: var(--e2) var(--e3); font: inherit; font-weight: 650; color: var(--morado); background: none; border: 1px solid currentColor; cursor: pointer; }
   /* Al imprimir sale solo la carta. */
   @media print {
     :global(body > :not(main)), :global(article > :not(#carta)) { display: none !important; }

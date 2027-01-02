@@ -1,6 +1,6 @@
 # Sitio
 
-Astro estático. El único JavaScript en el navegador son los filtros del listado; sin él se ven todos los casos. Necesita Node 22.23.4 o posterior, y Python con las dependencias de `requirements-dev.txt`, porque los puntajes los calcula `scripts/puntajes.py`.
+Astro estático. El JavaScript del navegador se limita al buscador, los filtros, Mis entidades y la solicitud; sin él se ven todos los casos y el menú funciona igual. Necesita Node 22.23.4 o posterior, y Python con las dependencias de `requirements-dev.txt`, porque los puntajes los calcula `scripts/puntajes.py`.
 
 ```bash
 npm ci
@@ -28,6 +28,7 @@ npm run dev
 | `src/lib/registro.ts` | Única lectura de `data/`. Las páginas usan lo que exporta |
 | `src/lib/textos.ts` | Textos y trazos que dicen quién sostiene cada cosa |
 | `src/lib/filtros.ts` | Lógica de los filtros, sin tocar la página. `src/guiones/filtros.ts` la conecta |
+| `src/lib/facetas.ts` | Por qué se puede filtrar. Lo usan los controles, las filas y los conteos de la portada |
 | `src/estilos/base.css` | Colores, tamaños y espacios |
 | `src/components/` | Piezas: caso, cita, riesgo, verificación, comunicación |
 | `src/generado/` | Puntajes y tipos del contrato. Se crea al construir y no se edita |
@@ -37,7 +38,7 @@ npm run dev
 
 | Ruta | Contenido |
 |---|---|
-| `/` | Casos más recientes |
+| `/` | Los cuatro de mayor riesgo, los más recientes, los que siguen sin aclarar y accesos por año, riesgo, sector y dato |
 | `/brechas/` | Todos los casos, con filtros. Su estado va tras `#` en la dirección: se puede compartir y no llega al servidor |
 | `/brecha/<id>/` | Ficha: verificación, riesgo y comunicación, y cada dato con enlace a su cita |
 | `/entidad/<slug>/` | Casos de una entidad. Solo existe si tiene alguno visible |
@@ -54,7 +55,16 @@ La confianza de `puntajes.py` no se muestra: junto a «sin confirmación», un n
 
 ## Diseño
 
-La línea lateral dice quién sostiene lo que se lee: continua si lo confirma la entidad o una autoridad, discontinua si lo informa la prensa, punteada si solo lo afirma el atacante y doble si la entidad lo niega. Siempre va con un texto que lo repite. El rocoto se reserva para el riesgo.
+Sigue lo que comparten [brechas.es](https://brechas.es) (código MIT, de midudev) y su edición argentina, [brechasar.com](https://brechasar.com): barra lateral por grupos, portada con el nombre en serif, cuatro casos destacados, tabla con buscador, accesos por faceta, ficha angosta para leer y pie en columnas. El código, los iconos y la marca son propios. Las letras son Source Serif 4 e Inter (OFL), servidas desde el sitio.
+
+Lo que no viene de ellos:
+
+- La línea lateral dice quién sostiene lo que se lee: continua si lo confirma la entidad o una autoridad, discontinua si lo informa la prensa, punteada si solo lo afirma el atacante y doble si la entidad lo niega. Siempre va con un texto que lo repite.
+- El riesgo confirmado lleva color; el potencial, gris. Esos tonos no se usan para nada más, y el morado queda para la marca y el foco.
+- Las entidades llevan iniciales, no su logotipo.
+- El menú en pantallas angostas es un `popover`, sin JavaScript.
+
+`public/compartir.png` es una captura de la portada. Si cambia la marca, hay que rehacerla.
 
 ## Guías
 

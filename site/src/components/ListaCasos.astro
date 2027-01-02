@@ -1,0 +1,27 @@
+---
+import type { Caso } from "../lib/registro.ts";
+import FilaCaso from "./FilaCaso.astro";
+interface Props {
+  filas: { caso: Caso; atributos?: Record<string, string | number | boolean>; rotulo?: string }[];
+  id?: string;
+  nivel?: "h2" | "h3";
+}
+const { filas, id, nivel = "h3" } = Astro.props;
+---
+<div class="casos">
+  <div class="cabecera" aria-hidden="true"><span>Fecha</span><span>Entidad</span><span>Qué se informó</span><span>Riesgo</span></div>
+  <ol id={id}>{filas.map(({ caso, atributos, rotulo }) => (
+    <li {...atributos}>{rotulo && <p>{rotulo}</p>}<FilaCaso caso={caso} nivel={nivel} /></li>
+  ))}</ol>
+</div>
+
+<style>
+  .casos { container-type: inline-size; --columnas: 6.25rem minmax(0, 15rem) minmax(0, 1fr) 8.5rem 1rem; }
+  .cabecera { display: none; }
+  li { border-bottom: 1px solid var(--linea); }
+  li:hover { background: var(--relieve); }
+  li > p { padding-top: var(--e3); font-size: var(--t-mini); color: var(--tenue); }
+  @container (min-width: 44rem) {
+    .cabecera { display: grid; grid-template-columns: var(--columnas); gap: var(--e3); padding-block: 0.875rem; font-size: var(--t-mini); color: var(--tenue); border-bottom: 1px solid var(--linea); }
+  }
+</style>

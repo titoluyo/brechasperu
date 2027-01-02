@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { diasEntre, fechaCorta, fechaLarga, numero } from "../src/lib/formato.ts";
-import { masGraves, declaracionEntidad, textoAclaracion, textoFalta, textoRiesgo, trazoCita, trazoDato, trazoEstado } from "../src/lib/textos.ts";
+import { iniciales, diasEntre, fechaCorta, fechaLarga, numero } from "../src/lib/formato.ts";
+import { masGraves, declaracionEntidad, textoAclaracion, textoFalta, textoRiesgo, textoRiesgoCorto, trazoCita, trazoDato, trazoEstado } from "../src/lib/textos.ts";
 import { esVisible } from "../src/lib/visibilidad.ts";
 
 test("solo lo publicado se ve, salvo que se pidan borradores; lo retirado nunca", () => {
@@ -77,4 +77,18 @@ test("un dato usa su mejor respaldo", () => {
 test("los datos más graves son todos los del nivel más alto", () => {
   const tipos = [{ riesgo: "alto" }, { riesgo: "bajo" }, { riesgo: "alto" }] as const;
   assert.equal(masGraves(tipos).length, 2);
+});
+
+test("la etiqueta corta del riesgo conserva lo potencial", () => {
+  assert.equal(textoRiesgoCorto({ confirmado: "alto", potencial: null }), "Alto");
+  assert.equal(textoRiesgoCorto({ confirmado: null, potencial: "muy_alto" }), "Potencial muy alto");
+  assert.equal(textoRiesgoCorto({ confirmado: "medio", potencial: "alto" }), "Medio, potencial alto");
+  assert.equal(textoRiesgoCorto({ confirmado: null, potencial: null }), "Sin evaluar");
+});
+
+test("las iniciales de una entidad omiten artículos y preposiciones", () => {
+  assert.equal(iniciales("Banco de la Nación"), "BN");
+  assert.equal(iniciales("Interbank"), "IN");
+  assert.equal(iniciales("Universidad Peruana de Ciencias Aplicadas (UPC)"), "UP");
+  assert.equal(iniciales("Órgano y Ética"), "ÓÉ");
 });

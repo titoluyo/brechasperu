@@ -1,17 +1,33 @@
 ---
 import type { Brecha } from "../generado/contrato.ts";
 import { termino } from "../lib/registro.ts";
-import { textoFalta } from "../lib/textos.ts";
-interface Props { verificacion: Brecha["verificacion"] }
-const { verificacion } = Astro.props;
-const falta = textoFalta(verificacion);
+import { textoFalta, trazoEstado } from "../lib/textos.ts";
+interface Props { verificacion: Brecha["verificacion"]; corto?: boolean }
+const { verificacion, corto = false } = Astro.props;
+const falta = !corto && textoFalta(verificacion);
+// A esta altura un borde discontinuo y uno punteado se confunden: aquí la línea se dibuja.
+const LINEA = {
+  firme: { d: "M3 0v18", raya: undefined },
+  discontinuo: { d: "M3 0v18", raya: "7.5 3" },
+  punteado: { d: "M3 1.5v15", raya: "0 5" },
+  doble: { d: "M1 0v18M5 0v18", raya: undefined },
+};
+const trazo = trazoEstado(verificacion.estado);
 ---
-<span class="chica verificacion">
-  <strong>{termino("verificacion", verificacion.estado).nombre}</strong>
-  {falta && <span class="tenue">{falta}</span>}
+<span class="verificacion">
+  <svg viewBox="0 0 6 18" width="6" height="18" class={trazo} aria-hidden="true"><path d={LINEA[trazo].d} stroke-dasharray={LINEA[trazo].raya} /></svg>
+  <span>
+    <span class:list={{ nombre: !corto }}>{termino("verificacion", verificacion.estado).nombre}</span>
+    {falta && <span class="tenue">{falta}</span>}
+  </span>
 </span>
 
 <style>
-  .verificacion > * { display: block; }
-  strong { font-weight: 650; }
+  .verificacion { display: flex; gap: var(--e2); font-size: var(--t-mini); line-height: 1.125rem; }
+  .verificacion span > span { display: block; }
+  .nombre { font-size: var(--t-chica); font-weight: 600; }
+  svg { flex: none; }
+  path { fill: none; stroke: currentColor; stroke-width: 3; }
+  .punteado path { stroke-linecap: round; }
+  .doble path { stroke-width: 2; }
 </style>

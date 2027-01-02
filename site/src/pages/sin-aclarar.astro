@@ -1,5 +1,6 @@
 ---
-import FilaCaso from "../components/FilaCaso.astro";
+import ListaCasos from "../components/ListaCasos.astro";
+import Pestanas from "../components/Pestanas.astro";
 import Base from "../layouts/Base.astro";
 import { sinAclarar } from "../lib/registro.ts";
 ---
@@ -10,12 +11,15 @@ import { sinAclarar } from "../lib/registro.ts";
     <p>Los difundimos porque son de interés público, y los volvemos a revisar cada 30 días. Si representas a una de estas entidades, <a href="/rectificacion/">envía tu respuesta</a> y la publicaremos en la ficha.</p>
   </div>
   {sinAclarar.length === 0 ? <p>No hay casos sin aclarar publicados.</p> : (
-    <ol>{sinAclarar.map((caso) => <li><FilaCaso caso={caso} nivel="h2" /></li>)}</ol>
+    <>
+      <div class="pestanas"><Pestanas actual="/sin-aclarar/" /></div>
+      <ListaCasos nivel="h2" filas={sinAclarar.map((caso) => ({ caso }))} />
+    </>
   )}
 </Base>
 
 <style>
-  h1 { font-size: var(--t-portada); font-weight: 800; letter-spacing: -0.035em; margin-block: var(--e4); }
   .intro { display: grid; gap: var(--e3); margin-bottom: var(--e5); }
-  ol { display: grid; gap: var(--e2); }
+  .intro p { font-family: var(--serif); font-size: var(--t-lectura); line-height: 1.6; color: var(--texto); }
+  .pestanas { border-bottom: 1px solid var(--linea); }
 </style>

@@ -13,12 +13,12 @@ const Lista = numerados ? "ol" : "ul";
 ))}</Lista>
 
 <style>
-  .pasos { display: grid; max-width: 48rem; margin-top: var(--e3); }
-  li { padding-block: var(--e3); border-top: 1px solid var(--linea); }
-  h3 { font-size: var(--t-media); }
-  p { margin-top: var(--e1); }
+  .pasos { display: grid; gap: var(--e4); margin-top: var(--e3); }
+  h3 { font-family: var(--serif); font-size: 1.1875rem; line-height: 1.35; }
+  p:not(.chica) { margin-top: var(--e1); font-family: var(--serif); font-size: var(--t-lectura); line-height: 1.6; letter-spacing: 0; color: var(--texto); }
+  .chica { margin-top: var(--e2); }
   .numerados { counter-reset: paso; }
-  .numerados li { counter-increment: paso; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); }
+  .numerados li { counter-increment: paso; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); }
   .numerados li > * { grid-column: 2; }
-  .numerados li::before { content: counter(paso); grid-column: 1; grid-row: 1; font-size: var(--t-media); font-weight: 750; line-height: 1.12; color: var(--morado); }
+  .numerados li::before { content: counter(paso) "."; grid-column: 1; grid-row: 1; font-family: var(--serif); font-size: 1.1875rem; font-weight: 600; line-height: 1.35; color: var(--morado); }
 </style>

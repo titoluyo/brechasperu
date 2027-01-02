@@ -3,7 +3,7 @@ import { fechaLarga } from "./formato.ts";
 
 export type Nivel = "bajo" | "medio" | "alto" | "muy_alto";
 export const NIVELES: readonly Nivel[] = ["bajo", "medio", "alto", "muy_alto"];
-const NOMBRE_NIVEL: Record<Nivel, string> = { bajo: "bajo", medio: "medio", alto: "alto", muy_alto: "muy alto" };
+export const NOMBRE_NIVEL: Record<Nivel, string> = { bajo: "bajo", medio: "medio", alto: "alto", muy_alto: "muy alto" };
 
 export interface Riesgo { confirmado: Nivel | null; potencial: Nivel | null }
 
@@ -13,6 +13,10 @@ export function textoRiesgo({ confirmado, potencial }: Riesgo): string {
   if (potencial) return `Riesgo potencial ${NOMBRE_NIVEL[potencial]}`;
   return "Riesgo sin evaluar";
 }
+
+/** Para la columna que ya se titula «Riesgo». Lo potencial se sigue diciendo. */
+export const textoRiesgoCorto = (riesgo: Riesgo): string =>
+  textoRiesgo(riesgo).replace(/^Riesgo /, "").replace(/^./, (l) => l.toUpperCase());
 
 /** Quién falta que confirme y a qué fecha (sección 11.3 del plan). */
 export function textoFalta({ falta_confirmar, fecha }: Brecha["verificacion"]): string | null {

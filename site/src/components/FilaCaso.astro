@@ -1,36 +1,54 @@
 ---
 import { fechaCorta, fechaLarga } from "../lib/formato.ts";
-import type { Caso } from "../lib/registro.ts";
-import { trazoEstado } from "../lib/textos.ts";
+import { termino, type Caso } from "../lib/registro.ts";
+import { NIVELES } from "../lib/textos.ts";
+import Avatar from "./Avatar.astro";
+import Icono from "./Icono.astro";
 import Riesgo from "./Riesgo.astro";
 import Verificacion from "./Verificacion.astro";
 interface Props { caso: Caso; nivel?: "h2" | "h3" }
 const { ficha, entidad, puntajes } = Astro.props.caso;
 const Titulo = Astro.props.nivel ?? "h3";
 const { publicacion } = ficha.fechas;
+// Primero los datos más delicados; el resto se cuenta.
+const MAXIMO = 4;
+const datos = ficha.datos_expuestos.map((d) => termino("tipo_dato", d.tipo))
+  .sort((a, b) => NIVELES.indexOf(b.riesgo ?? "bajo") - NIVELES.indexOf(a.riesgo ?? "bajo"));
 ---
-<article class:list={["trazo", `trazo-${trazoEstado(ficha.verificacion.estado)}`]}>
-  <time class="chica tenue" datetime={publicacion} title={fechaLarga(publicacion)}>{fechaCorta(publicacion)}</time>
-  <div class="que">
+<article>
+  <time class="fecha tenue" datetime={publicacion} title={fechaLarga(publicacion)}>{fechaCorta(publicacion)}</time>
+  <p class="entidad"><Avatar nombre={entidad.nombre} /><span>{entidad.nombre}</span></p>
+  <div class="caso">
     <Titulo class="titulo"><a href={`/brecha/${ficha.id}/`}>{ficha.titulo}</a></Titulo>
-    <p class="chica tenue">{entidad.nombre}</p>
+    <Verificacion verificacion={ficha.verificacion} corto />
+    {datos.length > 0 && (
+      <ul aria-label="Datos que se mencionan">
+        {datos.slice(0, MAXIMO).map((d) => <li>{d.nombre}</li>)}
+        {datos.length > MAXIMO && <li>y {datos.length - MAXIMO} más</li>}
+      </ul>
+    )}
   </div>
-  <div class="ejes">
-    <Verificacion verificacion={ficha.verificacion} />
-    <Riesgo riesgo={puntajes.riesgo} />
-  </div>
+  <div class="riesgo"><Riesgo riesgo={puntajes.riesgo} corto /></div>
+  <span class="ir"><Icono nombre="ir" lado={16} /></span>
 </article>
 
 <style>
-  article { display: grid; gap: var(--e1) var(--e4); background: var(--superficie); padding: var(--e3); }
-  .titulo { font-size: var(--t-base); font-weight: 650; line-height: 1.3; letter-spacing: 0; text-wrap: pretty; }
-  .titulo a { color: inherit; text-decoration-color: var(--linea); }
-  .titulo a:hover { text-decoration-color: currentColor; }
-  .que p { margin-top: var(--e1); }
-  .ejes { display: grid; gap: var(--e2); align-content: start; margin-top: var(--e2); }
-  @media (min-width: 48rem) {
-    article { grid-template-columns: 5.5rem minmax(0, 1fr) 17rem; }
-    time { padding-top: 0.15rem; }
-    .ejes { margin-top: 0; }
+  article { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e2) var(--e3); padding-block: var(--e3); }
+  .fecha { font-size: var(--t-mini); line-height: 1.75rem; }
+  .entidad { display: flex; gap: 0.75rem; align-items: center; font-weight: 600; line-height: 1.3; grid-row: 1; grid-column: 1; }
+  .caso { display: grid; gap: 0.375rem; justify-items: start; grid-column: 1 / -1; }
+  .titulo { font-family: var(--letra); font-size: var(--t-base); font-weight: 400; line-height: 1.4; letter-spacing: inherit; text-wrap: pretty; color: var(--texto); }
+  .titulo a { text-decoration: none; }
+  /* Toda la fila lleva a la ficha. */
+  .titulo a::after { content: ""; position: absolute; inset: 0; }
+  article:hover .titulo a { text-decoration: underline; }
+  ul { display: flex; flex-wrap: wrap; gap: var(--e1); }
+  li { padding: 0.0625rem 0.4375rem; font-size: 0.75rem; line-height: 1.5; color: var(--tenue); border: 1px solid var(--linea); border-radius: 1rem; }
+  .riesgo { grid-column: 1; }
+  .ir { color: var(--tenue); align-self: center; justify-self: end; }
+  @container (min-width: 44rem) {
+    article { grid-template-columns: var(--columnas); align-items: center; }
+    .fecha, .entidad, .caso, .riesgo { grid-column: auto; grid-row: 1; }
+    .fecha { grid-column: 1; line-height: 1.4; }
   }
 </style>

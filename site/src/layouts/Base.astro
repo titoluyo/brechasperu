@@ -1,10 +1,13 @@
 ---
 import "../estilos/base.css";
+import Icono from "../components/Icono.astro";
+import Marca from "../components/Marca.astro";
+import Navegacion from "../components/Navegacion.astro";
 import { absoluta, config } from "../config.ts";
 import { conBorradores } from "../lib/registro.ts";
 import { jsonSeguro } from "../lib/xml.ts";
-interface Props { titulo?: string; descripcion: string; datos?: Record<string, unknown>; error?: boolean }
-const { titulo, descripcion, datos, error } = Astro.props;
+interface Props { titulo?: string; descripcion: string; datos?: Record<string, unknown>; error?: boolean; angosto?: boolean }
+const { titulo, descripcion, datos, error, angosto } = Astro.props;
 const completo = titulo ? `${titulo} · brechasperu` : "brechasperu: registro de brechas de datos en Perú";
 const direccion = absoluta(Astro.url.pathname);
 const indexable = config.lanzado && !conBorradores && !error;
@@ -30,67 +33,81 @@ const indexable = config.lanzado && !conBorradores && !error;
         <meta property="og:image" content={absoluta("/compartir.png")} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="brechasperu: filtraciones de datos reportadas en Perú y quién lo dice" />
+        <meta property="og:image:alt" content="brechasperu: registro público de filtraciones de datos personales reportadas en Perú, y quién lo dice" />
         <meta name="twitter:card" content="summary_large_image" />
       </>
     )}
     <link rel="alternate" type="application/rss+xml" title="brechasperu" href="/rss.xml" />
     {datos && <script is:inline type="application/ld+json" set:html={jsonSeguro({ "@context": "https://schema.org", ...datos })} />}
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f3f7" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17111c" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0e0d" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
     <a class="saltar" href="#contenido">Ir al contenido</a>
-    {conBorradores && (
-      <p class="previa">
-        <span class="contenedor">Vista previa interna. Incluye fichas en borrador que nadie ha revisado todavía.</span>
-      </p>
-    )}
-    <header class="contenedor cabecera">
-      <a class="marca" href="/">
-        <svg viewBox="0 0 20 24" width="20" height="24" aria-hidden="true">
-          <path d="M3 0v24" /><path d="M10 0v24" stroke-dasharray="6 3" /><path d="M17 1.5v24" stroke-dasharray="3 3" />
-        </svg>
-        brechasperu
-      </a>
-      <nav aria-label="Principal">
-        <a href="/brechas/">Todos los casos</a>
-        <a href="/sin-aclarar/">Sin aclarar</a>
-        <a href="/mis-entidades/">Mis entidades</a>
-        <a href="/guias/">Qué hacer</a>
-        <a href="/criterios/">Criterios</a>
-        {conBorradores && <a href="/sistema/">Sistema de diseño</a>}
+    {conBorradores && <p class="previa">Vista previa interna. Incluye fichas en borrador que nadie ha revisado todavía.</p>}
+    <header>
+      <a class="marca" href="/"><Marca />brechasperu</a>
+      {/* En pantallas angostas el menú es un «popover»: se abre y se cierra sin JavaScript. */}
+      <button type="button" class="abrir" popovertarget="menu" aria-label="Abrir el menú"><Icono nombre="menu" lado={22} /></button>
+      <nav id="menu" popover aria-label="Principal">
+        <button type="button" class="cerrar" popovertarget="menu" popovertargetaction="hide" aria-label="Cerrar el menú"><Icono nombre="cerrar" lado={22} /></button>
+        <Navegacion iconos />
+        <p class="sin-rastreo">Sin cookies ni rastreo.</p>
       </nav>
     </header>
-    <main id="contenido" class="contenedor"><slot /></main>
-    <footer class="contenedor pie chica tenue">
-      <div>
-        <p>No publicamos ni enlazamos datos filtrados, y no nombramos a personas afectadas.</p>
-        <p>{config.responsable ? `Dirige: ${config.responsable.nombre}. ${config.responsable.direccion}` : "Responsable y dirección: por definir antes del lanzamiento."}</p>
+    <main id="contenido" class:list={["contenedor", { angosto }]}><slot /></main>
+    <footer>
+      <div class="contenedor">
+        <div class="arriba">
+          <div class="quien">
+            <a class="marca" href="/"><Marca />brechasperu</a>
+            <p>Registro público de filtraciones de datos personales reportadas en Perú</p>
+          </div>
+          <nav aria-label="Pie de página"><Navegacion /></nav>
+        </div>
+        <div class="abajo">
+          <p>No publicamos ni enlazamos datos filtrados, y no nombramos a personas afectadas.</p>
+          <p>{config.responsable ? `Dirige: ${config.responsable.nombre}. ${config.responsable.direccion}` : "Responsable y dirección: por definir antes del lanzamiento."}</p>
+          <p>Diseño basado en <a href="https://brechas.es" rel="noopener">brechas.es</a>, de midudev, y en su edición argentina, <a href="https://brechasar.com" rel="noopener">brechasar.com</a>. Son proyectos independientes de este.</p>
+        </div>
       </div>
-      <nav aria-label="Sobre el registro">
-        <a href="/rectificacion/">Pedir una corrección</a>
-        <a href="/correcciones/">Correcciones</a>
-        <a href="/puntajes/">Puntajes</a>
-        <a href="/legal/">Aviso legal y privacidad</a>
-        <a href="/rss.xml">RSS</a>
-        <a href="https://github.com/titoluyo/brechasperu">GitHub</a>
-      </nav>
     </footer>
   </body>
 </html>
 
 <style>
-  .saltar { position: absolute; inset-inline-start: 1rem; top: -4rem; padding: var(--e2) var(--e3); background: var(--superficie); z-index: 1; }
+  .saltar { position: absolute; inset-inline-start: 1rem; top: -4rem; padding: var(--e2) var(--e3); background: var(--superficie); z-index: 2; }
   .saltar:focus { top: 1rem; }
-  .previa { max-width: none; background: var(--morado); color: var(--fondo); font-size: var(--t-chica); font-weight: 600; padding-block: var(--e2); }
-  .previa span { display: block; }
-  .cabecera { display: flex; flex-wrap: wrap; gap: var(--e2) var(--e4); align-items: center; justify-content: space-between; padding-block: var(--e4); }
-  nav { display: flex; flex-wrap: wrap; gap: var(--e2) var(--e4); }
-  .marca { display: inline-flex; gap: var(--e2); align-items: center; color: var(--tinta); font-size: var(--t-media); font-weight: 750; letter-spacing: -0.02em; text-decoration: none; }
-  .marca path { stroke: var(--morado); stroke-width: 4; fill: none; }
-  .pie { display: flex; flex-wrap: wrap; gap: var(--e2) var(--e5); justify-content: space-between; margin-top: var(--e6); padding-block: var(--e4) var(--e5); border-top: 1px solid var(--linea); }
-  .pie p + p { margin-top: var(--e2); }
-  .pie nav { align-content: start; max-width: 26rem; }
+  .previa { max-width: none; padding: var(--e2) 1.25rem; background: var(--morado); color: var(--fondo); font-size: var(--t-chica); font-weight: 600; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1.25rem; }
+  .marca { display: inline-flex; gap: var(--e2); align-items: center; font-family: var(--serif); font-size: var(--t-media); font-weight: 500; letter-spacing: -0.04em; text-decoration: none; }
+  .abrir, .cerrar { display: grid; place-items: center; width: 2.75rem; padding: 0; border: 0; margin-inline-end: -0.75rem; }
+  #menu { font-size: var(--t-base); }
+  #menu :global(div) { margin-bottom: 1.25rem; }
+  #menu:popover-open { position: fixed; inset: 0 0 0 auto; width: min(18rem, 85vw); height: 100dvh; max-height: none; padding: 0.75rem 1.25rem 1.25rem; overflow-y: auto; color: inherit; background: var(--fondo); border: 0; }
+  #menu:popover-open :global(a) { min-height: 2.75rem; }
+  #menu::backdrop { background: rgb(0 0 0 / 0.4); }
+  .cerrar { margin-inline-start: auto; }
+  .sin-rastreo { font-size: var(--t-mini); color: var(--tenue); }
+  main { padding-block: var(--e3) var(--e6); }
+
+  footer { padding-block: var(--e5); font-size: var(--t-chica); color: var(--tenue); background: var(--relieve); }
+  .arriba { display: flex; flex-wrap: wrap; gap: var(--e5); justify-content: space-between; }
+  .quien { max-width: 17rem; }
+  .quien .marca { color: var(--tinta); }
+  .quien p { margin-top: var(--e3); font-family: var(--serif); font-size: 1.0625rem; line-height: 1.5; }
+  footer nav { display: flex; flex-wrap: wrap; gap: var(--e4) var(--e5); }
+  footer nav :global(p) { margin-bottom: var(--e1); font-weight: 600; color: var(--tinta); }
+  .abajo { display: grid; gap: var(--e1); margin-top: var(--e5); padding-top: var(--e4); font-size: var(--t-mini); border-top: 1px solid var(--linea); }
+  .abajo p { max-width: none; }
+
+  @media (min-width: 64rem) {
+    body { padding-inline-start: var(--barra); }
+    header { position: fixed; inset: 0 auto 0 0; z-index: 1; width: var(--barra); display: block; padding: 1.5rem 1.25rem; overflow-y: auto; background: var(--fondo); border-inline-end: 1px solid var(--linea); }
+    .abrir, .cerrar { display: none; }
+    #menu { display: block; position: static; width: auto; margin: 1.75rem 0 0; padding: 0; overflow: visible; color: inherit; background: none; border: 0; }
+    main { padding-block: var(--e4) 6rem; }
+  }
+  @media print { header, footer { display: none; } }
 </style>
