@@ -195,6 +195,48 @@ class Paginas:
         return t[:MAX_TEXTO]
 
 
+# --- alertas del CNSD ----------------------------------------------------------
+# Reúnen muchos temas, casi todos de productos o de otros países. Si el modelo no saca un caso, el código busca
+# por su cuenta si nombran a Perú, para que un caso perdido llegue a una persona.
+
+NOMBRA, NO_NOMBRA = "nombra a ", "no nombra a Perú ni a una entidad peruana"
+# Quien firma la alerta y el pie de página no cuentan como mención.
+FIRMAS = re.compile(r"Componente que reporta[^a-záéíóúñ]*|Fuentes? de [Ii]nformaci[óo]n[^\n]*|www\.gob\.pe/cnsd|\S+@cnsd\.gob\.pe")
+DE_PERU = re.compile(r"\bper[úu]\b|\bperuan[oa]s?\b|\.pe\b|\bmunicipalidad\b|\bgobierno regional\b", re.I)
+
+
+def menciones(texto: str, entidades: list[dict]) -> list[str]:
+    """Entidades del registro que nombra la alerta. Si no hay ninguna pero habla de Perú, «Perú»."""
+    inicio = texto.find("Componente que reporta")
+    cuerpo = " ".join(FIRMAS.sub(" ", texto[max(inicio, 0):]).split())
+    # Con mayúsculas tal cual: «Claro» es una empresa y «claro» no.
+    halladas = [e["nombre"] for e in entidades
+                if any(re.search(rf"(?<!\w){re.escape(n)}(?!\w)", cuerpo) for n in (e["nombre"], *(e.get("alias") or [])))]
+    return halladas or (["Perú"] if DE_PERU.search(cuerpo) else [])
+
+
+def detalle_alerta(texto: str) -> str:
+    entidades = [yaml.load(p.read_text("utf-8"), Loader=rc.Cargador) for p in sorted((rc.RAIZ / "data" / "entidades").glob("*.yaml"))]
+    halladas = menciones(texto, entidades)
+    return NOMBRA + ", ".join(halladas) if halladas else NO_NOMBRA
+
+
+def repasar(con: sqlite3.Connection, fuente: dict | None, paginas, maximo: int = 20) -> None:
+    """Busca menciones en las alertas que el modelo leyó antes de que existiera esta búsqueda. No usa el modelo."""
+    if not fuente:
+        return
+    filas = con.execute(
+        "SELECT n.id, n.url FROM notas n JOIN extracciones e ON e.nota = n.id WHERE n.fuente = 'cnsd' AND e.estado = 'sin_caso'"
+        " AND e.detalle <> ? AND e.detalle NOT LIKE ? ORDER BY n.id DESC LIMIT ?", (NO_NOMBRA, NOMBRA + "%", maximo)).fetchall()
+    for nota, url in filas:
+        try:
+            detalle = detalle_alerta(paginas.texto(url, fuente))
+        except SinTexto:
+            continue  # se intenta en la corrida siguiente
+        with con:
+            con.execute("UPDATE extracciones SET detalle = ? WHERE nota = ?", (detalle, nota))
+
+
 # --- modelo --------------------------------------------------------------------
 
 
@@ -440,7 +482,10 @@ def correr(con: sqlite3.Connection, fuentes: dict[str, dict], cliente, paginas, 
         fecha = datetime.fromisoformat(n["fecha"] or n["vista"]).astimezone(cf.LIMA).date().isoformat()
         nota = {"fuente": n["fuente"], "medio": fuente["nombre"], "url": n["url"], "titulo": n["titulo"], "fecha": fecha}
         try:
-            r = extraer(nota, paginas.texto(n["url"], fuente), cliente, comprobador)
+            texto = paginas.texto(n["url"], fuente)
+            r = extraer(nota, texto, cliente, comprobador)
+            if n["fuente"] == "cnsd" and r["estado"] == "sin_caso":
+                r["detalle"] = detalle_alerta(texto)
         except SinTexto as e:
             r = {"estado": "pendiente", "casos": [], "detalle": str(e)}
         except anthropic.APIError as e:
@@ -458,6 +503,7 @@ def correr(con: sqlite3.Connection, fuentes: dict[str, dict], cliente, paginas, 
         # El registro es público: dice qué nota se leyó, no qué se sacó de ella.
         print(f"{r['estado']:9} {n['fuente']:16} {len(r['casos'])} casos, {quitado} datos quitados"
               + (f"; {r['detalle']}" if r["estado"] in ("pendiente", "fallida") else "") + f"  {n['url']}")
+    repasar(con, fuentes.get("cnsd"), paginas)
     total = con.execute("SELECT estado, count(*) FROM extracciones GROUP BY 1 ORDER BY 1").fetchall()
     print("Extracciones: " + (", ".join(f"{k} {e}" for e, k in total) or "ninguna"))
     return 0

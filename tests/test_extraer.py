@@ -390,3 +390,49 @@ def test_la_evaluacion_mide_y_respeta_el_tope(monkeypatch, capsys, tope, salida,
     monkeypatch.setattr(sys, "argv", ["x", "--maximo", "4", "--tope", tope])
     assert ee.main() == salida and len(modelo.pedidos) == medidas
     assert ("NO cumple" in capsys.readouterr().out) == (salida == 1)
+
+
+# --- alertas del CNSD ----------------------------------------------------------
+
+ENTIDADES = [{"nombre": "Claro Perú", "alias": ["Claro"]}, {"nombre": "Policía Nacional del Perú", "alias": ["PNP"]}, {"nombre": "Interbank"}]
+ALERTA = """La presente alerta es de la Policía Nacional del Perú, en el marco de la Seguridad Digital del Estado Peruano.
+Componente que reporta DIRECCIÓN DE INTELIGENCIA DE LA POLICÍA NACIONAL DEL PERÚ
+Nombre de la alerta {}
+Fuentes de información PNP, Osint
+www.gob.pe/cnsd alertas@cnsd.gob.pe
+"""
+
+
+@pytest.mark.parametrize("tema, esperado", [
+    ("Vulnerabilidad en un router. Queda claro el riesgo.", []),
+    ("Detección de un sitio falso del banco\nInterbank", ["Interbank"]),
+    ("Filtran datos de clientes de Claro", ["Claro Perú"]),
+    ("Filtran datos de una clínica peruana", ["Perú"]),
+    ("Atacan el portal hxxps://www.tienda.com.pe/inicio", ["Perú"]),
+    ("Venden datos de la Municipalidad de Huaraz", ["Perú"])])
+def test_menciones_de_una_alerta(tema, esperado):
+    assert ex.menciones(ALERTA.format(tema), ENTIDADES) == esperado
+
+
+def _detalles(con):
+    return [x[0] for x in con.execute("SELECT detalle FROM extracciones ORDER BY nota")]
+
+
+def test_la_alerta_guarda_lo_que_nombra_y_no_el_texto(con):
+    fuentes = {**FUENTES, "cnsd": {**FUENTES["gestion"], "slug": "cnsd"}}
+    poner(con, fuente="cnsd")
+    ex.correr(con, fuentes, Modelo(), Paginas(ALERTA.format("Sitio falso de Interbank") + "x " * 300))
+    assert _detalles(con) == ["nombra a Interbank"]
+
+
+def test_las_alertas_ya_leidas_se_repasan_una_vez_y_sin_el_modelo(con):
+    fuentes = {**FUENTES, "cnsd": {**FUENTES["gestion"], "slug": "cnsd"}}
+    poner(con, fuente="cnsd")
+    con.execute("INSERT INTO extracciones VALUES (1, 'sin_caso', NULL, 'antes', 1, 'x', '2026-12-10')")
+    m, p = Modelo(), Paginas(ex.SinTexto("caída"))
+    ex.correr(con, fuentes, m, p)
+    assert _detalles(con) == ["antes"]
+    p.contenido = ALERTA.format("Fallas en un router")
+    ex.correr(con, fuentes, m, p)
+    ex.correr(con, fuentes, m, p)
+    assert _detalles(con) == [ex.NO_NOMBRA] and len(p.pedidas) == 2 and not m.pedidos

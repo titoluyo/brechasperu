@@ -11,7 +11,8 @@ python monitor/extraer.py              # necesita ANTHROPIC_API_KEY; sin ella, l
 - Las que el filtro dejó en `si` o en `duda`. Primero las `si`.
 - Nunca las de fuentes que rechazan la IA ni las de atacantes. Si el `robots.txt` del sitio cambió y ahora rechaza la IA o no permite la página, tampoco.
 - Una nota repetida no se abre, salvo que la original sea de una fuente que rechaza la IA.
-- Las alertas del CNSD solo enlazan un PDF: se lee el PDF.
+- Las alertas del CNSD solo enlazan un PDF: se lee el PDF. Cada una reúne varios temas y puede dar un caso por entidad.
+- Si el modelo no saca ningún caso de una alerta, el código busca si nombra a Perú o a una entidad del registro y lo anota para la [bandeja](bandeja.md). No cubre una entidad peruana que no esté en el registro y se nombre sin decir que es de Perú. De 32 alertas de abril a diciembre de 2026, solo una nombraba a Perú, en un comentario general.
 
 Abre una página a la vez por sitio, con la misma pausa que el recolector.
 

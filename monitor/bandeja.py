@@ -17,6 +17,7 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import extraer as ex
 import proponer as pr
 import recolectar as rc
 
@@ -27,30 +28,37 @@ OPCIONES = {"caso": "Es un caso", "sin_datos": "No se expusieron datos", "fuera"
             "general": "Noticia general o recomendaciones de ciberseguridad", "ruido": "No trata de una brecha"}
 DIAS = 30  # las que nadie decide salen de la lista; siguen en la base
 MAXIMO = 40  # notas a la vista; las demás entran cuando se decidan estas
+MAXIMO_DECIDIDAS = 20  # las últimas, por si hay que cambiar alguna
 LARGO = 60_000  # un issue admite 65 536 caracteres
 
 # En orden de lectura: (clave, título, explicación).
 GRUPOS = (
     ("sin_leer", "Nadie las ha leído", "El medio no permite usar IA con sus notas, o la página no abrió."),
     ("a_medias", "El monitor no pudo terminarlas", "Parecen un caso, pero no se sabe de qué entidad o la ficha quedó incompleta."),
-    ("sin_caso", "El modelo las leyó y no encontró un caso", "Por el título podían serlo. Suelen ser alertas técnicas."))
+    ("mencion", "Alertas del CNSD que nombran a Perú", "El modelo las leyó y no encontró un caso. Conviene confirmarlo, porque cada alerta reúne muchos temas."),
+    ("sin_caso", "El modelo las leyó y no encontró un caso", "Por el título podían serlo."))
+ALERTAS = "alertas"  # las del CNSD que no nombran a Perú: van en una línea, sin casillas
 
 
 def dudosas(con: sqlite3.Connection, ahora: datetime) -> list[dict]:
     """Las notas que el monitor no supo resolver, sin las de atacantes, que no se enlazan."""
     filas = con.execute(
-        "SELECT n.clave, n.fuente, n.url, n.titulo, coalesce(n.fecha, n.vista), f.resultado, f.motivo, e.estado,"
+        "SELECT n.clave, n.fuente, n.url, n.titulo, coalesce(n.fecha, n.vista), f.resultado, f.motivo, e.estado, coalesce(e.detalle, ''),"
         " EXISTS (SELECT 1 FROM casos c WHERE c.nota = n.id AND c.decision = 'revisar' AND c.entidad IS NULL AND c.propuesta IS NULL)"
         " FROM notas n JOIN filtros f ON f.nota = n.id LEFT JOIN extracciones e ON e.nota = n.id"
         " WHERE f.resultado IN ('si', 'duda', 'persona') AND n.url IS NOT NULL AND n.vista >= ?"
         " AND (n.repite_a IS NULL OR f.resultado <> 'persona') ORDER BY coalesce(n.fecha, n.vista) DESC, n.id DESC",
         (rc.en_utc(ahora - timedelta(days=DIAS)),)).fetchall()
     notas = []
-    for clave, fuente, url, titulo, fecha, resultado, motivo, estado, sin_entidad in filas:
+    for clave, fuente, url, titulo, fecha, resultado, motivo, estado, detalle, sin_entidad in filas:
         if resultado == "persona" or estado == "fallida":
             grupo = "sin_leer"
         elif estado == "revisar" or sin_entidad:
             grupo = "a_medias"
+        elif estado == "sin_caso" and detalle == ex.NO_NOMBRA:
+            grupo = ALERTAS
+        elif estado == "sin_caso" and detalle.startswith(ex.NOMBRA):
+            grupo, motivo = "mencion", detalle[0].upper() + detalle[1:]
         elif estado == "sin_caso":
             grupo = "sin_caso"
         else:  # ya es una propuesta, o todavía le toca al extractor
@@ -73,17 +81,17 @@ def enlace(n: dict) -> str:
 
 
 def item(n: dict, nombres: dict[str, str]) -> str:
-    casillas = "\n".join(f"- [ ] {texto} <!-- {op} -->" for op, texto in OPCIONES.items())
+    casillas = "\n".join(f"- [{'x' if op == n.get('decision') else ' '}] {texto} <!-- {op} -->" for op, texto in OPCIONES.items())
     return (f"<!-- nota {comentario([n['clave']])} -->\n**{enlace(n)}**\n"
-            f"{pr.limpio(nombres.get(n['fuente'], n['fuente']))}, {n['fecha']}. {pr.limpio(n['motivo'])}\n{casillas}\n")
+            f"{pr.limpio(nombres.get(n['fuente'], n['fuente']))}, {'decidida el ' if 'decision' in n else ''}{n['fecha']}. {pr.limpio(n['motivo'])}\n{casillas}\n")
 
 
-def redactar(notas: list[dict], casos: list[dict], nombres: dict[str, str], maximo: int = MAXIMO) -> str:
-    texto = _redactar(notas, casos, nombres, maximo)
-    return texto if len(texto) <= LARGO or maximo <= 5 else redactar(notas, casos, nombres, maximo - 5)
+def redactar(notas: list[dict], casos: list[dict], nombres: dict[str, str], decididas: list[dict] = (), maximo: int = MAXIMO) -> str:
+    texto = _redactar(notas, casos, nombres, decididas, maximo)
+    return texto if len(texto) <= LARGO or maximo <= 5 else redactar(notas, casos, nombres, decididas, maximo - 5)
 
 
-def _redactar(notas: list[dict], casos: list[dict], nombres: dict[str, str], maximo: int) -> str:
+def _redactar(notas: list[dict], casos: list[dict], nombres: dict[str, str], decididas: list[dict], maximo: int) -> str:
     partes = [MARCA, "Notas que el monitor no supo resolver. Marca **una** casilla en cada una; la corrida siguiente guarda tu decisión y la saca de la lista.", "",
               f"Son noticias ya publicadas que nadie ha revisado: estar aquí no significa que haya ocurrido una brecha. Las que nadie decide salen a los {DIAS} días.", ""]
     visibles = notas[:0]
@@ -101,9 +109,15 @@ def _redactar(notas: list[dict], casos: list[dict], nombres: dict[str, str], max
             partes += [f"### {titulo} ({cuenta})", "", explicacion, "", cuerpo]
     if not visibles:
         partes += ["**No hay notas por revisar.**", ""]
+    if alertas := [n for n in notas if n["grupo"] == ALERTAS]:
+        partes += [f"<details><summary>Alertas del CNSD leídas que no nombran a Perú ni a una entidad peruana: {len(alertas)}</summary>", "",
+                   *(f"- {enlace(n)}" for n in alertas), "", "</details>", ""]
     if casos:
         partes += ["### Casos por convertir en ficha", "", "Los marcaste como caso. Salen de aquí cuando una ficha cita la nota.", "",
                    *(f"- {enlace(c)}" for c in casos), ""]
+    if decididas:
+        partes += [f"<details><summary>Decididas hace poco ({len(decididas)})</summary>", "", "Para cambiar una decisión, marca la casilla correcta.", "",
+                   "\n".join(item(d, nombres) for d in decididas), "</details>", ""]
     return "\n".join(partes).strip() + "\n"
 
 
@@ -145,22 +159,25 @@ def correr(con: sqlite3.Connection, github, nombres: dict[str, str], ahora: date
         return 0
     notas = dudosas(con, ahora)
     if not issue:
-        if notas:
+        if any(n["grupo"] != ALERTAS for n in notas):
             print("Bandeja abierta: " + github.pedir("POST", "issues", {"title": TITULO, "body": redactar(notas, [], nombres)})["html_url"])
         return 0
     decididas = previas(github.todo(f"issues/{issue['number']}/comments"))
     por_clave = {n["clave"]: n for n in notas}
     nuevas, dobles = [], 0
     for clave, ops in leer_casillas(issue["body"]).items():
-        if clave in decididas:
+        previa = decididas.get(clave)
+        if previa:  # la casilla de antes sigue marcada: cuenta la otra
+            ops = [op for op in ops if op != previa["decision"]]
+        if not ops:
             continue
-        if len(ops) > 1:  # se contradice: se queda en la lista
+        if len(ops) > 1:  # se contradice: no cambia nada
             dobles += 1
             continue
         # Si se perdió la caché, la nota ya no está en la base, pero la decisión vale.
-        n = por_clave.get(clave) or {"fuente": "", "url": f"https://{clave}", "titulo": clave, "motivo": "", "grupo": ""}
+        n = previa or por_clave.get(clave) or {"fuente": "", "url": f"https://{clave}", "titulo": clave, "motivo": "", "grupo": ""}
         nuevas.append({"clave": clave, "decision": ops[0], "fecha": ahora.astimezone(rc.cf.LIMA).date().isoformat(),
-                       **{k: n[k] for k in ("fuente", "url", "titulo", "motivo", "grupo")}})
+                       **{k: n[k] for k in ("fuente", "url", "titulo", "motivo", "grupo")}, **({"antes": previa["decision"]} if previa else {})})
     if nuevas:
         # Primero se guarda y después se borra de la lista: si algo falla en medio, no se pierde.
         # En partes, porque un comentario también tiene un largo máximo.
@@ -172,7 +189,9 @@ def correr(con: sqlite3.Connection, github, nombres: dict[str, str], ahora: date
         decididas |= {d["clave"]: d for d in nuevas}
     ya = citadas()
     casos = [d for d in decididas.values() if d["decision"] == "caso" and d["clave"] not in ya]
-    cuerpo = redactar([n for n in notas if n["clave"] not in decididas and n["clave"] not in ya], casos, nombres)
+    desde = (ahora - timedelta(days=DIAS)).astimezone(rc.cf.LIMA).date().isoformat()
+    recientes = sorted((d for d in decididas.values() if d["fecha"] >= desde and d["clave"] not in ya), key=lambda d: (d["fecha"], d["clave"]), reverse=True)
+    cuerpo = redactar([n for n in notas if n["clave"] not in decididas and n["clave"] not in ya], casos, nombres, recientes[:MAXIMO_DECIDIDAS])
     if dobles:
         cuerpo = cuerpo.replace("\n\n", f"\n\n**En {dobles} había más de una casilla marcada. Márcalas de nuevo.**\n\n", 1)
     if cuerpo.strip() != issue["body"].replace("\r\n", "\n").strip():

@@ -70,6 +70,11 @@ def correr(con, gh):
     return ba.correr(con, gh, NOMBRES, AHORA)
 
 
+def por_revisar(gh):
+    """El issue sin la parte plegada de lo ya decidido."""
+    return gh.issues[-1]["body"].split("<details><summary>Decididas hace poco")[0]
+
+
 def test_que_entra_y_en_que_grupo(tmp_path):
     con = base(tmp_path, (A, "persona", None), (B, "duda", "sin_caso"), (C, "si", "fallida"), ("https://rpp.pe/d", "si", "revisar"),
                ("https://rpp.pe/e", "si", "lista"), ("https://rpp.pe/f", "duda", None), ("https://rpp.pe/g", "no", None),
@@ -107,7 +112,7 @@ def test_una_decision_se_guarda_y_sale_de_la_lista(tmp_path):
     assert len(gh.comentarios) == 1
     d = ba.previas(gh.comentarios)["rpp.pe/a"]
     assert (d["decision"], d["motivo"], d["grupo"], d["fecha"]) == ("ruido", "el título no alcanza", "sin_leer", "2027-01-02")
-    assert "rpp.pe/a" not in gh.issues[0]["body"] and "rpp.pe/b" in gh.issues[0]["body"]
+    assert "rpp.pe/a" not in por_revisar(gh) and "rpp.pe/b" in por_revisar(gh)
 
 
 def test_un_caso_queda_pendiente_hasta_que_una_ficha_lo_cita(tmp_path, monkeypatch):
@@ -115,7 +120,7 @@ def test_un_caso_queda_pendiente_hasta_que_una_ficha_lo_cita(tmp_path, monkeypat
     correr(con, gh)
     gh.marcar(A, "caso")
     correr(con, gh)
-    assert "### Casos por convertir en ficha" in gh.issues[0]["body"] and "- [ ]" not in gh.issues[0]["body"]
+    assert "### Casos por convertir en ficha" in gh.issues[0]["body"] and "- [ ]" not in por_revisar(gh)
     monkeypatch.setattr(ba, "citadas", lambda: {"rpp.pe/a"})
     correr(con, gh)
     assert "rpp.pe/a" not in gh.issues[0]["body"] and "No hay notas por revisar" in gh.issues[0]["body"]
@@ -187,3 +192,45 @@ def test_una_casilla_marcada_antes_de_cambiar_las_opciones_vale(tmp_path, monkey
     gh.marcar(B, "general")
     correr(con, gh)
     assert ba.previas(gh.comentarios)["rpp.pe/b"]["decision"] == "general"
+
+
+def test_una_decision_se_puede_cambiar(tmp_path):
+    con, gh = base(tmp_path, (A, "persona", None)), Falso()
+    correr(con, gh)
+    gh.marcar(A, "ruido")
+    correr(con, gh)
+    gh.issues[0]["body"] = gh.issues[0]["body"].replace("\r\n", "\n")
+    gh.marcar(A, "general")  # la anterior sigue marcada
+    correr(con, gh)
+    correr(con, gh)
+    d = ba.previas(gh.comentarios)["rpp.pe/a"]
+    assert (d["decision"], d["antes"], d["titulo"], len(gh.comentarios)) == ("general", "ruido", "Filtran datos", 2)
+    assert gh.issues[0]["body"].count("- [x]") == 1 and "- [x] Noticia general" in gh.issues[0]["body"]
+
+
+def test_desmarcar_sin_elegir_otra_no_cambia_nada(tmp_path):
+    con, gh = base(tmp_path, (A, "persona", None)), Falso()
+    correr(con, gh)
+    gh.marcar(A, "ruido")
+    correr(con, gh)
+    gh.issues[0]["body"] = gh.issues[0]["body"].replace("- [x]", "- [ ]")
+    correr(con, gh)
+    assert len(gh.comentarios) == 1 and "- [x] No trata de una brecha" in gh.issues[0]["body"]
+
+
+def test_alertas_del_cnsd(tmp_path):
+    con = base(tmp_path, (A, "duda", "sin_caso"), (B, "duda", "sin_caso"), (C, "duda", "sin_caso"))
+    con.execute("UPDATE extracciones SET detalle = ? WHERE nota <> 3", (ba.ex.NO_NOMBRA,))
+    con.execute("UPDATE extracciones SET detalle = ? WHERE nota = 2", (ba.ex.NOMBRA + "Interbank",))
+    notas = ba.dudosas(con, AHORA)
+    assert {n["url"]: n["grupo"] for n in notas} == {A: "alertas", B: "mencion", C: "sin_caso"}
+    cuerpo = ba.redactar(notas, [], NOMBRES)
+    assert "peruana: 1</summary>" in cuerpo and f'["{rc.clave_de(A)}"]' not in cuerpo and f"<{A}>" in cuerpo  # con enlace y sin casillas
+    assert "Nombra a Interbank" in cuerpo
+
+
+def test_solo_alertas_sin_peru_no_abren_el_issue(tmp_path):
+    con, gh = base(tmp_path, (A, "duda", "sin_caso")), Falso()
+    con.execute("UPDATE extracciones SET detalle = ?", (ba.ex.NO_NOMBRA,))
+    correr(con, gh)
+    assert not gh.issues
