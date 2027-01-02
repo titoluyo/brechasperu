@@ -77,7 +77,7 @@ El texto de la solicitud sigue el artículo 64 del reglamento de la Ley 29733 (v
 Antes:
 
 1. **Abogado.** Que responda las preguntas 1 a 5 de [docs/revision-legal.md](../docs/revision-legal.md).
-2. **Correo.** En Cloudflare, Email Routing del dominio: agregar tu correo en *Destination Addresses* y confirmarlo, activar el dominio en *Onboard domain*, crear `rectificacion@brechas.org.pe` y enviarle una prueba desde otra cuenta. El aviso promete borrar los correos **automáticamente** a los 30 días de cerrado el caso: hay que dejarlo configurado en el buzón que los recibe, o quitar esa palabra de `/rectificacion/`.
+2. **Correo.** En Cloudflare, Email Routing del dominio: agregar tu correo en *Destination Addresses* y confirmarlo, activar el dominio en *Onboard domain*, crear `rectificacion@brechas.org.pe` y enviarle una prueba desde otra cuenta. El aviso promete borrar los correos a los 30 días de cerrado el caso: conviene poner un recordatorio al cerrar cada uno.
 3. **Repositorio.** Pasarlo a una organización y hacerlo privado: [docs/traslado.md](../docs/traslado.md). Mientras sea público, no se despliega a producción.
 4. **Variables.** En GitHub, Settings → Secrets and variables → Actions → Variables. No son secretas: se muestran en la vista previa desde el siguiente despliegue, aunque el sitio no esté lanzado, y salen en los registros de Actions.
 
