@@ -23,7 +23,8 @@ import recolectar as rc
 TITULO = "Notas para revisión manual"
 MARCA = "<!-- bandeja -->"
 DECISIONES = re.compile(r"<!-- decisiones (\[.*?\]) -->")
-OPCIONES = {"caso": "Es un caso", "sin_datos": "No se expusieron datos", "fuera": "No es de Perú o es anterior a 2019", "ruido": "No trata de una brecha"}
+OPCIONES = {"caso": "Es un caso", "sin_datos": "No se expusieron datos", "fuera": "No es de Perú o es anterior a 2019",
+            "general": "Noticia general o recomendaciones de ciberseguridad", "ruido": "No trata de una brecha"}
 DIAS = 30  # las que nadie decide salen de la lista; siguen en la base
 MAXIMO = 40  # notas a la vista; las demás entran cuando se decidan estas
 LARGO = 60_000  # un issue admite 65 536 caracteres

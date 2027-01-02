@@ -174,3 +174,16 @@ def test_no_pasa_el_maximo_de_github(tmp_path, largo):
     con = base(tmp_path, *((f"https://rpp.pe/{i}-{'a' * largo}", "duda", "sin_caso", "t" * largo) for i in range(60)))
     cuerpo = ba.redactar(ba.dudosas(con, AHORA), [], NOMBRES)
     assert len(cuerpo) < 65_536 and re.search(r"\(\d+ de 60\)", cuerpo) and cuerpo.count("</details>") == 1
+
+
+def test_una_casilla_marcada_antes_de_cambiar_las_opciones_vale(tmp_path, monkeypatch):
+    con, gh = base(tmp_path, (A, "persona", None), (B, "persona", None)), Falso()
+    with monkeypatch.context() as m:
+        m.setattr(ba, "OPCIONES", {"caso": "Es un caso", "ruido": "No trata de una brecha"})
+        correr(con, gh)
+        gh.marcar(A, "ruido")
+    correr(con, gh)
+    assert ba.previas(gh.comentarios)["rpp.pe/a"]["decision"] == "ruido"
+    gh.marcar(B, "general")
+    correr(con, gh)
+    assert ba.previas(gh.comentarios)["rpp.pe/b"]["decision"] == "general"

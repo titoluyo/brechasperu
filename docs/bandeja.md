@@ -18,7 +18,7 @@ Los borradores con entidad conocida van a un [PR](propuestas.md), también si ha
 
 ## Cómo se usa
 
-Se marca **una** casilla en cada nota: es un caso, no se expusieron datos, no es de Perú o es anterior a 2019, o no trata de una brecha. La corrida siguiente guarda la decisión en un comentario y saca la nota de la lista.
+Se marca **una** casilla en cada nota: es un caso; no se expusieron datos; no es de Perú o es anterior a 2019; es una noticia general o de recomendaciones («ola de ciberataques»); o no trata de una brecha. La corrida siguiente guarda la decisión en un comentario y saca la nota de la lista.
 
 - Lo marcado como caso pasa a «Casos por convertir en ficha» hasta que una ficha cite esa nota. El monitor no la escribe solo.
 - Con dos casillas marcadas no decide nada y lo avisa.
