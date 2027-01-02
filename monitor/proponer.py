@@ -154,6 +154,11 @@ def limpio(t: str) -> str:
     return re.sub(r"(?i)(@|://|www\.)", lambda m: m[0][0] + "\u200b" + m[0][1:], t)
 
 
+def direccion(url: str) -> str:
+    """Una dirección que no puede cerrar el enlace que la contiene."""
+    return re.sub(r"[()<>|\s]", lambda m: f"%{ord(m[0]):02X}", url)
+
+
 def _cifra(n: int) -> str:
     return f"{n:,}".replace(",", " ")
 
@@ -187,8 +192,7 @@ def tabla_citas(b: dict, sostiene: dict[str, list[str]], nombres: dict[str, str]
         citas = [c for c in f["citas"] if f"{f['id']}.{c['id']}" not in viejas]
         if not citas:
             continue
-        url = re.sub(r"[()<>|\s]", lambda m: f"%{ord(m[0]):02X}", f["url"])
-        lineas += [f"**[{limpio(nombres.get(f['fuente'], f['fuente']))}](<{url}>)**, {f['fecha']}: {limpio(f['titulo'])}", "",
+        lineas += [f"**[{limpio(nombres.get(f['fuente'], f['fuente']))}](<{direccion(f['url'])}>)**, {f['fecha']}: {limpio(f['titulo'])}", "",
                    "| Cita | Quién habla | Sostiene |", "|---|---|---|",
                    *(f"| «{limpio(c['texto'])}» | {limpio(c['emisor']['nombre'])} ({c['emisor']['rol'].replace('_', ' ')}) **{c['postura']}** | "
                      f"{'<br>'.join(sostiene.get(f['id'] + '.' + c['id'], ['nada en la ficha']))} |" for c in citas), ""]
@@ -300,13 +304,17 @@ class GitHub:
         with urllib.request.urlopen(pedido, timeout=30) as r:
             return json.loads(r.read() or b"null")
 
-    def propios(self) -> list[dict]:
-        """Los PR del monitor. Cualquiera puede abrir uno con el mismo nombre de rama: cuentan solo los del robot en este repositorio."""
+    def todo(self, ruta: str) -> list[dict]:
+        """Todas las páginas de una lista."""
         todos, pagina = [], 1
-        while lote := self.pedir("GET", f"pulls?state=all&per_page=100&page={pagina}"):
+        while lote := self.pedir("GET", f"{ruta}{'&' if '?' in ruta else '?'}per_page=100&page={pagina}"):
             todos += lote
             pagina += 1
-        return [p for p in todos if p["user"]["login"] == ROBOT and p["head"]["ref"].startswith(PREFIJO)
+        return todos
+
+    def propios(self) -> list[dict]:
+        """Los PR del monitor. Cualquiera puede abrir uno con el mismo nombre de rama: cuentan solo los del robot en este repositorio."""
+        return [p for p in self.todo("pulls?state=all") if p["user"]["login"] == ROBOT and p["head"]["ref"].startswith(PREFIJO)
                 and (p["head"]["repo"] or {}).get("full_name") == self.repo]
 
     def _confirmar(self, padres: list[str], archivos: dict[str, str], mensaje: str) -> str:

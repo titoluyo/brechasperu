@@ -54,7 +54,7 @@ Luego, la [agrupación](docs/agrupacion.md) decide si cada borrador es un caso n
 python monitor/agrupar.py
 ```
 
-Cada caso llega a revisión en un [pull request](docs/propuestas.md) con sus citas y puntajes. Nada se publica sin que una persona lo acepte. Para ver las propuestas sin abrir ninguna:
+Cada caso llega a revisión en un [pull request](docs/propuestas.md) con sus citas y puntajes. Nada se publica sin que una persona lo acepte. Las notas dudosas van a una [bandeja de revisión manual](docs/bandeja.md). Para ver las propuestas sin abrir ninguna:
 
 ```bash
 python monitor/proponer.py --ensayo carpeta

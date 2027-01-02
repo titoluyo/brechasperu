@@ -29,7 +29,7 @@ Un PR que no pasa la validación se abre como borrador de GitHub, que no se pued
 
 ## Topes
 
-5 PR nuevos por corrida y 10 abiertos a la vez, porque revisa una sola persona. Los demás esperan. Los borradores que no dicen de qué entidad hablan no generan un PR; la corrida solo los cuenta.
+5 PR nuevos por corrida y 10 abiertos a la vez, porque revisa una sola persona. Los demás esperan. Los borradores que no dicen de qué entidad hablan no generan un PR: van a la [bandeja](bandeja.md).
 
 ## Permisos
 

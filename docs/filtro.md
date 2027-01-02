@@ -17,7 +17,7 @@ python monitor/filtrar.py
 |---|---|---|
 | `si` | Posible brecha en Perú, aunque la entidad la niegue | B-4 |
 | `duda` | El título no alcanza. Incluye las alertas del CNSD, cuyo contenido está en un PDF | B-4 |
-| `persona` | Tiene palabras clave, pero la fuente rechaza la IA | Una persona lee la nota |
+| `persona` | Tiene palabras clave, pero la fuente rechaza la IA | Una persona la decide en la [bandeja](bandeja.md) |
 | `pista` | Anuncio de un atacante sobre Perú | Espera otra fuente |
 | `candidata` | Pasó las palabras clave y espera al modelo | Próxima corrida |
 | `no` | Descartada, con motivo | Se borra a los 90 días si la descartaron las palabras |
