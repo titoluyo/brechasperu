@@ -2,16 +2,9 @@
 
 Lo hace quien administra el proyecto, antes de lanzar. Hoy las fichas, sus versiones anteriores y la cuenta personal están a la vista en GitHub.
 
-**El código ya no depende de la cuenta.** Lo único que cambia al hacerlo privado es la frecuencia del monitor, por los límites de GitHub.
+**El código ya no depende de la cuenta** y los flujos detectan solos si el repositorio es privado.
 
-## 1. Bajar la frecuencia del monitor
-
-Hacerlo **antes** de cambiar la visibilidad:
-
-- El flujo `Reloj` necesita una espera que, en el plan gratuito, solo existe en repositorios públicos. Sin ella sale en rojo y se detiene. Hay que desactivarlo en Actions.
-- Un repositorio privado gratuito tiene 2000 minutos de Actions al mes. Al ritmo actual, solo el recolector gasta entre 1600 y 3000, según la actividad. Con `cron: "7 */3 * * *"` en `recolector.yml` (ocho veces al día) serían unos 500 a 750, y quedaría margen para el sitio y las pruebas.
-
-## 2. Mover el repositorio
+## 1. Mover el repositorio
 
 1. Crear la organización `brechasperu` en GitHub, con un correo del dominio. En People, dejar la membresía propia como **Private**.
 2. En el repositorio: Settings → General → Danger Zone → **Transfer ownership**.
@@ -21,6 +14,19 @@ Hacerlo **antes** de cambiar la visibilidad:
 6. Lanzar a mano `Validar registro`, `Sitio` y `Recolector`, y ver que terminen bien.
 
 Lo que fue público pudo copiarse antes. Hacerlo privado evita accesos nuevos, no borra copias ajenas.
+
+## 2. Instalar el reloj del monitor
+
+Hacerlo **el mismo día**, después de cambiar la visibilidad. En un repositorio privado gratuito el flujo `Reloj` no funciona, y el cron de GitHub corre solo unas pocas veces al día. Lo reemplaza un Worker de Cloudflare, sin costo. Qué cambia y cuánto gasta está en [recolector.md](recolector.md#si-el-repositorio-es-privado).
+
+1. **Token de GitHub.** Settings de tu cuenta → Developer settings → Fine-grained tokens → Generate. *Resource owner*: la organización. *Repository access*: solo este repositorio. *Permissions*: **Actions, Read and write**, y nada más. Anotar cuándo vence: ese día el monitor pasa a depender del cron.
+2. **Worker.** En Cloudflare, Workers & Pages → Create → Worker, nombre `reloj`. Reemplazar su código por el de [`monitor/reloj-privado.mjs`](../monitor/reloj-privado.mjs) y desplegar.
+3. **Ajustes del Worker**, en Settings:
+   - Variable de texto `REPO`: la organización y el nombre, por ejemplo `brechasperu/brechasperu`.
+   - Secreto `GITHUB_TOKEN`: el token del paso 1. No pegarlo en ningún otro lado.
+   - Dos *Cron Triggers*: `7 */3 * * *` y `37 1-22/3 * * *`. Tienen que ser exactamente esos.
+   - Desactivar la dirección `workers.dev`: no hace falta.
+4. **Comprobar** que tras la siguiente cita aparece en Actions una corrida de `Recolector`. Si no, los registros del Worker dicen qué respondió GitHub.
 
 ## 3. Autoría de los commits
 

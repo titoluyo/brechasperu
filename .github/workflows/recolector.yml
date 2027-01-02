@@ -4,12 +4,16 @@ name: Recolector
 on:
   schedule:
     # Respaldo de reloj.yml, que es quien lo lanza. GitHub se salta casi todas estas corridas.
-    - cron: "7,22,37,52 * * * *"
+    - cron: "7,22,52 * * * *"
+    - cron: "37 */3 * * *" # la única que corre si el repositorio es privado
   workflow_dispatch:
     inputs:
       minutos:
         description: No volver a leer una fuente leída hace menos de estos minutos
         default: "10"
+      fuentes:
+        description: Leer solo estas fuentes, separadas por espacios. Vacío, todas
+        default: ""
 
 permissions:
   contents: read
@@ -20,6 +24,10 @@ concurrency:
 
 jobs:
   recolectar:
+    # Un repositorio privado paga cada minuto. Un trabajo que se salta no cuesta.
+    if: >-
+      !github.event.repository.private || github.event_name != 'schedule'
+      || github.event.schedule == '37 */3 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     outputs:
@@ -39,10 +47,11 @@ jobs:
           path: monitor/estado
           key: monitor-estado-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: monitor-estado-
-      - run: python monitor/recolectar.py --minutos "$MINUTOS"
+      - run: python monitor/recolectar.py --minutos "$MINUTOS" $FUENTES
         id: leer
         env:
-          MINUTOS: ${{ inputs.minutos || '85' }}
+          MINUTOS: ${{ inputs.minutos || (github.event.repository.private && '170' || '85') }}
+          FUENTES: ${{ inputs.fuentes }}
         timeout-minutes: 8
       # Corre aunque una fuente haya dado aviso. Sin el secreto, las candidatas esperan. Ver docs/filtro.md.
       - run: python monitor/filtrar.py
@@ -71,11 +80,12 @@ jobs:
         id: copia
         if: always() && steps.leer.outputs.leidas != '0'
       - uses: actions/upload-artifact@v4
-        if: always() && steps.copia.outcome == 'success'
+        # El plan gratuito guarda 500 MB de un repositorio privado.
+        if: always() && steps.copia.outcome == 'success' && (!github.event.repository.private || !inputs.fuentes)
         with:
           name: monitor-estado
           path: publico
-          retention-days: 7
+          retention-days: ${{ github.event.repository.private && 1 || 7 }}
 
   # Abre un PR por caso y pone las dudas en la bandeja. Va aparte porque es lo único que escribe en el repositorio: el permiso no convive
   # con la lectura de páginas ajenas ni con la clave del modelo. Ver docs/propuestas.md y docs/bandeja.md.
@@ -84,6 +94,7 @@ jobs:
     if: >-
       !cancelled() && needs.recolectar.outputs.leidas
       && github.ref_name == github.event.repository.default_branch
+      && (!github.event.repository.private || (needs.recolectar.outputs.leidas != '0' && !inputs.fuentes))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

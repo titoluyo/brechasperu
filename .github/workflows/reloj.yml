@@ -14,6 +14,8 @@ permissions:
 
 jobs:
   lanzar:
+    # En un repositorio privado gratuito no existe la espera: lo reemplaza monitor/reloj-privado.mjs.
+    if: "!github.event.repository.private"
     runs-on: ubuntu-latest
     timeout-minutes: 5
     # La espera de 45 minutos se define en Settings > Environments > reloj > Wait timer.

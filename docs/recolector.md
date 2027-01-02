@@ -42,12 +42,30 @@ No se usa el cron de GitHub porque se salta casi todas las corridas. El 1 de ene
 
 **Para que funcione** hay que crear el entorno una vez: Settings → Environments → New environment, nombre `reloj`, **Wait timer** en 45 minutos, y guardar. La espera no ocupa una máquina ni gasta minutos. En el plan gratuito solo existe en repositorios públicos.
 
+### Si el repositorio es privado
+
+Los flujos lo detectan solos, no hay que cambiar nada en ellos. Cómo activarlo: [traslado.md](traslado.md).
+
+| | Público | Privado |
+|---|---|---|
+| Quién lo lanza | El flujo `Reloj` | Un Worker de Cloudflare, [`reloj-privado.mjs`](../monitor/reloj-privado.mjs) |
+| Cada cuánto | 90 minutos | 3 horas; Andina, 90 minutos |
+| Respaldo | El cron, unas 4 veces al día | El cron, 8 citas al día como máximo |
+| Copia de la base | 7 días | 1 día, porque hay un tope de 500 MB |
+| Bandeja y PR | Cada 45 minutos | En cada lectura completa |
+
+**Por qué Andina va aparte:** el 2 de enero de 2027, un sábado, su feed guardaba 2,3 horas de notas. Los demás que se midieron abarcaban 22 horas o más. No se pudieron medir RPP ni otras 14 fuentes; si alguna da «ninguna nota conocida», se agrega junto a `andina` en el Worker.
+
+**Cuánto gasta:** cada lectura completa cuesta unos 3 minutos y la de Andina, 1. Son 32 al día, cerca de 1000 al mes de los 2000 gratuitos. Si GitHub corriera además todas las citas de respaldo, serían unos 1200. El resto queda para el sitio y las pruebas, que gastan unos 4 minutos por push.
+
+### Si algo falla
+
 - **Si falta la espera**, el reloj sale en rojo y no se vuelve a lanzar. Así no entra en un bucle.
 - **Si la cadena se corta**, la revive el cron cuando GitHub lo corra, o Actions → Reloj → Run workflow.
 - **Para detenerlo**, desactivar el flujo Reloj en Actions y cancelar la corrida que espera.
 - **El cron solo funciona en la rama por defecto.**
 - GitHub apaga los cron de un repositorio público tras 60 días sin actividad. Se reactivan desde Actions.
-- La corrida sale en rojo si fallan todas las fuentes, o una sola vez cuando una fuente llega a 12 fallas seguidas (cerca de un día). Las demás fallas solo se ven en el registro.
+- La corrida sale en rojo si fallan todas las fuentes, o una sola vez cuando una fuente llega a 12 fallas seguidas (cerca de un día). Las demás fallas solo se ven en el registro. En privado, la lectura de Andina sola sale en rojo cada vez que ese sitio no responde: la siguiente lectura lo compensa.
 - «Ninguna nota conocida» indica que pudieron perderse notas entre dos lecturas. Si se repite en una fuente, hay que leerla más seguido.
 
 ## Dónde queda la base entre corridas
