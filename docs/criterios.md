@@ -91,6 +91,7 @@ La puede pedir cualquier persona o entidad afectada por algo inexacto o agravian
 - Si hay evidencia razonable de un error, la ficha vuelve a `borrador` mientras se verifica la fuente: deja de verse.
 - La rectificación va en la misma ficha, en `correcciones`: fecha y qué se actualizó. **No se repite el texto anterior.** Sale en «Historial de actualizaciones».
 - Antes de borrar los correos se anota una línea en [constancias.md](constancias.md), sin nombres ni correos.
+- Si una persona pide suprimir sus datos, sus correos se borran de inmediato, sin esperar los 30 días.
 - Solo se rechaza por las causas de los artículos 5 y 6 de la Ley 26775.
 - Un cambio de redacción que no altera hechos no se anota.
 
