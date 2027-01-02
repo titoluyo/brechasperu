@@ -125,7 +125,11 @@ const datos = {
       <dl>{respuestas.map(([k, { valor, respaldo }]) => (
         <div><dt>{NOMBRE_RESPUESTA[k]}</dt><dd><strong>{VALOR_RESPUESTA[valor]}</strong><br /><Segun ficha={ficha} respaldo={respaldo} /></dd></div>
       ))}</dl>
-    ) : <p>Las fuentes citadas no recogen una respuesta de la entidad.</p>}
+    ) : <p>{
+      ficha.fuentes.some((f) => f.citas.some((c) => c.emisor.rol === "entidad"))
+        ? "Las fuentes citadas recogen la versión de la entidad, pero no si avisó a los afectados ni qué medidas tomó."
+        : "Las fuentes citadas no recogen una respuesta de la entidad."
+    }</p>}
     {dias !== null && <p class="nota">{dias === 0 ? "El aviso público fue el mismo día de la detección" : `Entre la detección y el aviso público pasaron ${dias} ${dias === 1 ? "día" : "días"}`}, según las fechas citadas.</p>}
     {ficha.descargos?.map((d) => (
       <blockquote class="trazo"><p>{d.texto}</p><p class="chica tenue">Descargo de la entidad, {fechaLarga(d.fecha)}{d.url && <>. <a href={d.url} rel="noopener nofollow">Documento</a></>}</p></blockquote>
