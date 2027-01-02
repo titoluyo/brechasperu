@@ -243,7 +243,7 @@ Formato: **ID — nombre** · depende de · entregable · terminado cuando.
 ### Fase 0 — Fundamentos (F0-1 bloquea todo lo demás)
 
 - **F0-1 — Contrato de datos.** Depende de: nada. Entrega: `schemas/*.json`, `data/taxonomias/*.yaml`, validador en CI, tres fichas de ejemplo. Terminado cuando el validador rechaza fichas mal formadas y acepta los ejemplos.
-- **F0-2 — Criterios editoriales y datos legales de referencia.** *(Hecho; falta la [revisión de un abogado](revision-legal.md).)* Depende de: nada. No bloquea la Fase 0 ni el monitor; hace falta antes de publicar el sitio y de construir el reloj de avisos, las guías y las sanciones. Entrega: `docs/criterios.md` (qué se publica y qué no, reglas de la sección 11, procedimiento de descargo y rectificación) y una tabla corta de normas (`docs/normas.md`) contrastada con el texto oficial. Terminado cuando cada afirmación legal cita la norma y el artículo.
+- **F0-2 — Criterios editoriales y datos legales de referencia.** *(Hecho, con la [revisión de un abogado](revision-legal.md).)* Depende de: nada. No bloquea la Fase 0 ni el monitor; hace falta antes de publicar el sitio y de construir el reloj de avisos, las guías y las sanciones. Entrega: `docs/criterios.md` (qué se publica y qué no, reglas de la sección 11, procedimiento de descargo y rectificación) y una tabla corta de normas (`docs/normas.md`) contrastada con el texto oficial. Terminado cuando cada afirmación legal cita la norma y el artículo.
 - **F0-3 — Especificación de puntajes.** *(Se hizo y se retiró el 2 de enero de 2027; ver la sección 4.)*
 - **F0-4 — Semilla histórica.** Depende de: F0-1 y las reglas de la sección 11. Entrega: 30 a 50 brechas peruanas documentadas desde 2019, cargadas a mano con fuentes. Terminado cuando todas pasan el validador y cada una tiene al menos una fuente de nivel A o B. Sirve también de base para el conjunto de evaluación de B-7.
 
@@ -322,7 +322,7 @@ Tras F0-1, las ramas A y B avanzan en paralelo; F0-2 corre aparte. Primer hito v
 
 ## 11. Reglas de redacción y su base legal
 
-No es asesoría legal. Un abogado debe revisar estas reglas y los casos sin confirmar antes del lanzamiento.
+No es asesoría legal. Un abogado aprobó la [revisión previa al lanzamiento](revision-legal.md).
 
 ### 11.1 Qué dice la jurisprudencia
 

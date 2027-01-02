@@ -107,4 +107,3 @@ Los pasos están en «Lanzar» de [site/README.md](../site/README.md). Con `lanz
 
 - **Correo del dominio** para descargos y rectificaciones.
 - **Repositorio privado**, fuera de una cuenta personal: ver [traslado.md](traslado.md).
-- **Revisión de un abogado** de este documento, de `normas.md` y de [revision-legal.md](revision-legal.md). En especial, si se puede publicar sin mostrar nombre y dirección de quien dirige.

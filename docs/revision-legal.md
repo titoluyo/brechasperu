@@ -2,6 +2,8 @@
 
 Para el abogado que revise brechasperu. Resume qué es el sitio, qué leer y qué necesitamos que responda. No es asesoría legal ni contiene conclusiones nuestras sobre casos concretos.
 
+> **Aprobado por un abogado**, según informó quien administra el proyecto el 2 de enero de 2027, sin condiciones comunicadas. Se entiende que el sitio puede publicarse como se describe aquí, incluida la pregunta 4. No se recibieron respuestas por escrito pregunta por pregunta; si llegan, se anotan debajo de cada una. Si cambia algo de lo descrito, hay que volver a consultar.
+
 ## Qué es
 
 Un registro público de noticias ya publicadas sobre filtraciones de datos en Perú. Un programa encuentra las notas, una persona revisa cada ficha y el sitio la publica citando la fuente. No investiga por su cuenta, no accede a datos filtrados y no nombra a personas afectadas, acusadas ni atacantes. Cada afirmación dice quién la hizo, en qué medio y cuándo.
