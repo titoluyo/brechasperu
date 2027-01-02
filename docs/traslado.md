@@ -37,7 +37,7 @@ git config user.name "brechasperu"
 ```
 
 ```bash
-git config user.email "legal@brechaspe.com"
+git config user.email "rectificacion@brechaspe.com"
 ```
 
 Al fusionar desde la web de GitHub, el commit lleva la cuenta que fusiona. En Settings → Emails de esa cuenta, activar **Keep my email addresses private**.
