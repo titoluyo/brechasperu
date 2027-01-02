@@ -77,20 +77,20 @@ El texto de la solicitud sigue el artículo 64 del reglamento de la Ley 29733 (v
 Antes:
 
 1. **Abogado.** Que responda las preguntas 1 a 5 de [docs/revision-legal.md](../docs/revision-legal.md).
-2. **Correo.** En Cloudflare, Email Routing del dominio: agregar tu correo en *Destination Addresses* y confirmarlo, activar el dominio en *Onboard domain*, crear `rectificacion@brechas.org.pe` y enviarle una prueba desde otra cuenta. El aviso promete borrar los correos a los 30 días de cerrado el caso: conviene poner un recordatorio al cerrar cada uno.
+2. **Correo.** En Cloudflare, Email Routing del dominio: agregar tu correo en *Destination Addresses* y confirmarlo, activar el dominio en *Onboard domain*, crear `rectificacion@brechaspe.com` y enviarle una prueba desde otra cuenta. El aviso promete borrar los correos a los 30 días de cerrado el caso: conviene poner un recordatorio al cerrar cada uno.
 3. **Repositorio.** Pasarlo a una organización y hacerlo privado: [docs/traslado.md](../docs/traslado.md). Mientras sea público, no se despliega a producción.
 4. **Variables.** En GitHub, Settings → Secrets and variables → Actions → Variables. No son secretas: se muestran en la vista previa desde el siguiente despliegue, aunque el sitio no esté lanzado, y salen en los registros de Actions.
 
 | Variable | Valor |
 |---|---|
-| `SITIO_CONTACTO` | `rectificacion@brechas.org.pe`, cuando el paso 2 funcione. Quita el «todavía no está activo» y permite lanzar |
+| `SITIO_CONTACTO` | `rectificacion@brechaspe.com`, cuando el paso 2 funcione. Quita el «todavía no está activo» y permite lanzar |
 | `SITIO_RESPONSABLE` | Opcional. Razón social y RUC, si se constituye una. Sin ella se muestra «brechasperu». Nunca un nombre personal |
 | `SITIO_DIRECCION` | Opcional. Oficina de esa empresa. Nunca un domicilio personal |
 
 El lanzamiento es un solo cambio en la rama principal:
 
 5. `lanzado: true` en `src/config.ts`, y quitar `X-Robots-Tag` del bloque `/*` de `public/_headers`. Si falta un dato o los dos no coinciden, no se despliega nada. Al terminar, producción responde en `brechasperu.pages.dev`.
-6. En Cloudflare, proyecto `brechasperu` de Pages → Custom domains: agregar `brechas.org.pe`. Antes del paso 5 no hay nada que mostrar ahí. Para `www`, una regla de redirección hacia el dominio.
+6. En Cloudflare Pages, comprobar que `brechaspe.com` figura como activo en *Custom domains* de `brechasperu`. El CNAME raíz apunta a `brechasperu.pages.dev` con el proxy activo. El dominio necesita un despliegue de producción para mostrar el sitio. Para `www`, configurar una redirección al dominio raíz.
 7. En el dominio, dejar **apagados** Web Analytics y Email Address Obfuscation. El primero contradice «sin rastreo» y el segundo cambia los enlaces de correo por un script.
 8. Comprobar que el dominio responde con la cabecera `Strict-Transport-Security` y sin `X-Robots-Tag`, y que `brechasperu.pages.dev` sí la lleva. Después, registrar `/sitemap.xml` en Google Search Console.
 
