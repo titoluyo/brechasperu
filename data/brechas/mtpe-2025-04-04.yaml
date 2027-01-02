@@ -1,6 +1,6 @@
 version_esquema: 3
 id: mtpe-2025-04-04
-estado_editorial: borrador
+estado_editorial: publicado
 entidad: mtpe
 entidades_relacionadas:
   - {entidad: reniec, rol: titular_base, respaldo: [f1.c1]}
