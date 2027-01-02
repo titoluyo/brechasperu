@@ -36,8 +36,8 @@ Hoy tiene 39 casos:
 
 ### Puede responderse después
 
-6. **Historial.** El repositorio, que será privado al lanzar, conserva las versiones anteriores. El sitio muestra qué se actualizó y cuándo, sin repetir el texto anterior. ¿Basta? Borramos los correos a los 30 días: ¿conviene guardar una constancia de lo atendido?
-7. **Datos personales del propio sitio.** Cloudflare aloja las páginas fuera del país y recibe la dirección IP de las visitas. Por correo llegan pedidos con nombres, que borramos a los 30 días. ¿Hay que inscribir un banco de datos o declarar un flujo transfronterizo?
+6. **Historial.** El repositorio, que será privado al lanzar, conserva las versiones anteriores. El sitio muestra qué se actualizó y cuándo, sin repetir el texto anterior. ¿Basta? Borramos los correos de rectificación a los 30 días y conservamos únicamente una constancia anonimizada de atención (ID de ficha, fecha de recepción, tipo de pedido, fecha de respuesta y resumen del cambio publicado, sin nombres ni correos personales). ¿Es suficiente como respaldo de diligencia?
+7. **Datos personales del propio sitio.** Cloudflare aloja las páginas fuera del país y recibe la dirección IP de las visitas únicamente por motivos técnicos de entrega y seguridad, sin que el sitio cree registros de visitantes ni use analítica invasiva. La herramienta de `/solicitud/` se ejecuta 100 % en el navegador del usuario (*client-side*): no envía, procesa ni almacena ningún dato personal en nuestros servidores. Por correo pueden llegar pedidos de rectificación (solicitamos que se envíen desde cuentas institucionales) y los eliminamos a los 30 días. ¿Hay que inscribir un banco de datos o declarar un flujo transfronterizo?
 8. **Nombres y marcas.** Nombramos a las entidades solo para identificarlas y no usamos logotipos, y el aviso legal lo dice. ¿Hace falta algo más?
 
 ### Datos que no pudimos confirmar

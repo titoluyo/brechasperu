@@ -24,7 +24,7 @@ npm run dev
 
 | Ruta | Contenido |
 |---|---|
-| `src/config.ts` | Dirección, plazos y lanzamiento. El titular y el contacto llegan de variables de GitHub |
+| `src/config.ts` | Dirección, plazos y lanzamiento. El titular llega de variables de GitHub |
 | `src/lib/registro.ts` | Única lectura de `data/`. Las páginas usan lo que exporta |
 | `src/lib/textos.ts` | Textos y trazos que dicen quién sostiene cada cosa |
 | `src/lib/filtros.ts` | Lógica de los filtros, sin tocar la página. `src/guiones/filtros.ts` la conecta |
@@ -77,13 +77,13 @@ El texto de la solicitud sigue el artículo 64 del reglamento de la Ley 29733 (v
 Antes:
 
 1. **Abogado.** Que responda las preguntas 1 a 5 de [docs/revision-legal.md](../docs/revision-legal.md).
-2. **Correo.** En Cloudflare, Email Routing del dominio: agregar tu correo en *Destination Addresses* y confirmarlo, activar el dominio en *Onboard domain*, crear la dirección pública y enviarle una prueba desde otra cuenta.
+2. **Correo.** En Cloudflare, Email Routing del dominio: agregar tu correo en *Destination Addresses* y confirmarlo, activar el dominio en *Onboard domain*, crear `rectificacion@brechas.org.pe` y enviarle una prueba desde otra cuenta. El aviso promete borrar los correos **automáticamente** a los 30 días de cerrado el caso: hay que dejarlo configurado en el buzón que los recibe, o quitar esa palabra de `/rectificacion/`.
 3. **Repositorio.** Pasarlo a una organización y hacerlo privado: [docs/traslado.md](../docs/traslado.md). Mientras sea público, no se despliega a producción.
 4. **Variables.** En GitHub, Settings → Secrets and variables → Actions → Variables. No son secretas: se muestran en la vista previa desde el siguiente despliegue, aunque el sitio no esté lanzado, y salen en los registros de Actions.
 
 | Variable | Valor |
 |---|---|
-| `SITIO_CONTACTO` | La dirección del paso 2, por ejemplo `rectificacion@brechas.org.pe`. Debe ser del dominio |
+| `SITIO_CONTACTO` | `rectificacion@brechas.org.pe`, cuando el paso 2 funcione. Quita el «todavía no está activo» y permite lanzar |
 | `SITIO_RESPONSABLE` | Opcional. Razón social y RUC, si se constituye una. Sin ella se muestra «brechasperu». Nunca un nombre personal |
 | `SITIO_DIRECCION` | Opcional. Oficina de esa empresa. Nunca un domicilio personal |
 

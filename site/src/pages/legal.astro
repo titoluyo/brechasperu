@@ -2,38 +2,33 @@
 import Contacto from "../components/Contacto.astro";
 import { config } from "../config.ts";
 import Texto from "../layouts/Texto.astro";
+const { nombre, direccion } = config.titular;
 ---
-<Texto titulo="Aviso legal y privacidad" descripcion="Quién responde por brechasperu, qué alcance tiene la información y qué datos de las visitas se tratan.">
-  <h2>Quién responde por el sitio</h2>
-  <p>Lo publica {config.titular.nombre}{config.titular.direccion && `, con dirección en ${config.titular.direccion}`}. Es una iniciativa independiente y no pertenece al Estado.</p>
-  <Contacto />
+<Texto titulo="Aviso legal" descripcion="Naturaleza del proyecto, fuentes, rectificaciones, privacidad y contacto de brechasperu.">
+  <h2>Naturaleza del proyecto y carácter informativo</h2>
+  <p><strong>brechasperu</strong> es un registro documental independiente que recopila, ordena y enlaza noticias y comunicados públicos ya difundidos por medios de comunicación, autoridades y entidades sobre presuntos incidentes o filtraciones de datos en el Perú.</p>
+  <p>Este sitio <strong>no realiza investigaciones propias</strong>, <strong>no verifica técnicamente las afirmaciones de terceros</strong>, <strong>no accede, descarga, aloja ni enlaza datos filtrados</strong> y <strong>no publica nombres de personas naturales afectadas, acusadas ni presuntos atacantes</strong>. Toda referencia incluida en una ficha atribuye de forma expresa la fuente, el medio y la fecha de publicación original.</p>
+  <p>La inclusión de un registro en este sitio no implica acusación, confirmación de veracidad ni juicio de valor sobre la responsabilidad, seguridad o gestión de ninguna entidad pública o privada. <strong>brechasperu</strong> no emite calificaciones ni puntajes sobre las organizaciones mencionadas. El contenido tiene fines estrictamente informativos y no constituye asesoría legal, técnica ni de seguridad informática.</p>
 
-  <h2>Qué es y qué no es</h2>
+  <h2>Fuentes, derechos de autor y marcas</h2>
+  <p>Los resúmenes publicados sintetizan información de interés público ya difundida por terceros, citando siempre a la fuente original y enlazando a las notas correspondientes conforme al derecho de cita y a la libertad de información. Si un titular de derechos considera que algún extracto excede la cita informativa, puede solicitar su ajuste por nuestro canal de correcciones.</p>
+  <p>Los nombres, razones sociales y denominaciones de empresas o entidades públicas mencionados en este sitio pertenecen a sus respectivos titulares y se utilizan únicamente con fines identificativos e informativos (uso nominativo), sin emplear logotipos ni sugerir afiliación, respaldo o relación comercial alguna.</p>
+
+  <h2>Actualizaciones, desmentidos y rectificaciones</h2>
+  <p>Las fichas reflejan el estado públicamente conocido a la fecha de su última revisión. Cuando una entidad emite un desmentido o aclaración pública, esta se incorpora de forma destacada y el registro se clasifica en la sección correspondiente (<a href="/desmentidos/">/desmentidos/</a>).</p>
+  <p>Cualquier entidad aludida puede remitir descargos, aclaraciones o solicitudes de rectificación o retiro en cualquier momento y sin límite de plazo a través de nuestra página <a href="/rectificacion/">Pedir una corrección</a>.</p>
+
+  <h2>Privacidad y tratamiento de datos personales</h2>
+  <p>Este sitio está diseñado bajo un principio de minimización estricta de datos:</p>
   <ul>
-    <li>Es una recopilación independiente de noticias ya publicadas. Las revisamos, las clasificamos y enlazamos la fuente de origen. No pertenece a ninguna autoridad ni habla en su nombre.</li>
-    <li>No acusa a nadie ni investiga incidentes por su cuenta. Cada afirmación es de quien la hizo, y decimos quién es.</li>
-    <li>Figurar en el registro no significa que una filtración esté confirmada ni que la entidad haya incumplido una norma. Cada caso indica quién lo sostiene.</li>
-    <li>El registro no está completo. Que una entidad no aparezca no significa que no haya tenido incidentes.</li>
-    <li>No es asesoría legal ni de seguridad.</li>
+    <li><strong>Navegación e infraestructura:</strong> No solicitamos registro de usuarios, no utilizamos cookies de rastreo publicitario ni construimos perfiles de visitantes. El alojamiento y la distribución de contenido operan a través de la infraestructura de Cloudflare (con servidores fuera del Perú), que procesa datos técnicos de conexión —como la dirección IP— únicamente para la entrega segura y disponibilidad del sitio.</li>
+    <li><strong>Generador de solicitudes (<a href="/solicitud/">/solicitud/</a>):</strong> La herramienta de apoyo para redactar solicitudes de acceso a datos personales se ejecuta íntegramente en el navegador del usuario (<i>client-side</i>). <strong>brechasperu</strong> no recibe, transmite ni almacena ninguno de los datos que el usuario ingrese en ese formulario.</li>
+    <li><strong>Correos de rectificación y contacto:</strong> Los mensajes recibidos en nuestro canal de correcciones se utilizan exclusivamente para evaluar y atender el pedido. Para evitar el tratamiento innecesario de datos de personas naturales, solicitamos que las comunicaciones se remitan desde cuentas de correo institucionales o corporativas. Todos los correos recibidos se eliminan en un plazo máximo de <strong>30 días calendario</strong> tras cerrarse la atención, conservándose únicamente un registro interno anonimizado (sin nombres ni direcciones de correo) que deja constancia de la fecha y del cambio realizado.</li>
   </ul>
 
-  <h2>Citas, marcas y enlaces</h2>
-  <p>Citamos fragmentos breves de medios y documentos para sostener cada dato, con su autor y un enlace al original. Esos textos pertenecen a sus autores. </p>
-  <p>Las denominaciones sociales y marcas mencionadas pertenecen a sus respectivos titulares y se citan únicamente con fines informativos y referenciales, sin implicar afiliación ni respaldo.</p>
-  <p>Los enlaces llevan a sitios de terceros, que pueden cambiar o desaparecer. No enlazamos datos filtrados.</p>
-
-  <h2>Rectificaciones y descargos</h2>
-  <p>Aceptamos descargos, actualizaciones y rectificaciones <strong>en cualquier momento y sin límite de plazo</strong>. Acusamos recibo en un máximo de {config.plazos.acuse} horas y publicamos en {config.plazos.habitual} horas, o como máximo en {config.plazos.maximo} días. Si hay evidencia razonable de un error, ocultamos la ficha mientras verificamos la fuente. <a href="/rectificacion/">Cómo pedirlo</a>.</p>
-
-  <h2>Privacidad</h2>
+  <h2>Identificación y contacto</h2>
   <ul>
-    <li>No usamos cookies, analítica ni recursos de terceros.</li>
-    <li>Los filtros del listado funcionan en tu navegador y no nos envían lo que buscas.</li>
-    <li>La <a href="/solicitud/">solicitud de acceso</a> se escribe en tu navegador. No la recibimos ni la guardamos.</li>
-    <li>La lista de <a href="/mis-entidades/">Mis entidades</a> se guarda solo en tu navegador. Puedes borrarla en esa página.</li>
-    <li>Cloudflare, la empresa estadounidense que aloja el sitio, recibe tu dirección IP para entregarte las páginas.</li>
-    <li>Si nos escribes, usamos tus datos solo para atender tu pedido. Borramos esos correos a los 30 días de cerrado el caso.</li>
-    <li>No tenemos formularios que guarden o envíen datos.</li>
+    <li><strong>Proyecto:</strong> {nombre}{direccion && `, ${direccion}`}</li>
+    <li><strong>Canal de rectificaciones y asuntos legales:</strong> <Contacto /></li>
   </ul>
-  <p>Puedes pedir acceso a tus datos, su rectificación o su supresión, u oponerte a su uso, por el mismo canal. Si no estás de acuerdo con la respuesta, puedes reclamar ante la Autoridad Nacional de Protección de Datos Personales (Ley 29733, artículo 24).</p>
 </Texto>

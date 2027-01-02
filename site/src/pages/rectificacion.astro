@@ -4,34 +4,33 @@ import { config } from "../config.ts";
 import Texto from "../layouts/Texto.astro";
 const { acuse, habitual, maximo } = config.plazos;
 ---
-<Texto titulo="Pedir una corrección" descripcion="Cómo pedir la rectificación de una ficha o enviar el descargo de una entidad, y en qué plazo respondemos.">
-  <Contacto />
-  <p>Aceptamos descargos, actualizaciones y rectificaciones <strong>en cualquier momento y sin límite de plazo</strong>.</p>
-  <p>No envíes datos filtrados ni documentos con datos de otras personas.</p>
+<Texto titulo="Pedir una corrección, descargo o rectificación" descripcion="Cómo pedir la corrección de una ficha o enviar el descargo de una entidad, y en qué plazo respondemos.">
+  <p>En <strong>brechasperu</strong> priorizamos la precisión y el derecho de toda entidad pública o privada a que su posición conste de manera clara y visible. Si detectas un error fáctico, un enlace desactualizado, un comunicado oficial que no figura en una ficha o una información inexacta, puedes escribirnos en <strong>cualquier momento y sin límite de plazo</strong>.</p>
 
-  <h2>Si algo es inexacto o te agravia</h2>
-  <p>Cualquier persona o entidad afectada puede pedir una rectificación. Incluye:</p>
+  <h2>Cómo enviar una solicitud</h2>
+  <p>Envía un correo electrónico a <strong><Contacto /></strong> <i>(preferentemente desde una dirección institucional o corporativa de la entidad involucrada)</i> indicando:</p>
+  <ol>
+    <li><strong>Enlace (URL) de la ficha</strong> a la que te refieres.</li>
+    <li><strong>Qué debe corregirse, actualizarse o aclararse</strong> (por ejemplo: error en fecha o fuente, existencia de un desmentido oficial, cierre de investigación o retiro de la nota original por el medio fuente).</li>
+    <li><strong>Respaldo o texto de descargo:</strong> enlace al comunicado público, nota de prensa o texto oficial que desees que se incluya como posición de la entidad.</li>
+  </ol>
+  <p class="trazo"><i>Por favor, no adjuntes bases de datos, documentos con datos personales de terceros ni información confidencial que no sea necesaria para verificar el pedido.</i></p>
+
+  <h2>Plazos de atención</h2>
   <ul>
-    <li>el enlace a la ficha;</li>
-    <li>qué frase o dato está mal;</li>
-    <li>qué debería decir y en qué te apoyas;</li>
-    <li>tu nombre y, si representas a alguien, en qué calidad.</li>
+    <li><strong>Acuse de recibo:</strong> en un máximo de <strong>{acuse} horas</strong>.</li>
+    <li><strong>Publicación de descargos, aclaraciones o correcciones:</strong> objetivo de <strong>{habitual} horas</strong>, y en ningún caso más de <strong>{maximo} días calendario</strong> desde la recepción completa del pedido.</li>
   </ul>
-  <p>Acusamos recibo en un máximo de {acuse} horas. Publicamos la rectificación en {habitual} horas, o como máximo en {maximo} días desde tu solicitud. Si no corresponde, te explicamos por escrito por qué en ese mismo plazo.</p>
-  <p>Si aportas evidencia razonable de un error, <strong>ocultamos la ficha de forma preventiva y temporal</strong> mientras verificamos la fuente.</p>
 
-  <h2>Si representas a la entidad</h2>
-  <p>Escribe desde un <strong>correo institucional o corporativo</strong> de la entidad: así comprobamos que el mensaje es suyo. Puedes enviar tu versión aunque no haya un error. La publicamos en la ficha, con su fecha y sin editarla. Si es larga, acordamos un extracto y enlazamos el original.</p>
+  <h2>Ocultamiento preventivo temporal</h2>
+  <p>Si una entidad aporta sustento razonable de que una ficha contiene un error grave o reproduce una publicación ya retirada o rectificada por su medio de origen, <strong>ocultaremos temporalmente la ficha</strong> mientras completamos la verificación de fuentes, a fin de evitar que la información inexacta permanezca visible durante la revisión.</p>
 
-  <h2>Qué hacemos con cada cambio</h2>
+  <h2>Cómo reflejamos los cambios y el historial</h2>
   <ul>
-    <li>La actualización queda con su fecha en la misma ficha, sin repetir el texto anterior, y en la <a href="/correcciones/">lista de correcciones</a>.</li>
-    <li>Un caso desmentido no se retira por eso: pasa a la lista de <a href="/desmentidos/">desmentidos</a> y su ficha abre con lo que declaró la entidad.</li>
-    <li>Retiramos una ficha si no cumplía los criterios o resultó falsa.</li>
+    <li><strong>Desmentidos y descargos:</strong> Cuando una entidad desmiente un incidente, la ficha se traslada a la sección <a href="/desmentidos/">Desmentidos</a>, el titular pasa a abrir con la posición oficial de la entidad y su declaración se ubica en la parte superior.</li>
+    <li><strong>Registro de cambios:</strong> Cada ficha modificada muestra una nota breve con la fecha y el tipo de actualización realizada (por ejemplo: <i>«Se incorporó comunicado oficial de la entidad»</i>), sin mantener visible el texto erróneo que fue corregido o retirado.</li>
   </ul>
-  <p>Borramos los correos de cada pedido a los 30 días de cerrado el caso.</p>
 
-  <h2>Qué dice la ley</h2>
-  <p>La Ley 26775, modificada por la <a href="https://docs.peru.justia.com/federales/leyes/26847-jul-23-1997.pdf">Ley 26847</a>, regula el derecho de rectificación. Da 15 días naturales desde la publicación para pedirla por vía notarial u otra que deje constancia. Como las fichas siguen en línea, también atendemos los pedidos posteriores.</p>
-  <p>La rectificación se limita a los hechos, sin opiniones (artículo 6). Si no la publicamos en el plazo legal, puedes presentar una demanda de amparo (artículo 7).</p>
+  <h2>Privacidad de tu solicitud</h2>
+  <p>Los correos recibidos en este canal se usan únicamente para gestionar tu pedido y <strong>se eliminan automáticamente a los 30 días calendario</strong> de concluida la atención. Solo conservamos una constancia interna anonimizada (código de ficha, fecha de recepción, tipo de solicitud y fecha de actualización), sin nombres ni direcciones de correo electrónico.</p>
 </Texto>

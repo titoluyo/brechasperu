@@ -64,6 +64,8 @@ for (const f of paginas) {
   if (/"\/(?:brechas?|puntajes)\//.test(html)) fallas.push(`${f}: ruta antigua`);
   // El repositorio lleva el nombre de su dueño: el sitio no lo enlaza.
   if (html.includes("github.com")) fallas.push(`${f}: enlace a GitHub`);
+  for (const t of ["Registro documental de noticias públicas", `mailto:${config.contacto}`, 'href="/legal/"', 'href="/criterios/"', 'href="/rectificacion/"']) if (!html.includes(t)) fallas.push(`${f}: falta «${t}» en el pie`);
+  if (html.includes("[tudominio]")) fallas.push(`${f}: falta poner el dominio`);
   if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) fallas.push(`${f}: debe tener un solo h1`);
   const indexable = config.lanzado && !borradores && !f.endsWith("404.html") && !aisladas.has(ruta(f));
   if (html.includes('name="robots" content="noindex') === indexable) fallas.push(`${f}: ${indexable ? "sobra" : "falta"} noindex`);

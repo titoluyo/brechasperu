@@ -6,13 +6,13 @@ import { actualizada, historial, novedades } from "../src/lib/novedades.ts";
 import { escaparXml, fechaRss, jsonSeguro } from "../src/lib/xml.ts";
 
 const lista: Config = {
-  url: "https://ejemplo.pe", titular: { nombre: "proyecto", direccion: null }, contacto: "a@ejemplo.pe", plazos: { acuse: 48, habitual: 72, maximo: 7 }, lanzado: true,
+  url: "https://ejemplo.pe", titular: { nombre: "proyecto", direccion: null }, contacto: "a@ejemplo.pe", correoActivo: true, plazos: { acuse: 48, habitual: 72, maximo: 7 }, lanzado: true,
 };
 
-test("no se puede lanzar sin dirección, correo del dominio ni repositorio privado", () => {
+test("no se puede lanzar sin dirección, correo activo del dominio ni repositorio privado", () => {
   assert.deepEqual(faltantes(lista, true), []);
   assert.deepEqual(faltantes(lista, false), ["repositorio privado"]);
-  assert.deepEqual(faltantes({ ...lista, url: null, contacto: null }, true), ["url", "contacto del dominio"]);
+  assert.deepEqual(faltantes({ ...lista, url: null, correoActivo: false }, true), ["url", "contacto del dominio", "correo activo (SITIO_CONTACTO)"]);
   for (const contacto of ["persona@correo.pe", "a@otro-ejemplo.pe", "@ejemplo.pe"]) assert.deepEqual(faltantes({ ...lista, contacto }, true), ["contacto del dominio"]);
 });
 

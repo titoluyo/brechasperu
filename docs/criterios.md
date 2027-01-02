@@ -1,6 +1,6 @@
 # Criterios editoriales
 
-brechasperu difunde noticias ya publicadas sobre brechas de datos: las revisa, trata de validarlas, las clasifica y cita la fuente de origen. No acusa ni investiga por su cuenta, y no copia las notas completas.
+brechasperu difunde noticias ya publicadas sobre brechas de datos: comprueba que la fuente diga lo que se cita, las clasifica y enlaza el original. No acusa, no investiga por su cuenta ni verifica técnicamente lo que otros afirman, y no copia las notas completas.
 
 Este documento dice qué publica, cómo lo redacta y cómo se corrige. Es la base de la página pública `/criterios/`. Las afirmaciones legales se apoyan en [normas.md](normas.md).
 
@@ -90,7 +90,7 @@ La puede pedir cualquier persona o entidad afectada por algo inexacto o agravian
 - A las entidades se les pide escribir desde un correo institucional. Las personas pueden usar el suyo.
 - Si hay evidencia razonable de un error, la ficha vuelve a `borrador` mientras se verifica la fuente: deja de verse.
 - La rectificación va en la misma ficha, en `correcciones`: fecha y qué se actualizó. **No se repite el texto anterior.** Sale en «Historial de actualizaciones».
-- Antes de borrar los correos se anota en la ficha qué se pidió y cuándo se publicó, sin datos de quien escribió.
+- Antes de borrar los correos se anota una línea en [constancias.md](constancias.md), sin nombres ni correos.
 - Solo se rechaza por las causas de los artículos 5 y 6 de la Ley 26775.
 - Un cambio de redacción que no altera hechos no se anota.
 

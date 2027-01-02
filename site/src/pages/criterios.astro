@@ -1,7 +1,7 @@
 ---
 import Leyenda from "../components/Leyenda.astro";
 import Texto from "../layouts/Texto.astro";
-import { terminos } from "../lib/registro.ts";
+import { casos, terminos } from "../lib/registro.ts";
 const SIGNIFICA: Record<string, string> = {
   confirmado_entidad: "La propia entidad reconoció el hecho.",
   confirmado_autoridad: "Lo estableció una autoridad.",
@@ -49,7 +49,7 @@ const SIGNIFICA: Record<string, string> = {
   <h2>Estados de un caso</h2>
   <div class="tabla"><table>
     <thead><tr><th scope="col">Estado</th><th scope="col">Qué significa</th></tr></thead>
-    <tbody>{terminos("verificacion").map((t) => <tr><th scope="row">{t.nombre}</th><td>{SIGNIFICA[t.id]}</td></tr>)}</tbody>
+    <tbody>{terminos("verificacion").filter((t) => t.id !== "verificado" || casos.some((c) => c.ficha.verificacion.estado === t.id)).map((t) => <tr><th scope="row">{t.nombre}</th><td>{SIGNIFICA[t.id]}</td></tr>)}</tbody>
   </table></div>
   <p>Un caso sin confirmar dice quién falta que lo confirme y a qué fecha. Lo revisamos cada 30 días.</p>
 
