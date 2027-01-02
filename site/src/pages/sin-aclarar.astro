@@ -1,0 +1,21 @@
+---
+import FilaCaso from "../components/FilaCaso.astro";
+import Base from "../layouts/Base.astro";
+import { sinAclarar } from "../lib/registro.ts";
+---
+<Base titulo="Casos sin aclarar" descripcion="Filtraciones de datos informadas en Perú que siguen sin aclararse, con lo que respondió cada entidad.">
+  <h1>Casos sin aclarar</h1>
+  <div class="intro">
+    <p>Alguien informó estas filtraciones, pero falta que la entidad o una autoridad las aclare. Que un caso esté aquí <strong>no significa que haya ocurrido</strong>.</p>
+    <p>Los difundimos porque son de interés público, y los volvemos a revisar cada 30 días. Si representas a una de estas entidades, <a href="/rectificacion/">envía tu respuesta</a> y la publicaremos en la ficha.</p>
+  </div>
+  {sinAclarar.length === 0 ? <p>No hay casos sin aclarar publicados.</p> : (
+    <ol>{sinAclarar.map((caso) => <li><FilaCaso caso={caso} nivel="h2" /></li>)}</ol>
+  )}
+</Base>
+
+<style>
+  h1 { font-size: var(--t-portada); font-weight: 800; letter-spacing: -0.035em; margin-block: var(--e4); }
+  .intro { display: grid; gap: var(--e3); margin-bottom: var(--e5); }
+  ol { display: grid; gap: var(--e2); }
+</style>

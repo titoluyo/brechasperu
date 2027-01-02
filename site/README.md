@@ -80,10 +80,6 @@ Las vistas con borradores nunca se indexan.
 | Variable | `CLOUDFLARE_ACCOUNT_ID` | ID de la cuenta |
 | Variable | `SITIO_BORRADORES` | Opcional. `1` despliega también los borradores |
 
-El proyecto se crea una sola vez:
-
-```bash
-npx wrangler@4.177.0 pages project create brechasperu --production-branch produccion
-```
+El flujo crea el proyecto `brechasperu` en Pages la primera vez.
 
 Siempre se despliega como vista previa, en `vista-previa.brechasperu.pages.dev` si el nombre está libre. **Esa dirección es pública**: antes de usar `SITIO_BORRADORES=1`, conviene protegerla con Cloudflare Access. Además, para llegar al dominio definitivo, `brechas.org.pe`, hay que cambiar `--branch=vista-previa` en `sitio.yml` y agregar el dominio al proyecto de Pages (Custom domains).

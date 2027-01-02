@@ -60,6 +60,12 @@ jobs:
         with:
           name: sitio
           path: sitio
+      # Crea el proyecto la primera vez. Si ya existe, falla y se sigue.
+      - run: npx --yes wrangler@4.177.0 pages project create brechasperu --production-branch=produccion
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       - run: npx --yes wrangler@4.177.0 pages deploy sitio --project-name=brechasperu --branch=vista-previa
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

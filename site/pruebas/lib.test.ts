@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { diasEntre, fechaCorta, fechaLarga, numero } from "../src/lib/formato.ts";
-import { masGraves, textoFalta, textoRiesgo, trazoCita, trazoDato, trazoEstado } from "../src/lib/textos.ts";
+import { masGraves, textoAclaracion, textoFalta, textoRiesgo, trazoCita, trazoDato, trazoEstado } from "../src/lib/textos.ts";
 import { esVisible } from "../src/lib/visibilidad.ts";
 
 test("solo lo publicado se ve, salvo que se pidan borradores; lo retirado nunca", () => {
@@ -35,6 +35,21 @@ test("la advertencia dice quién falta y a qué fecha", () => {
     "Sin confirmación de la entidad ni de una autoridad al 1 de enero de 2027",
   );
   assert.equal(textoFalta(base), null);
+});
+
+test("la aclaración dice qué recogen las fuentes, sin afirmar que la entidad calló", () => {
+  type Args = Parameters<typeof textoAclaracion>[0];
+  const caso = (citas: [string, string][], falta = true) => ({
+    verificacion: { estado: "reportado", fecha: "2027-01-01", ...(falta && { falta_confirmar: ["entidad", "autoridad"] }) },
+    fuentes: [{ citas: citas.map(([rol, postura]) => ({ emisor: { rol }, postura })) }],
+  }) as unknown as Args;
+  const texto = (...citas: [string, string][]) => textoAclaracion(caso(citas)) ?? "";
+  assert.equal(texto(["atacante", "afirma"]), "Al 1 de enero de 2027, las fuentes citadas no recogen que la entidad haya confirmado ni descartado lo informado.");
+  assert.match(texto(["autoridad", "niega"]), /^Al 1 de enero/);
+  assert.match(texto(["entidad", "contexto"]), /^La entidad se pronunció, pero/);
+  assert.match(texto(["entidad", "contexto"], ["entidad", "niega"]), /^La entidad niega lo informado/);
+  assert.match(texto(["entidad", "afirma"], ["entidad", "niega"]), /versiones distintas/);
+  assert.equal(textoAclaracion(caso([["entidad", "afirma"]], false)), null);
 });
 
 test("el trazo no presenta como firme lo que no está confirmado", () => {

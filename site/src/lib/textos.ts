@@ -22,6 +22,20 @@ export function textoFalta({ falta_confirmar, fecha }: Brecha["verificacion"]): 
   return `Sin confirmación de ${lista.join(" ni de ")} al ${fechaLarga(fecha)}`;
 }
 
+/**
+ * Qué dijo la entidad en un caso sin confirmar del todo. Solo cuenta lo que recogen las fuentes citadas:
+ * no dice que la entidad calló, porque pudo responder en otro lugar.
+ */
+export function textoAclaracion({ verificacion, fuentes }: Pick<Brecha, "verificacion" | "fuentes">): string | null {
+  if (!verificacion.falta_confirmar?.length) return null;
+  const posturas = new Set(fuentes.flatMap((f) => f.citas).filter((c) => c.emisor.rol === "entidad").map((c) => c.postura));
+  const fecha = fechaLarga(verificacion.fecha);
+  if (posturas.has("afirma") && posturas.has("niega")) return `Las fuentes citadas recogen versiones distintas de la entidad. Al ${fecha}, el caso sigue sin aclararse.`;
+  if (posturas.has("niega")) return `La entidad niega lo informado. Al ${fecha}, las fuentes citadas no recogen que una autoridad lo haya confirmado ni descartado.`;
+  if (posturas.size) return `La entidad se pronunció, pero al ${fecha} las fuentes citadas no recogen que haya confirmado ni descartado lo informado.`;
+  return `Al ${fecha}, las fuentes citadas no recogen que la entidad haya confirmado ni descartado lo informado.`;
+}
+
 /** Cómo se dibuja la línea lateral: quién sostiene lo que se lee. */
 export type Trazo = "firme" | "discontinuo" | "punteado" | "doble";
 

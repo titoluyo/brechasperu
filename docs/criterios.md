@@ -30,6 +30,7 @@ Un caso entra si cumple todo esto:
 - Nunca «incumplió la ley» ni «no notificó a tiempo». Se cuentan días entre hechos con fecha y fuente.
 - Desconocido no es negativo. «No encontramos un comunicado al 5 de marzo», no «guardó silencio».
 - Un caso sin confirmar dice quién falta que confirme y a qué fecha, también en el listado. Se revisa cada 30 días.
+- Su ficha abre con una aclaración: si las fuentes recogen que la entidad confirmó, negó o no se definió, por qué se difunde y cómo puede responder. El sitio la redacta a partir de las citas. Estos casos tienen además su propia sección, `/sin-aclarar/`.
 
 ## Puntajes
 

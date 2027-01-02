@@ -3,8 +3,9 @@ import FilaCaso from "../components/FilaCaso.astro";
 import Leyenda from "../components/Leyenda.astro";
 import Base from "../layouts/Base.astro";
 import { absoluta } from "../config.ts";
-import { casos } from "../lib/registro.ts";
-const recientes = casos.slice(0, 8);
+import { aclarados, casos, sinAclarar } from "../lib/registro.ts";
+const recientes = aclarados.slice(0, 8);
+const dudosos = sinAclarar.slice(0, 4);
 ---
 <Base descripcion="Registro público de brechas de seguridad y exposición de datos personales en Perú, con la fuente de cada afirmación."
   datos={{ "@type": "WebSite", name: "brechasperu", url: absoluta("/"), inLanguage: "es-PE" }}>
@@ -24,11 +25,19 @@ const recientes = casos.slice(0, 8);
       <p>Una persona revisa cada ficha antes de que aparezca aquí.</p>
     </section>
   ) : (
-    <section class="bloque" aria-labelledby="recientes">
+    <>
+    {recientes.length > 0 && <section class="bloque" aria-labelledby="recientes">
       <h2 id="recientes">Casos más recientes</h2>
       <ol>{recientes.map((caso) => <li><FilaCaso caso={caso} /></li>)}</ol>
       {casos.length > recientes.length && <p class="mas"><a href="/brechas/">Ver y filtrar los {casos.length} casos</a></p>}
-    </section>
+    </section>}
+    {dudosos.length > 0 && <section class="bloque" aria-labelledby="dudosos">
+      <h2 id="dudosos">Sin aclarar</h2>
+      <p>Alguien informó estas filtraciones, pero falta que la entidad o una autoridad las aclare.</p>
+      <ol>{dudosos.map((caso) => <li><FilaCaso caso={caso} /></li>)}</ol>
+      {sinAclarar.length > dudosos.length && <p class="mas"><a href="/sin-aclarar/">Ver los {sinAclarar.length} casos sin aclarar</a></p>}
+    </section>}
+    </>
   )}
 </Base>
 

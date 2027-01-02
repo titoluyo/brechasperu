@@ -63,6 +63,10 @@ export const casos: Caso[] = brechas
   }))
   .sort((a, b) => b.ficha.fechas.publicacion.localeCompare(a.ficha.fechas.publicacion) || a.ficha.id.localeCompare(b.ficha.id));
 
+/** Siguen abiertos, con fecha para volver a revisarlos. Un desmentido no entra: la entidad ya respondió. */
+export const sinAclarar: Caso[] = casos.filter((c) => c.ficha.verificacion.proxima_revision);
+export const aclarados: Caso[] = casos.filter((c) => !sinAclarar.includes(c));
+
 export const cambios: Novedad[] = novedades(casos.map((c) => c.ficha), brechas.filter((b) => b.estado_editorial === "retirado"));
 
 export const metodo = puntajes.metodo;

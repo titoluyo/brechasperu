@@ -2,7 +2,7 @@
 import FilaCaso from "../../components/FilaCaso.astro";
 import Base from "../../layouts/Base.astro";
 import { normalizar } from "../../lib/filtros.ts";
-import { casos, nombreTipo, porGravedad, termino } from "../../lib/registro.ts";
+import { casos, nombreTipo, porGravedad, sinAclarar, termino } from "../../lib/registro.ts";
 import { NIVELES } from "../../lib/textos.ts";
 
 const grave = new Map(porGravedad.map((c, i) => [c.ficha.id, i]));
@@ -39,6 +39,7 @@ const controles: [nombre: string, etiqueta: string, todos: string, lista: Opcion
 ---
 <Base titulo="Todos los casos" descripcion="Listado de filtraciones de datos reportadas en Perú, con filtros por año, riesgo, verificación, sector y tipo de dato.">
   <h1>Todos los casos</h1>
+  {sinAclarar.length > 0 && <p class="aviso">Incluye {sinAclarar.length} sin aclarar. También están <a href="/sin-aclarar/">en su propia sección</a>.</p>}
   {casos.length === 0 ? <p>Todavía no hay casos publicados.</p> : (
     <>
       <form id="filtros" class="chica" hidden>
@@ -72,6 +73,7 @@ const controles: [nombre: string, etiqueta: string, todos: string, lista: Opcion
 
 <style>
   h1 { font-size: var(--t-portada); font-weight: 800; letter-spacing: -0.035em; margin-block: var(--e4); }
+  .aviso { margin-bottom: var(--e4); }
   form { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr)); gap: var(--e3); }
   form[hidden] { display: none; }
   label { display: grid; gap: var(--e1); font-weight: 650; align-content: start; }
