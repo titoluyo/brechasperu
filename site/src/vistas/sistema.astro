@@ -9,7 +9,7 @@ import Base from "../layouts/Base.astro";
 import { casos } from "../lib/registro.ts";
 import { textoRiesgo } from "../lib/textos.ts";
 
-const colores = ["fondo", "relieve", "tinta", "tenue", "linea", "morado", "muy-alto", "alto", "medio", "bajo", "potencial"];
+const colores = ["fondo", "relieve", "tinta", "tenue", "linea", "marca", "muy-alto", "alto", "medio", "bajo", "potencial"];
 const unicos = <T,>(lista: T[], clave: (x: T) => string) => [...new Map(lista.map((x) => [clave(x), x])).values()];
 const riesgos = unicos(casos.map((c) => c.puntajes.riesgo), textoRiesgo);
 const estados = unicos(casos, (c) => c.ficha.verificacion.estado);
@@ -21,7 +21,7 @@ const citas = unicos(
 ---
 <Base titulo="Sistema de diseño" descripcion="Piezas visuales del sitio.">
   <h1>Sistema de diseño</h1>
-  <p>Las piezas se muestran con fichas reales. El morado es de la marca y el foco; los tonos de riesgo, solo del riesgo.</p>
+  <p>Las piezas se muestran con fichas reales. El rojo es de la marca y el foco; los tonos de riesgo, solo del riesgo.</p>
 
   <section><h2>Color</h2><ul class="colores chica">{colores.map((c) => <li><span class={`muestra m-${c}`}></span>{c}</li>)}</ul></section>
   <section><h2>Quién lo sostiene</h2><Leyenda /></section>
@@ -42,7 +42,7 @@ const citas = unicos(
   .m-tinta { background: var(--tinta); }
   .m-tenue { background: var(--tenue); }
   .m-linea { background: var(--linea); }
-  .m-morado { background: var(--morado); }
+  .m-marca { background: var(--marca); }
   .m-muy-alto { background: var(--muy-alto); }
   .m-alto { background: var(--alto); }
   .m-medio { background: var(--medio); }

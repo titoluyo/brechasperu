@@ -55,12 +55,12 @@ La confianza de `puntajes.py` no se muestra: junto a «sin confirmación», un n
 
 ## Diseño
 
-Sigue lo que comparten [brechas.es](https://brechas.es) (código MIT, de midudev) y su edición argentina, [brechasar.com](https://brechasar.com): barra lateral por grupos, portada con el nombre en serif, cuatro casos destacados, tabla con buscador, accesos por faceta, ficha angosta para leer y pie en columnas. El código, los iconos y la marca son propios. Las letras son Source Serif 4 e Inter (OFL), servidas desde el sitio.
+Sigue lo que comparten [brechas.es](https://brechas.es) (código MIT, de midudev) y su edición argentina, [brechasar.com](https://brechasar.com): barra lateral por grupos, portada con el nombre en serif, cuatro casos destacados, tabla con buscador, accesos por faceta, ficha angosta para leer y pie en columnas. La huella del logo y sus efectos están adaptados de brechas.es, en blanco sobre rojo; el aviso de su licencia está en `public/licencias.txt` y no se puede quitar. El resto del código y los iconos son propios. Las letras son Source Serif 4 e Inter (OFL), servidas desde el sitio.
 
 Lo que no viene de ellos:
 
 - La línea lateral dice quién sostiene lo que se lee: continua si lo confirma la entidad o una autoridad, discontinua si lo informa la prensa, punteada si solo lo afirma el atacante y doble si la entidad lo niega. Siempre va con un texto que lo repite.
-- El riesgo confirmado lleva color; el potencial, gris. Esos tonos no se usan para nada más, y el morado queda para la marca y el foco.
+- El riesgo confirmado lleva color; el potencial, gris. Esos tonos no se usan para nada más, salvo el rojo de la marca, que es otro.
 - Las entidades llevan iniciales, no su logotipo.
 - El menú en pantallas angostas es un `popover`, sin JavaScript.
 

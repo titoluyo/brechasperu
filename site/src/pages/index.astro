@@ -3,7 +3,7 @@ import Avatar from "../components/Avatar.astro";
 import Icono from "../components/Icono.astro";
 import Leyenda from "../components/Leyenda.astro";
 import ListaCasos from "../components/ListaCasos.astro";
-import Marca from "../components/Marca.astro";
+import Huella from "../components/Huella.astro";
 import Pestanas from "../components/Pestanas.astro";
 import Riesgo from "../components/Riesgo.astro";
 import Verificacion from "../components/Verificacion.astro";
@@ -21,7 +21,7 @@ const explorar = facetas.filter((f) => f.clave !== "tipo");
 <Base descripcion="Registro público de filtraciones de datos personales reportadas en Perú, con la fuente de cada afirmación."
   datos={{ "@type": "WebSite", name: "brechasperu", url: absoluta("/"), inLanguage: "es-PE" }}>
   <div class="portada">
-    <Marca lado={56} />
+    <Huella lado={68} dibuja />
     <h1>brechasperu</h1>
     <p>Registro público de filtraciones de datos personales reportadas en Perú, y quién lo dice</p>
   </div>
@@ -38,7 +38,7 @@ const explorar = facetas.filter((f) => f.clave !== "tipo");
         <ol>{graves.map(({ ficha, entidad, puntajes }) => (
           <li>
             <p class="entidad"><Avatar nombre={entidad.nombre} /><span>{entidad.nombre}</span></p>
-            <h3><a href={`/brecha/${ficha.id}/`}>{ficha.titulo}</a></h3>
+            <h3><a href={`/brecha/${ficha.id}/`}><span>{ficha.titulo}</span></a></h3>
             <Verificacion verificacion={ficha.verificacion} corto />
             <p class="datos"><Riesgo riesgo={puntajes.riesgo} corto /><time class="chica tenue" datetime={ficha.fechas.publicacion}>{fechaCorta(ficha.fechas.publicacion)}</time></p>
           </li>
@@ -108,7 +108,20 @@ const explorar = facetas.filter((f) => f.clave !== "tipo");
   .destacados h3 { font-family: var(--serif); font-size: var(--t-media); font-weight: 450; line-height: 1.25; letter-spacing: -0.025em; }
   .destacados h3 a { text-decoration: none; }
   .destacados h3 a::after { content: ""; position: absolute; inset: 0; }
-  .destacados li:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; }
+  /* El título sale tachado, como en un documento censurado, y el tachado se levanta en el orden de
+     lectura. Es del color del texto, así que lo tapa aunque vaya detrás. El segundo fondo es el
+     subrayado al pasar el cursor. Adaptado de brechas.es: ver public/licencias.txt. */
+  .destacados h3 span {
+    background: linear-gradient(var(--tinta) 0 0) 100% 58% / 0 76% no-repeat, linear-gradient(var(--marca) 0 0) 0 94% / 0 2px no-repeat;
+  }
+  .destacados li:hover h3 span { background-size: 0 76%, 100% 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .destacados h3 span { transition: background-size 0.3s cubic-bezier(0.23, 1, 0.32, 1); animation: destapar 0.75s cubic-bezier(0.65, 0, 0.35, 1) 0.5s backwards; }
+    .destacados li:nth-child(2) h3 span { animation-delay: 0.64s; }
+    .destacados li:nth-child(3) h3 span { animation-delay: 0.78s; }
+    .destacados li:nth-child(4) h3 span { animation-delay: 0.92s; }
+  }
+  @keyframes destapar { from { background-size: 100% 76%, 0 2px; } }
   .datos { display: flex; flex-wrap: wrap; gap: 0 var(--e3); align-items: baseline; }
   @media (max-width: 56rem) {
     /* En pantallas angostas se desplazan de lado y asoma el siguiente. */

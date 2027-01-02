@@ -20,5 +20,5 @@ const Lista = numerados ? "ol" : "ul";
   .numerados { counter-reset: paso; }
   .numerados li { counter-increment: paso; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); }
   .numerados li > * { grid-column: 2; }
-  .numerados li::before { content: counter(paso) "."; grid-column: 1; grid-row: 1; font-family: var(--serif); font-size: 1.1875rem; font-weight: 600; line-height: 1.35; color: var(--morado); }
+  .numerados li::before { content: counter(paso) "."; grid-column: 1; grid-row: 1; font-family: var(--serif); font-size: 1.1875rem; font-weight: 600; line-height: 1.35; color: var(--marca); }
 </style>

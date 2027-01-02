@@ -1,7 +1,7 @@
 @import "@fontsource-variable/inter/wght.css";
 @import "@fontsource-variable/source-serif-4/opsz.css";
 
-/* Papel y tinta. El morado queda para la marca y el foco; los tonos de riesgo, solo para el riesgo. */
+/* Papel y tinta. El rojo de la marca y el blanco son los de Perú; los tonos de riesgo, solo para el riesgo. */
 :root {
   color-scheme: light dark;
   --fondo: #ffffff;
@@ -12,7 +12,9 @@
   --tenue: #656569;
   --linea: #e6e5e4;
   --borde: #c9c6c0;
-  --morado: #6b1c60;
+  --marca: #d91023;
+  --placa: #d91023;
+  --agua: #eeedeb;
   --muy-alto: #c9201f;
   --alto: #dd6a2a;
   --medio: #dba70f;
@@ -52,7 +54,8 @@
     --tenue: #a8a49e;
     --linea: #2f2d2a;
     --borde: #565149;
-    --morado: #e6a3d8;
+    --marca: #ff6b70;
+    --agua: #24211f;
     --muy-alto: #f2564a;
     --alto: #f08a4b;
     --medio: #e6bb3a;
@@ -83,7 +86,7 @@ strong, b { font-weight: 600; }
 svg { display: block; }
 a { color: inherit; text-decoration-color: var(--borde); text-underline-offset: 0.22em; }
 a:hover { text-decoration-color: currentColor; }
-:focus-visible { outline: 2px solid var(--morado); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--marca); outline-offset: 3px; border-radius: 2px; }
 
 input, select, button { font: inherit; letter-spacing: inherit; color: var(--tinta); }
 input:not([type="checkbox"]), select {

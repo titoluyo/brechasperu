@@ -1,7 +1,7 @@
 ---
 import "../estilos/base.css";
 import Icono from "../components/Icono.astro";
-import Marca from "../components/Marca.astro";
+import Huella from "../components/Huella.astro";
 import Navegacion from "../components/Navegacion.astro";
 import { absoluta, config } from "../config.ts";
 import { conBorradores } from "../lib/registro.ts";
@@ -47,7 +47,7 @@ const indexable = config.lanzado && !conBorradores && !error;
     <a class="saltar" href="#contenido">Ir al contenido</a>
     {conBorradores && <p class="previa">Vista previa interna. Incluye fichas en borrador que nadie ha revisado todavía.</p>}
     <header>
-      <a class="marca" href="/"><Marca />brechasperu</a>
+      <a class="marca" href="/"><Huella />brechasperu</a>
       {/* En pantallas angostas el menú es un «popover»: se abre y se cierra sin JavaScript. */}
       <button type="button" class="abrir" popovertarget="menu" aria-label="Abrir el menú"><Icono nombre="menu" lado={22} /></button>
       <nav id="menu" popover aria-label="Principal">
@@ -58,10 +58,11 @@ const indexable = config.lanzado && !conBorradores && !error;
     </header>
     <main id="contenido" class:list={["contenedor", { angosto }]}><slot /></main>
     <footer>
+      <Huella sola />
       <div class="contenedor">
         <div class="arriba">
           <div class="quien">
-            <a class="marca" href="/"><Marca />brechasperu</a>
+            <a class="marca" href="/"><Huella />brechasperu</a>
             <p>Registro público de filtraciones de datos personales reportadas en Perú</p>
           </div>
           <nav aria-label="Pie de página"><Navegacion /></nav>
@@ -69,7 +70,7 @@ const indexable = config.lanzado && !conBorradores && !error;
         <div class="abajo">
           <p>No publicamos ni enlazamos datos filtrados, y no nombramos a personas afectadas.</p>
           <p>{config.responsable ? `Dirige: ${config.responsable.nombre}. ${config.responsable.direccion}` : "Responsable y dirección: por definir antes del lanzamiento."}</p>
-          <p>Diseño basado en <a href="https://brechas.es" rel="noopener">brechas.es</a>, de midudev, y en su edición argentina, <a href="https://brechasar.com" rel="noopener">brechasar.com</a>. Son proyectos independientes de este.</p>
+          <p>Diseño y logo adaptados de <a href="https://brechas.es" rel="noopener">brechas.es</a>, de midudev (<a href="/licencias.txt">licencia MIT</a>), y de su edición argentina, <a href="https://brechasar.com" rel="noopener">brechasar.com</a>. Este es un proyecto independiente y no pertenece al Estado.</p>
         </div>
       </div>
     </footer>
@@ -79,7 +80,7 @@ const indexable = config.lanzado && !conBorradores && !error;
 <style>
   .saltar { position: absolute; inset-inline-start: 1rem; top: -4rem; padding: var(--e2) var(--e3); background: var(--superficie); z-index: 2; }
   .saltar:focus { top: 1rem; }
-  .previa { max-width: none; padding: var(--e2) 1.25rem; background: var(--morado); color: var(--fondo); font-size: var(--t-chica); font-weight: 600; }
+  .previa { max-width: none; padding: var(--e2) 1.25rem; background: var(--placa); color: #fff; font-size: var(--t-chica); font-weight: 600; }
   header { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1.25rem; }
   .marca { display: inline-flex; gap: var(--e2); align-items: center; font-family: var(--serif); font-size: var(--t-media); font-weight: 500; letter-spacing: -0.04em; text-decoration: none; }
   .abrir, .cerrar { display: grid; place-items: center; width: 2.75rem; padding: 0; border: 0; margin-inline-end: -0.75rem; }
@@ -92,7 +93,9 @@ const indexable = config.lanzado && !conBorradores && !error;
   .sin-rastreo { font-size: var(--t-mini); color: var(--tenue); }
   main { padding-block: var(--e3) var(--e6); }
 
-  footer { padding-block: var(--e5); font-size: var(--t-chica); color: var(--tenue); background: var(--relieve); }
+  footer { position: relative; overflow: hidden; padding-block: var(--e5); font-size: var(--t-chica); color: var(--tenue); background: var(--relieve); }
+  footer > :global(.huella) { position: absolute; top: -13rem; left: -16rem; width: 56rem; height: auto; color: var(--agua); pointer-events: none; }
+  footer .contenedor { position: relative; }
   .arriba { display: flex; flex-wrap: wrap; gap: var(--e5); justify-content: space-between; }
   .quien { max-width: 17rem; }
   .quien .marca { color: var(--tinta); }
