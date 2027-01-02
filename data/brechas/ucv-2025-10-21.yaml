@@ -2,10 +2,10 @@ version_esquema: 3
 id: ucv-2025-10-21
 estado_editorial: borrador
 entidad: ucv
-titulo: La Universidad César Vallejo investigó la difusión de datos de alumnos y docentes
+titulo: Un grupo difundió supuestos datos de alumnos y docentes de la Universidad César Vallejo, que dijo estar investigando
 resumen: >-
   Cutivalú, que cita a Noticias Trujillo, informó el 21 de octubre de 2025 que un grupo publicó en Telegram
-  información de la Universidad César Vallejo: nombres, códigos de estudiante, documentos y fotografías.
+  información de la Universidad César Vallejo: nombres, códigos de estudiante, documentos internos y fotografías.
   Personal de la universidad dijo a ese medio que el caso estaba bajo investigación y que no se había
   confirmado impacto en los sistemas críticos. Infobae recogió en noviembre la declaración del atacante de
   que el acceso le tomó una hora.
@@ -24,9 +24,9 @@ afectados: []
 vector: null
 verificacion:
   estado: en_verificacion
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   falta_confirmar: [entidad, autoridad]
-  proxima_revision: 2027-01-31
+  proxima_revision: 2027-02-01
   respaldo: [f1.c1, f1.c2]
 respuesta_entidad:
   comunicado_publico: {valor: ausente, respaldo: [f1.c2]}
@@ -37,7 +37,18 @@ cronologia:
     respaldo: [f1.c1, f1.c2]
   - fecha: 2025-11-10
     hecho: Infobae publica declaraciones del atacante.
-    respaldo: [f2.c1]
+    respaldo: [f2.c1, f2.c2]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las notas citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en la web un comunicado de la universidad y noticias posteriores.
+    resultado: >-
+      No encontramos ninguno sobre este caso. No revisamos las redes de la universidad.
 fuentes:
   - id: f1
     fuente: cutivalu
@@ -74,5 +85,10 @@ fuentes:
       - id: c1
         texto: "Otra intervención reciente tuvo lugar en los servidores de la Universidad César Vallejo (UCV)."
         tipo: parafrasis
+        postura: afirma
+        emisor: {rol: atacante, nombre: "Atacante entrevistado por Hildebrandt en sus Trece, citado por Infobae"}
+      - id: c2
+        texto: "Fue demasiado fácil, todo se logró en una hora"
+        tipo: textual
         postura: afirma
         emisor: {rol: atacante, nombre: "Atacante entrevistado por Hildebrandt en sus Trece, citado por Infobae"}

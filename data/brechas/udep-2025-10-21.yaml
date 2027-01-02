@@ -22,9 +22,9 @@ afectados:
 vector: null
 verificacion:
   estado: afirmado_por_atacante
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   falta_confirmar: [entidad, autoridad]
-  proxima_revision: 2027-01-31
+  proxima_revision: 2027-02-01
   respaldo: [f2.c1]
 cronologia:
   - fecha: 2025-10-21
@@ -33,6 +33,17 @@ cronologia:
   - fecha: 2025-11-10
     hecho: Infobae publica la cifra que da el atacante.
     respaldo: [f2.c1]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las notas citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en la web una versión de la universidad y noticias posteriores.
+    resultado: >-
+      No encontramos ninguna sobre este caso. No revisamos las redes de la universidad.
 fuentes:
   - id: f1
     fuente: cutivalu

@@ -2,12 +2,13 @@ version_esquema: 3
 id: municipalidad-miraflores-2026-02-10
 estado_editorial: borrador
 entidad: municipalidad-miraflores
-titulo: Cartillas tributarias de Miraflores quedaron accesibles en la web, según La Encerrona; el municipio lo niega
+titulo: Cartillas tributarias de Miraflores quedaron accesibles en la web, según La Encerrona; el municipio niega haberlas expuesto
 resumen: >-
   La Encerrona informó el 10 de febrero de 2026 que un enlace público de la web municipal permitía consultar
   cartillas tributarias de más de 60 mil personas y 2 mil empresas. La Municipalidad de Miraflores dijo que
-  identificó un acceso irregular a su aplicación de contribuyentes y lo bloqueó, pero sostuvo que esos datos
-  no fueron expuestos por ella. Pidió la intervención del Ministerio Público y anunció un proceso
+  identificó una vulneración malintencionada de su aplicación de contribuyentes y bloqueó el acceso
+  irregular, pero sostuvo que esos datos no fueron expuestos por ella. Las fuentes no coinciden en cómo
+  ocurrió. Pidió la intervención del Ministerio Público y anunció un proceso
   disciplinario interno.
 fechas:
   publicacion: 2026-02-10
@@ -23,12 +24,12 @@ datos_expuestos:
   - {tipo: direccion, respaldo: [f1.c3]}
 afectados:
   - {cifra: 60000, unidad: personas, precision: minimo, respaldo: [f1.c1]}
-vector: {tipo: exposicion_accidental, respaldo: [f1.c2]}
+vector: null
 verificacion:
   estado: en_verificacion
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   falta_confirmar: [entidad, autoridad]
-  proxima_revision: 2027-01-31
+  proxima_revision: 2027-02-01
   respaldo: [f1.c1, f1.c4]
 respuesta_entidad:
   comunicado_publico: {valor: hecho, respaldo: [f2.c1]}
@@ -40,6 +41,17 @@ cronologia:
   - fecha: 2026-02-10
     hecho: La Encerrona difunde el caso y el municipio emite un comunicado.
     respaldo: [f1.c1, f1.c4, f2.c1]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las notas citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en gob.pe y en la web una resolución de la autoridad de datos personales o del Ministerio Público, y noticias posteriores.
+    resultado: >-
+      No encontramos ninguna sobre este caso.
 fuentes:
   - id: f1
     fuente: la-republica
@@ -54,18 +66,23 @@ fuentes:
         emisor: {rol: prensa, nombre: "La Encerrona, citada por La República"}
       - id: c2
         texto: "accesible para cualquiera que tuviera el enlace o que supiera cómo modificar la URL para consultar información de terceros"
-        tipo: parafrasis
+        tipo: textual
         postura: afirma
-        emisor: {rol: prensa, nombre: "La Encerrona, citada por La República"}
+        emisor: {rol: prensa, nombre: La República}
       - id: c3
         texto: "El documento contiene el nombre completo, DNI, número de celular, dirección física, mapa del predio"
         tipo: textual
         postura: afirma
         emisor: {rol: prensa, nombre: La República}
       - id: c4
-        texto: "esta data tributaria no ha sido expuesta"
-        tipo: textual
+        texto: "sostuvo que “esta data tributaria no ha sido expuesta” por ellos"
+        tipo: parafrasis
         postura: niega
+        emisor: {rol: entidad, nombre: Municipalidad de Miraflores}
+      - id: c5
+        texto: "afirmó haber identificado “la malintencionada vulneración de la app web de los servicios para los contribuyentes”"
+        tipo: parafrasis
+        postura: contexto
         emisor: {rol: entidad, nombre: Municipalidad de Miraflores}
   - id: f2
     fuente: infobae-peru
