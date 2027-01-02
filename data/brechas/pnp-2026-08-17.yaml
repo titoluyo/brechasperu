@@ -7,8 +7,10 @@ resumen: >-
   El programa Punto Final revisó archivos difundidos en junio de 2026 en un grupo abierto de Telegram:
   capturas atribuidas a la dirección de inteligencia de la Policía y una base de ciudadanos venezolanos con,
   según el atacante, millón y medio de registros. Una muestra incluía a personas refugiadas y menores de
-  edad. El origen de esa base no quedó establecido. La Policía y Migraciones no dieron su versión; la
-  Presidencia del Consejo de Ministros negó intrusiones en sus sistemas en 2026.
+  edad. El origen de esa base no quedó establecido. La Policía no respondió a las solicitudes de entrevista,
+  aunque fuentes policiales citadas en el informe sostuvieron que en 2026 no hubo nuevos hackeos a esa
+  dirección. Migraciones no declaró, y la Presidencia del Consejo de Ministros negó intrusiones en sus
+  sistemas en 2026.
 fechas:
   publicacion: 2026-08-17
   incidente: null
@@ -27,12 +29,10 @@ afectados:
 vector: null
 verificacion:
   estado: reportado
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   falta_confirmar: [entidad, autoridad]
-  proxima_revision: 2027-01-31
+  proxima_revision: 2027-02-01
   respaldo: [f1.c2, f1.c3]
-respuesta_entidad:
-  comunicado_publico: {valor: ausente, respaldo: [f1.c4]}
 cronologia:
   - fecha: 2026-06
     hecho: Los archivos aparecen en un grupo de Telegram.
@@ -40,6 +40,17 @@ cronologia:
   - fecha: 2026-08-17
     hecho: Infobae recoge el informe de Punto Final.
     respaldo: [f1.c2, f1.c4]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir la nota de Infobae y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en la página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en las noticias y publicaciones de la Policía y de Migraciones en gob.pe, y en la web, una versión oficial y noticias posteriores.
+    resultado: >-
+      No encontramos ninguna sobre este caso. El comunicado de la Policía del 14 de agosto de 2026 trata de otro asunto.
 fuentes:
   - id: f1
     fuente: infobae-peru
@@ -70,6 +81,21 @@ fuentes:
         emisor: {rol: prensa, nombre: Infobae}
       - id: c5
         texto: "La información apareció en junio de 2026 en un grupo abierto de Telegram."
+        tipo: textual
+        postura: contexto
+        emisor: {rol: prensa, nombre: Infobae}
+      - id: c6
+        texto: "Estas fuentes sostuvieron que durante 2026 no se produjeron nuevos hackeos contra la DIRIN."
+        tipo: parafrasis
+        postura: contexto
+        emisor: {rol: prensa, nombre: "Fuentes policiales sin identificar, citadas por Infobae"}
+      - id: c7
+        texto: "la Presidencia del Consejo de Ministros señaló que la información involucrada tenía carácter secreto y negó intrusiones en sus sistemas durante 2026"
+        tipo: parafrasis
+        postura: contexto
+        emisor: {rol: entidad_relacionada, nombre: "Presidencia del Consejo de Ministros, citada por Infobae"}
+      - id: c8
+        texto: "Migraciones no ofreció declaraciones sobre el caso."
         tipo: textual
         postura: contexto
         emisor: {rol: prensa, nombre: Infobae}

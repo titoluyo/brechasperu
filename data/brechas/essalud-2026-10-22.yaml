@@ -25,14 +25,25 @@ afectados: []
 vector: null
 verificacion:
   estado: afirmado_por_atacante
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   falta_confirmar: [entidad, autoridad]
-  proxima_revision: 2027-01-31
+  proxima_revision: 2027-02-01
   respaldo: [f1.c1]
 cronologia:
   - fecha: 2026-10-22
     hecho: Un usuario publica el mensaje en un foro, según Infobae.
     respaldo: [f1.c1]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir la nota de Infobae y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en la página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en las noticias y publicaciones de EsSalud en gob.pe, y en la web, una versión de la entidad y noticias posteriores.
+    resultado: >-
+      No encontramos ninguna sobre este caso.
 fuentes:
   - id: f1
     fuente: infobae-peru

@@ -2,7 +2,7 @@ version_esquema: 3
 id: hosting-peru-2026-10-19
 estado_editorial: borrador
 entidad: hosting-peru
-titulo: Un usuario de un foro afirmó haber publicado la base de datos de Hosting Perú
+titulo: Un usuario de un foro afirmó haber vulnerado a Hosting Perú y publicó supuestos datos
 resumen: >-
   Infobae informó que el 19 de octubre de 2026 un usuario de un foro afirmó haber vulnerado a Hosting Perú y
   publicó un supuesto volcado con más de 650 mil registros, que según él incluía nombres, números de DNI y
@@ -25,14 +25,25 @@ afectados:
 vector: null
 verificacion:
   estado: afirmado_por_atacante
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   falta_confirmar: [entidad, autoridad]
-  proxima_revision: 2027-01-31
-  respaldo: [f1.c1]
+  proxima_revision: 2027-02-01
+  respaldo: [f1.c3]
 cronologia:
   - fecha: 2026-10-19
     hecho: Un usuario publica el supuesto volcado, según Infobae.
-    respaldo: [f1.c1]
+    respaldo: [f1.c3]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir la nota de Infobae y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en la página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en la web una versión de la empresa y noticias posteriores.
+    resultado: >-
+      No encontramos ninguna sobre este caso. No revisamos el sitio web ni las redes de la empresa.
 fuentes:
   - id: f1
     fuente: infobae-peru
@@ -50,3 +61,8 @@ fuentes:
         tipo: textual
         postura: contexto
         emisor: {rol: prensa, nombre: Infobae}
+      - id: c3
+        texto: "afirmó haber vulnerado a Hosting Perú y publicó un supuesto volcado de su base de datos"
+        tipo: parafrasis
+        postura: afirma
+        emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Infobae"}

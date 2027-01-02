@@ -2,12 +2,12 @@ version_esquema: 3
 id: pnp-2026-06-03
 estado_editorial: borrador
 entidad: pnp
-titulo: Un grupo ofreció 300 mil carpetas con datos de agentes de la PNP
+titulo: Un grupo puso a la venta 300 mil carpetas con supuestos datos de agentes de la PNP
 resumen: >-
   Infobae, que cita al programa Ocurre Ahora, informó el 3 de junio de 2026 que un grupo puso a la venta 300
-  mil carpetas con información de agentes policiales y datos operativos de la dirección antidrogas. El grupo
-  difundió perfiles como muestra. La nota señala que la Policía no confirmó ni descartó el hecho y que su
-  página web estaba inactiva desde ese día.
+  mil carpetas que, según ese reporte, contienen información de agentes policiales y datos operativos de la
+  dirección antidrogas. El grupo difundió perfiles como muestra. La nota señala que la Policía no confirmó
+  ni descartó el hecho y que su página web seguía inactiva desde el día del incidente, sin precisar cuál fue.
 fechas:
   publicacion: 2026-06-03
   incidente: null
@@ -22,9 +22,9 @@ afectados: []
 vector: null
 verificacion:
   estado: afirmado_por_atacante
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   falta_confirmar: [entidad, autoridad]
-  proxima_revision: 2027-01-31
+  proxima_revision: 2027-02-01
   respaldo: [f1.c1]
 respuesta_entidad:
   comunicado_publico: {valor: ausente, respaldo: [f1.c3]}
@@ -32,6 +32,17 @@ cronologia:
   - fecha: 2026-06-03
     hecho: Infobae informa de la oferta y de la falta de respuesta oficial.
     respaldo: [f1.c1, f1.c3]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir la nota de Infobae y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en la página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en las noticias y publicaciones de la Policía en gob.pe, y en la web, una versión oficial y noticias posteriores.
+    resultado: >-
+      No encontramos ninguna sobre este caso. El comunicado de la Policía del 10 de junio de 2026 trata de otro asunto.
 fuentes:
   - id: f1
     fuente: infobae-peru
