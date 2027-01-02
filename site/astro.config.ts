@@ -3,7 +3,7 @@ import { base, config, faltantes } from "./src/config.ts";
 
 const borradores = process.env.SITIO_BORRADORES === "1";
 
-const faltan = faltantes(config);
+const faltan = faltantes(config, process.env.SITIO_REPOSITORIO_PRIVADO === "true");
 if (config.lanzado && faltan.length) {
   const aviso = `Falta ${faltan.join(", ")}: ver «Lanzar» en site/README.md`;
   // En un equipo propio o en el PR de una bifurcación no están las variables: ahí solo se avisa.

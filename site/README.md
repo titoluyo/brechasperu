@@ -1,6 +1,6 @@
 # Sitio
 
-Astro estático. El JavaScript del navegador se limita al buscador, los filtros, Mis entidades y la solicitud; sin él se ven todos los casos y el menú funciona igual. Necesita Node 22.23.4 o posterior, y Python con las dependencias de `requirements-dev.txt`, porque los puntajes los calcula `scripts/puntajes.py`.
+Astro estático. El JavaScript del navegador se limita al buscador, los filtros, Mis entidades y la solicitud; sin él se ven todos los casos y el menú funciona igual. Necesita Node 22.23.4 o posterior, y Python con las dependencias de `requirements-dev.txt`, porque la construcción corre antes `scripts/validar.py`.
 
 ```bash
 npm ci
@@ -18,40 +18,40 @@ npm run dev
 - `npm run build:borradores` agrega los borradores, con un aviso en cada página. Va a otra carpeta, `dist-borradores/`.
 - Lo retirado no se ve nunca.
 
-`npm run comprobar` revisa las dos construcciones: que no se cuele ningún borrador, enlaces rotos, recursos de terceros y estilos o scripts en línea.
+`npm run comprobar` revisa las dos construcciones: que no se cuele ningún borrador, enlaces rotos, recursos de terceros y estilos o scripts en línea. También las reglas de publicación: rutas `/registro/`, desmentidos que abren con la entidad, reclamos no verificados con `noindex` y fuera del registro, y ningún enlace a GitHub.
 
 ## Dónde está cada cosa
 
 | Ruta | Contenido |
 |---|---|
-| `src/config.ts` | Dirección, plazos y lanzamiento. El responsable y el contacto llegan de variables de GitHub |
+| `src/config.ts` | Dirección, plazos y lanzamiento. El titular y el contacto llegan de variables de GitHub |
 | `src/lib/registro.ts` | Única lectura de `data/`. Las páginas usan lo que exporta |
 | `src/lib/textos.ts` | Textos y trazos que dicen quién sostiene cada cosa |
 | `src/lib/filtros.ts` | Lógica de los filtros, sin tocar la página. `src/guiones/filtros.ts` la conecta |
 | `src/lib/facetas.ts` | Por qué se puede filtrar. Lo usan los controles, las filas y los conteos de la portada |
 | `src/estilos/base.css` | Colores, tamaños y espacios |
-| `src/components/` | Piezas: caso, cita, riesgo, verificación, comunicación |
-| `src/generado/` | Puntajes y tipos del contrato. Se crea al construir y no se edita |
+| `src/components/` | Piezas: caso, cita, indicadores, verificación |
+| `src/generado/` | Tipos del contrato. Se crea al construir y no se edita |
 | `public/_headers` | Política de seguridad. Solo admite scripts y estilos propios, nunca en línea |
 
 ## Páginas
 
 | Ruta | Contenido |
 |---|---|
-| `/` | Los cuatro de mayor riesgo, los más recientes, los que siguen sin aclarar y accesos por año, riesgo, sector y dato |
-| `/brechas/` | Todos los casos, con filtros. Su estado va tras `#` en la dirección: se puede compartir y no llega al servidor |
-| `/brecha/<id>/` | Ficha: verificación, riesgo y comunicación, y cada dato con enlace a su cita |
+| `/` | Los últimos confirmados, los más recientes, los que siguen sin aclarar y accesos por año, sector y dato |
+| `/registro/` | Casos confirmados o informados por la prensa, con filtros. Su estado va tras `#` en la dirección: se puede compartir y no llega al servidor |
+| `/desmentidos/` | Los que la entidad desmintió |
+| `/sin-aclarar/` | Los que nadie aclaró y, aparte, los reclamos no verificados. Con `noindex` |
+| `/registro/<id>/` | Ficha: verificación, tres indicadores, cada dato con enlace a su cita e historial de actualizaciones |
 | `/entidad/<slug>/` | Casos de una entidad. Solo existe si tiene alguno visible |
 | `/mis-entidades/` | Cruza los casos de las entidades elegidas. La lista vive en `localStorage`; la lógica está en `src/lib/cruce.ts` |
 | `/guias/`, `/guia/<slug>/` | Qué hacer según el dato expuesto. Se editan en `src/lib/guias.ts` |
 | `/solicitud/` | Prepara una solicitud de acceso en el navegador, sin enviar nada |
-| `/criterios/`, `/puntajes/` | Resumen público de `docs/criterios.md` y `docs/puntajes.md`. Los pesos y niveles se leen de los datos; el resto del texto se actualiza a mano |
+| `/criterios/` | Resumen público de `docs/criterios.md`. Se actualiza a mano |
 | `/rectificacion/`, `/correcciones/` | Cómo pedir un cambio, y qué se corrigió o retiró |
-| `/legal/` | Responsable, alcance y privacidad |
+| `/legal/` | Titular, alcance y privacidad |
 | `/rss.xml` | Casos y correcciones. Los casos van sin fecha de publicación, porque la que conocemos es la de su divulgación |
 | `/sitemap.xml`, `/robots.txt` | Para buscadores |
-
-La confianza de `puntajes.py` no se muestra: junto a «sin confirmación», un número alto se leería como una afirmación del sitio.
 
 ## Diseño
 
@@ -60,7 +60,7 @@ Sigue lo que comparten [brechas.es](https://brechas.es) (código MIT, de midudev
 Lo que no viene de ellos:
 
 - La línea lateral dice quién sostiene lo que se lee: continua si lo confirma la entidad o una autoridad, discontinua si lo informa la prensa, punteada si solo lo afirma el atacante y doble si la entidad lo niega. Siempre va con un texto que lo repite.
-- El riesgo confirmado lleva color; el potencial, gris. Esos tonos no se usan para nada más, salvo el rojo de la marca, que es otro.
+- El único color es el rojo de la marca. Ningún caso lleva un color que lo califique.
 - Las entidades llevan iniciales, no su logotipo.
 - El menú en pantallas angostas es un `popover`, sin JavaScript.
 
@@ -78,20 +78,21 @@ Antes:
 
 1. **Abogado.** Que responda las preguntas 1 a 5 de [docs/revision-legal.md](../docs/revision-legal.md).
 2. **Correo.** En Cloudflare, Email Routing del dominio: agregar tu correo en *Destination Addresses* y confirmarlo, activar el dominio en *Onboard domain*, crear la dirección pública y enviarle una prueba desde otra cuenta.
-3. **Variables.** En GitHub, Settings → Secrets and variables → Actions → Variables. No son secretas: se muestran en la vista previa desde el siguiente despliegue, aunque el sitio no esté lanzado, y salen en los registros de Actions.
+3. **Repositorio.** Pasarlo a una organización y hacerlo privado: [docs/traslado.md](../docs/traslado.md). Mientras sea público, no se despliega a producción.
+4. **Variables.** En GitHub, Settings → Secrets and variables → Actions → Variables. No son secretas: se muestran en la vista previa desde el siguiente despliegue, aunque el sitio no esté lanzado, y salen en los registros de Actions.
 
 | Variable | Valor |
 |---|---|
-| `SITIO_RESPONSABLE` | Nombre de quien dirige el sitio |
-| `SITIO_DIRECCION` | Su dirección. Será pública: mejor un domicilio legal o de oficina |
-| `SITIO_CONTACTO` | La dirección de correo del paso 2 |
+| `SITIO_CONTACTO` | La dirección del paso 2, por ejemplo `rectificacion@brechas.org.pe`. Debe ser del dominio |
+| `SITIO_RESPONSABLE` | Opcional. Razón social y RUC, si se constituye una. Sin ella se muestra «brechasperu». Nunca un nombre personal |
+| `SITIO_DIRECCION` | Opcional. Oficina de esa empresa. Nunca un domicilio personal |
 
 El lanzamiento es un solo cambio en la rama principal:
 
-4. `lanzado: true` en `src/config.ts`, y quitar `X-Robots-Tag` del bloque `/*` de `public/_headers`. Si falta un dato o los dos no coinciden, no se despliega nada. Al terminar, producción responde en `brechasperu.pages.dev`.
-5. En Cloudflare, proyecto `brechasperu` de Pages → Custom domains: agregar `brechas.org.pe`. Antes del paso 4 no hay nada que mostrar ahí. Para `www`, una regla de redirección hacia el dominio.
-6. En el dominio, dejar **apagados** Web Analytics y Email Address Obfuscation. El primero contradice «sin rastreo» y el segundo cambia los enlaces de correo por un script.
-7. Comprobar que el dominio responde con la cabecera `Strict-Transport-Security` y sin `X-Robots-Tag`, y que `brechasperu.pages.dev` sí la lleva. Después, registrar `/sitemap.xml` en Google Search Console.
+5. `lanzado: true` en `src/config.ts`, y quitar `X-Robots-Tag` del bloque `/*` de `public/_headers`. Si falta un dato o los dos no coinciden, no se despliega nada. Al terminar, producción responde en `brechasperu.pages.dev`.
+6. En Cloudflare, proyecto `brechasperu` de Pages → Custom domains: agregar `brechas.org.pe`. Antes del paso 5 no hay nada que mostrar ahí. Para `www`, una regla de redirección hacia el dominio.
+7. En el dominio, dejar **apagados** Web Analytics y Email Address Obfuscation. El primero contradice «sin rastreo» y el segundo cambia los enlaces de correo por un script.
+8. Comprobar que el dominio responde con la cabecera `Strict-Transport-Security` y sin `X-Robots-Tag`, y que `brechasperu.pages.dev` sí la lleva. Después, registrar `/sitemap.xml` en Google Search Console.
 
 Para volver atrás, `lanzado: false`, reponer la cabecera y quitar el dominio en Pages: con `lanzado: false` ya no se despliega a producción, pero la última versión sigue en línea hasta que se quite.
 

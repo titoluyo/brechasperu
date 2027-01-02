@@ -52,9 +52,9 @@ Se exige más a la primera porque una brecha perdida no se ve, mientras que una 
 
 | Fecha | Cambio | Recuperadas | Descartadas | Solo reserva |
 |---|---|---|---|---|
-| 2027-01-01 | [Instrucciones de B-3](https://github.com/titoluyo/brechasperu/actions/runs/53184266435) | 73 de 79 (92,4 %) | 58 de 64 (90,6 %) | 27 de 27 y 19 de 21 |
-| 2027-01-01 | [Reglas para multas, cuentas de redes y país](https://github.com/titoluyo/brechasperu/actions/runs/53184431603) | 79 de 79 (100 %) | 62 de 64 (96,9 %) | 27 de 27 y 21 de 21 |
-| 2027-01-01 | [Lo mismo, repetido al activarlo](https://github.com/titoluyo/brechasperu/actions/runs/53184818535) | 78 de 79 (98,7 %) | 61 de 64 (95,3 %) | 26 de 27 y 20 de 21 |
+| 2027-01-01 | [Instrucciones de B-3](../../../actions/runs/53184266435) | 73 de 79 (92,4 %) | 58 de 64 (90,6 %) | 27 de 27 y 19 de 21 |
+| 2027-01-01 | [Reglas para multas, cuentas de redes y país](../../../actions/runs/53184431603) | 79 de 79 (100 %) | 62 de 64 (96,9 %) | 27 de 27 y 21 de 21 |
+| 2027-01-01 | [Lo mismo, repetido al activarlo](../../../actions/runs/53184818535) | 78 de 79 (98,7 %) | 61 de 64 (95,3 %) | 26 de 27 y 20 de 21 |
 
 Cómo leerlos:
 

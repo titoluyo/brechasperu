@@ -2,24 +2,30 @@
 import ListaCasos from "../components/ListaCasos.astro";
 import Pestanas from "../components/Pestanas.astro";
 import Base from "../layouts/Base.astro";
-import { sinAclarar } from "../lib/registro.ts";
+import { noVerificados, sinAclarar } from "../lib/registro.ts";
 ---
-<Base titulo="Casos sin aclarar" descripcion="Filtraciones de datos informadas en Perú que siguen sin aclararse, con lo que respondió cada entidad.">
-  <h1>Casos sin aclarar</h1>
+<Base aislada titulo="Sin aclarar" descripcion="Reportes de prensa que siguen sin aclararse, con lo que respondió cada entidad.">
+  <h1>Sin aclarar</h1>
   <div class="intro">
-    <p>Alguien informó estas filtraciones, pero falta que la entidad o una autoridad las aclare. Que un caso esté aquí <strong>no significa que haya ocurrido</strong>.</p>
+    <p>La prensa informó estos hechos, pero falta que la entidad o una autoridad los aclare. Que un caso esté aquí <strong>no significa que haya ocurrido</strong>.</p>
     <p>Los difundimos porque son de interés público, y los volvemos a revisar cada 30 días. Si representas a una de estas entidades, <a href="/rectificacion/">envía tu respuesta</a> y la publicaremos en la ficha.</p>
   </div>
-  {sinAclarar.length === 0 ? <p>No hay casos sin aclarar publicados.</p> : (
-    <>
-      <div class="pestanas"><Pestanas actual="/sin-aclarar/" /></div>
-      <ListaCasos nivel="h2" filas={sinAclarar.map((caso) => ({ caso }))} />
-    </>
-  )}
+  <div class="pestanas"><Pestanas actual="/sin-aclarar/" /></div>
+  <section aria-labelledby="prensa">
+    <h2 id="prensa">Informados por la prensa, sin confirmación</h2>
+    {sinAclarar.length ? <ListaCasos filas={sinAclarar.map((caso) => ({ caso }))} /> : <p>No hay casos en este estado.</p>}
+  </section>
+  {noVerificados.length > 0 && <section aria-labelledby="reclamos">
+    <h2 id="reclamos">Presuntos reclamos no verificados</h2>
+    <p>La prensa contó que alguien dijo tener datos de estas entidades. Nadie más lo sostiene y puede ser falso. No se suman a los casos del registro y pedimos a los buscadores que no los muestren.</p>
+    <ListaCasos filas={noVerificados.map((caso) => ({ caso }))} />
+  </section>}
 </Base>
 
 <style>
   .intro { display: grid; gap: var(--e3); margin-bottom: var(--e5); }
   .intro p { font-family: var(--serif); font-size: var(--t-lectura); line-height: 1.6; color: var(--texto); }
   .pestanas { border-bottom: 1px solid var(--linea); }
+  section { margin-top: var(--e5); }
+  section > p { margin-block: var(--e3); }
 </style>

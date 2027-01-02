@@ -3,10 +3,12 @@ import Icono from "../../components/Icono.astro";
 import ListaCasos from "../../components/ListaCasos.astro";
 import Base from "../../layouts/Base.astro";
 import { enlaceAgregar } from "../../lib/cruce.ts";
-import { entidadesConDatos, historiales, nombreTipo, termino, type Historial } from "../../lib/registro.ts";
+import { entidadesConDatos, historialAislado, historiales, nombreTipo, noVerificado, termino, type Historial } from "../../lib/registro.ts";
 export const getStaticPaths = () => historiales.map((h) => ({ params: { slug: h.entidad.slug }, props: h }));
 type Props = Historial;
-const { entidad, propios, relacionados } = Astro.props;
+const { entidad, relacionados } = Astro.props;
+const propios = Astro.props.propios.filter((c) => !noVerificado(c));
+const reclamos = Astro.props.propios.filter(noVerificado);
 const NIVEL_GOBIERNO = { nacional: "nacional", regional: "regional", local: "local", autonomo: "autónoma" };
 const datos = [
   nombreTipo(entidad.tipo) + (entidad.nivel_gobierno ? `, ${NIVEL_GOBIERNO[entidad.nivel_gobierno]}` : ""),
@@ -14,8 +16,8 @@ const datos = [
   ...(entidad.departamento ? [termino("departamento", entidad.departamento).nombre] : []),
 ];
 ---
-<Base titulo={entidad.nombre} descripcion={`Casos del registro en los que aparece ${entidad.nombre}, con su estado de verificación.`}>
-  <p><a class="volver" href="/brechas/"><Icono nombre="volver" lado={16} />Todos los casos</a></p>
+<Base aislada={historialAislado(Astro.props)} titulo={entidad.nombre} descripcion={`Casos del registro en los que aparece ${entidad.nombre}, con su estado de verificación.`}>
+  <p><a class="volver" href="/registro/"><Icono nombre="volver" lado={16} />Registro</a></p>
   <h1>{entidad.nombre}</h1>
   {entidad.alias && <p>También: {entidad.alias.join(", ")}</p>}
   <p class="tenue">{datos.join(" · ")}</p>
@@ -26,6 +28,13 @@ const datos = [
       <h2 id="casos">{propios.length === 1 ? "Un caso registrado" : `${propios.length} casos registrados`}</h2>
       <p>Figurar aquí no significa que la filtración esté confirmada. Cada caso indica quién lo sostiene.</p>
       <ListaCasos filas={propios.map((caso) => ({ caso }))} />
+    </section>
+  )}
+  {reclamos.length > 0 && (
+    <section aria-labelledby="reclamos">
+      <h2 id="reclamos">Presuntos reclamos no verificados</h2>
+      <p>La prensa contó que alguien dijo tener datos de esta entidad. Nadie más lo sostiene y puede ser falso.</p>
+      <ListaCasos filas={reclamos.map((caso) => ({ caso }))} />
     </section>
   )}
   {relacionados.length > 0 && (

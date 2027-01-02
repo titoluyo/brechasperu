@@ -1,23 +1,6 @@
 import type { Brecha } from "../generado/contrato.ts";
 import { fechaLarga } from "./formato.ts";
 
-export type Nivel = "bajo" | "medio" | "alto" | "muy_alto";
-export const NIVELES: readonly Nivel[] = ["bajo", "medio", "alto", "muy_alto"];
-export const NOMBRE_NIVEL: Record<Nivel, string> = { bajo: "bajo", medio: "medio", alto: "alto", muy_alto: "muy alto" };
-
-export interface Riesgo { confirmado: Nivel | null; potencial: Nivel | null }
-
-export function textoRiesgo({ confirmado, potencial }: Riesgo): string {
-  if (confirmado && potencial) return `Riesgo ${NOMBRE_NIVEL[confirmado]}, potencial ${NOMBRE_NIVEL[potencial]}`;
-  if (confirmado) return `Riesgo ${NOMBRE_NIVEL[confirmado]}`;
-  if (potencial) return `Riesgo potencial ${NOMBRE_NIVEL[potencial]}`;
-  return "Riesgo sin evaluar";
-}
-
-/** Para la columna que ya se titula «Riesgo». Lo potencial se sigue diciendo. */
-export const textoRiesgoCorto = (riesgo: Riesgo): string =>
-  textoRiesgo(riesgo).replace(/^Riesgo /, "").replace(/^./, (l) => l.toUpperCase());
-
 /** Quién falta que confirme y a qué fecha (sección 11.3 del plan). */
 export function textoFalta({ falta_confirmar, fecha }: Brecha["verificacion"]): string | null {
   if (!falta_confirmar?.length) return null;
@@ -66,12 +49,6 @@ export const trazoCita = (rol: string, postura: string): Trazo =>
 export function trazoDato(roles: readonly string[]): Trazo {
   const trazos = roles.map((r) => trazoCita(r, "afirma"));
   return trazos.find((t) => t === "firme") ?? trazos.find((t) => t === "discontinuo") ?? "punteado";
-}
-
-export function masGraves<T extends { riesgo?: Nivel }>(tipos: readonly T[]): T[] {
-  const nivel = (t: T) => (t.riesgo ? NIVELES.indexOf(t.riesgo) : -1);
-  const maximo = Math.max(...tipos.map(nivel));
-  return tipos.filter((t) => nivel(t) === maximo);
 }
 
 type Precision = Brecha["afectados"][number]["precision"];

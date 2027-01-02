@@ -35,6 +35,8 @@ IDENTIFICADORES = {
     "un número largo (¿tarjeta o cuenta?)": re.compile(r"(?<!\d)\d(?:[ -]?\d){12,19}(?!\d)"),
     "un enlace .onion": re.compile(r"\.onion\b"),
 }
+# El título de un desmentido abre con quién desmiente.
+ABRE_DESMINTIENDO = re.compile(r"^[^,;:()]{2,80}? desmiente ")
 # Giros que la sección 11 del plan desaconseja en texto propio.
 REDACCION = {
     "condicional sin atribuir": re.compile(r"\bhabr[ií]an?\b", re.I),
@@ -307,6 +309,12 @@ class Validador:
                     self._error(donde, f"{ruta}: parece contener {nombre}")
         propios = [("titulo", b["titulo"]), ("resumen", b["resumen"])]
         propios += [(f"cronologia[{i}]", h["hecho"]) for i, h in enumerate(b["cronologia"])]
+        if b["estado_editorial"] == "publicado":
+            estado = b["verificacion"]["estado"]
+            if estado == "desmentido" and not ABRE_DESMINTIENDO.match(b["titulo"]):
+                self._error(donde, "titulo: un caso desmentido abre con «[Entidad] desmiente …»")
+            if estado == "afirmado_por_atacante" and re.search(r"brecha", b["titulo"], re.I):
+                self._error(donde, "titulo: no puede decir «brecha» si solo lo afirma el atacante")
         for ruta, t in propios:
             for nombre, patron in REDACCION.items():
                 if m := patron.search(t):

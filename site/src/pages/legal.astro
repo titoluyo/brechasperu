@@ -5,9 +5,7 @@ import Texto from "../layouts/Texto.astro";
 ---
 <Texto titulo="Aviso legal y privacidad" descripcion="Quién responde por brechasperu, qué alcance tiene la información y qué datos de las visitas se tratan.">
   <h2>Quién responde por el sitio</h2>
-  {config.responsable
-    ? <p>Dirige brechasperu {config.responsable.nombre}, con dirección en {config.responsable.direccion}.</p>
-    : <p><strong>Falta definir quién dirige el sitio y su dirección.</strong> La Ley 26775, artículo 2, pide mostrarlos. El sitio no se lanzará sin ellos.</p>}
+  <p>Lo publica {config.titular.nombre}{config.titular.direccion && `, con dirección en ${config.titular.direccion}`}. Es una iniciativa independiente y no pertenece al Estado.</p>
   <Contacto />
 
   <h2>Qué es y qué no es</h2>
@@ -20,8 +18,12 @@ import Texto from "../layouts/Texto.astro";
   </ul>
 
   <h2>Citas, marcas y enlaces</h2>
-  <p>Citamos fragmentos breves de medios y documentos para sostener cada dato, con su autor y un enlace al original. Esos textos pertenecen a sus autores. Los nombres de las entidades se usan solo para identificarlas.</p>
+  <p>Citamos fragmentos breves de medios y documentos para sostener cada dato, con su autor y un enlace al original. Esos textos pertenecen a sus autores. </p>
+  <p>Las denominaciones sociales y marcas mencionadas pertenecen a sus respectivos titulares y se citan únicamente con fines informativos y referenciales, sin implicar afiliación ni respaldo.</p>
   <p>Los enlaces llevan a sitios de terceros, que pueden cambiar o desaparecer. No enlazamos datos filtrados.</p>
+
+  <h2>Rectificaciones y descargos</h2>
+  <p>Aceptamos descargos, actualizaciones y rectificaciones <strong>en cualquier momento y sin límite de plazo</strong>. Acusamos recibo en un máximo de {config.plazos.acuse} horas y publicamos en {config.plazos.habitual} horas, o como máximo en {config.plazos.maximo} días. Si hay evidencia razonable de un error, ocultamos la ficha mientras verificamos la fuente. <a href="/rectificacion/">Cómo pedirlo</a>.</p>
 
   <h2>Privacidad</h2>
   <ul>
@@ -30,7 +32,8 @@ import Texto from "../layouts/Texto.astro";
     <li>La <a href="/solicitud/">solicitud de acceso</a> se escribe en tu navegador. No la recibimos ni la guardamos.</li>
     <li>La lista de <a href="/mis-entidades/">Mis entidades</a> se guarda solo en tu navegador. Puedes borrarla en esa página.</li>
     <li>Cloudflare, la empresa estadounidense que aloja el sitio, recibe tu dirección IP para entregarte las páginas.</li>
-    <li>Si nos escribes, usamos tus datos solo para responderte y dejar constancia del pedido.</li>
+    <li>Si nos escribes, usamos tus datos solo para atender tu pedido. Borramos esos correos a los 30 días de cerrado el caso.</li>
+    <li>No tenemos formularios que guarden o envíen datos.</li>
   </ul>
   <p>Puedes pedir acceso a tus datos, su rectificación o su supresión, u oponerte a su uso, por el mismo canal. Si no estás de acuerdo con la respuesta, puedes reclamar ante la Autoridad Nacional de Protección de Datos Personales (Ley 29733, artículo 24).</p>
 </Texto>

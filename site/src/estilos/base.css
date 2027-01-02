@@ -1,7 +1,7 @@
 @import "@fontsource-variable/inter/wght.css";
 @import "@fontsource-variable/source-serif-4/opsz.css";
 
-/* Papel y tinta. El rojo de la marca y el blanco son los de Perú; los tonos de riesgo, solo para el riesgo. */
+/* Papel y tinta. El rojo de la marca y el blanco son los de Perú. */
 :root {
   color-scheme: light dark;
   --fondo: #ffffff;
@@ -16,11 +16,6 @@
   --huella: #f0303c;
   --placa: #19191b;
   --agua: #eeedeb;
-  --muy-alto: #c9201f;
-  --alto: #dd6a2a;
-  --medio: #dba70f;
-  --bajo: #6f8f5f;
-  --potencial: #77777c;
 
   --serif: "Source Serif 4 Variable", Georgia, serif;
   --letra: "Inter Variable", system-ui, Arial, sans-serif;
@@ -58,11 +53,6 @@
     --marca: #ff6b70;
     --placa: transparent;
     --agua: #24211f;
-    --muy-alto: #f2564a;
-    --alto: #f08a4b;
-    --medio: #e6bb3a;
-    --bajo: #93b382;
-    --potencial: #98948e;
   }
 }
 

@@ -8,8 +8,8 @@ const SIGNIFICA: Record<string, string> = {
   verificado: "Lo comprobamos con una fuente primaria.",
   en_verificacion: "Estamos buscando más fuentes.",
   reportado: "Lo informó un medio o un investigador. Nadie más lo confirma.",
-  afirmado_por_atacante: "Lo dice quien asegura tener los datos. Puede ser falso.",
-  desmentido: "La entidad lo niega. No calculamos riesgo ni comunicación.",
+  afirmado_por_atacante: "La prensa contó que alguien dijo tener los datos. Nadie más lo sostiene y puede ser falso. Va aparte, no se suma al registro y pedimos a los buscadores que no lo muestren.",
+  desmentido: "La entidad lo niega. Va en su propia lista, no se suma al registro y la ficha abre con su declaración.",
   no_confirmado: "Buscamos y no encontramos cómo confirmarlo.",
 };
 ---
@@ -39,6 +39,13 @@ const SIGNIFICA: Record<string, string> = {
   <p>Cada dato lleva una cita breve con su autor, su medio y su fecha. La línea que lo acompaña resume quién lo sostiene:</p>
   <Leyenda />
 
+  <h2>Indicadores de cada ficha</h2>
+  <ul>
+    <li><strong>Comunicado oficial encontrado:</strong> «Sí» si las fuentes citadas recogen un comunicado de la entidad. «No» quiere decir que no lo encontramos, no que no exista.</li>
+    <li><strong>Confirmación por autoridad:</strong> «Sí» si el caso está confirmado y una autoridad, como la ANPD o la SBS, afirmó hechos sobre él.</li>
+    <li><strong>Fuente primaria:</strong> de dónde parte la información: una autoridad, un comunicado oficial o la prensa formal.</li>
+  </ul>
+
   <h2>Estados de un caso</h2>
   <div class="tabla"><table>
     <thead><tr><th scope="col">Estado</th><th scope="col">Qué significa</th></tr></thead>
@@ -48,7 +55,7 @@ const SIGNIFICA: Record<string, string> = {
 
   <h2>Cómo escribimos</h2>
   <ul>
-    <li>No calificamos los hechos ni a las entidades.</li>
+    <li>No calificamos ni puntuamos los hechos ni a las entidades. Solo decimos si encontramos un comunicado oficial, si lo confirmó una autoridad y de qué tipo es la fuente.</li>
     <li>Lo desconocido se dice como desconocido. Que no encontremos un comunicado no significa que no exista.</li>
     <li>No afirmamos que una entidad incumplió la ley. Contamos los días entre hechos con fecha y fuente.</li>
   </ul>
@@ -59,7 +66,6 @@ const SIGNIFICA: Record<string, string> = {
 
   <h2>Más detalles</h2>
   <ul>
-    <li><a href="/puntajes/">Cómo calculamos el riesgo y la comunicación</a></li>
     <li><a href="/rectificacion/">Cómo pedir una corrección o enviar un descargo</a></li>
     <li><a href="/correcciones/">Qué hemos corregido</a></li>
   </ul>

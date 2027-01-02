@@ -19,7 +19,7 @@ No hay que renombrar ni reemplazar `main` sin más: la memoria del monitor está
 
 ## Validar el registro
 
-Las primeras fichas son la [semilla histórica](docs/semilla.md). Las fichas de `data/` siguen el [contrato de datos](docs/contrato.md). Los puntajes se calculan con [esta metodología](docs/puntajes.md). Para comprobarlas:
+Las primeras fichas son la [semilla histórica](docs/semilla.md). Las fichas de `data/` siguen el [contrato de datos](docs/contrato.md). Para comprobarlas:
 
 ```bash
 pip install -r requirements-dev.txt
@@ -67,7 +67,7 @@ Luego, la [agrupación](docs/agrupacion.md) decide si cada borrador es un caso n
 python monitor/agrupar.py
 ```
 
-Cada caso llega a revisión en un [pull request](docs/propuestas.md) con sus citas y puntajes. Nada se publica sin que una persona lo acepte. Las notas dudosas van a una [bandeja de revisión manual](docs/bandeja.md). Para ver las propuestas sin abrir ninguna:
+Cada caso llega a revisión en un [pull request](docs/propuestas.md) con sus citas. Nada se publica sin que una persona lo acepte. Las notas dudosas van a una [bandeja de revisión manual](docs/bandeja.md). Para ver las propuestas sin abrir ninguna:
 
 ```bash
 python monitor/proponer.py --ensayo carpeta
@@ -75,4 +75,4 @@ python monitor/proponer.py --ensayo carpeta
 
 ## Sitio
 
-Está en `site/`, hecho con Astro. Cómo ejecutarlo y desplegarlo: [site/README.md](site/README.md).
+Está en `site/`, hecho con Astro. Cómo ejecutarlo y desplegarlo: [site/README.md](site/README.md). Antes de lanzar, el repositorio debe salir de la cuenta personal y ser privado: [docs/traslado.md](docs/traslado.md).

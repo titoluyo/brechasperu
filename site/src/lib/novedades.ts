@@ -11,6 +11,15 @@ export function novedades(visibles: readonly Brecha[], retiradas: readonly Brech
   ].sort((a, b) => b.fecha.localeCompare(a.fecha));
 }
 
+/** Qué cambió en una ficha y cuándo, sin repetir lo que decía antes. */
+export function historial(b: Brecha): { fecha: string; texto: string }[] {
+  return [
+    ...(b.correcciones ?? []).map((c) => ({ fecha: c.fecha, texto: c.cambio })),
+    ...(b.descargos ?? []).map((d) => ({ fecha: d.fecha, texto: "Se incorporó el descargo de la entidad." })),
+    { fecha: b.verificacion.fecha, texto: "Se revisaron las fuentes y el estado del caso." },
+  ].sort((a, c) => c.fecha.localeCompare(a.fecha));
+}
+
 /** Último día en que la ficha cambió o se revisó. */
 export const actualizada = (b: Brecha): string =>
-  [b.verificacion.fecha, ...(b.correcciones ?? []).map((c) => c.fecha)].sort().at(-1)!;
+  historial(b)[0]!.fecha;

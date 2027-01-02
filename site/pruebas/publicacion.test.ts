@@ -1,19 +1,25 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { config, faltantes, type Config } from "../src/config.ts";
+import { faltantes, type Config } from "../src/config.ts";
 import type { Brecha } from "../src/generado/contrato.ts";
-import { actualizada, novedades } from "../src/lib/novedades.ts";
+import { actualizada, historial, novedades } from "../src/lib/novedades.ts";
 import { escaparXml, fechaRss, jsonSeguro } from "../src/lib/xml.ts";
 
 const lista: Config = {
-  url: "https://ejemplo.pe", responsable: { nombre: "Nombre", direccion: "Calle 1" }, contacto: "a@ejemplo.pe", plazos: { acuse: 2, respuesta: 7 }, lanzado: true,
+  url: "https://ejemplo.pe", titular: { nombre: "proyecto", direccion: null }, contacto: "a@ejemplo.pe", plazos: { acuse: 48, habitual: 72, maximo: 7 }, lanzado: true,
 };
 
-test("no se puede lanzar sin dirección, responsable ni contacto", () => {
-  assert.deepEqual(faltantes(lista), []);
-  assert.deepEqual(faltantes({ ...lista, url: null, responsable: null, contacto: null }), ["url", "responsable", "contacto"]);
-  assert.deepEqual(faltantes({ ...lista, url: "http://ejemplo.pe", responsable: { nombre: "Nombre", direccion: " " } }), ["url", "responsable"]);
-  assert.ok(!config.lanzado || process.env.SITIO_DESPLIEGUE !== "1" || faltantes(config).length === 0);
+test("no se puede lanzar sin dirección, correo del dominio ni repositorio privado", () => {
+  assert.deepEqual(faltantes(lista, true), []);
+  assert.deepEqual(faltantes(lista, false), ["repositorio privado"]);
+  assert.deepEqual(faltantes({ ...lista, url: null, contacto: null }, true), ["url", "contacto del dominio"]);
+  for (const contacto of ["persona@correo.pe", "a@otro-ejemplo.pe", "@ejemplo.pe"]) assert.deepEqual(faltantes({ ...lista, contacto }, true), ["contacto del dominio"]);
+});
+
+test("el historial dice qué cambió, del más reciente al más antiguo", () => {
+  const b = ficha({ correcciones: [{ fecha: "2026-03-01", cambio: "Cifra actualizada." }], descargos: [{ fecha: "2026-04-01", texto: "x" }] });
+  assert.deepEqual(historial(b).map((h) => h.fecha), ["2026-04-01", "2026-03-01", "2026-02-01"]);
+  assert.equal(historial(ficha({})).length, 1);
 });
 
 const ficha = (datos: object) => ({ id: "x-2026-01-01", titulo: "Caso X", verificacion: { estado: "reportado", fecha: "2026-02-01" }, ...datos }) as unknown as Brecha;

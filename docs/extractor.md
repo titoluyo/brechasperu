@@ -73,9 +73,9 @@ Con Haiku. Las dos primeras corridas usan las mismas 24 notas, con las que se aj
 
 | Fecha | Cambio | Casos | Citas | Válidos | Tipos | Cifras | Estado | Costo |
 |---|---|---|---|---|---|---|---|---|
-| 2027-01-01 | [Primera versión](https://github.com/titoluyo/brechasperu/actions/runs/53186665421) | 15 de 24 | 175 de 175 | 30 de 30 | 27 de 46 | 8 de 12 | no comparable | 0,10 USD |
-| 2027-01-01 | [De quién es el caso, qué no confirma una autoridad, más espacio para responder](https://github.com/titoluyo/brechasperu/actions/runs/53187439182) | 22 de 24 | 217 de 219 | 49 de 49 | 42 de 46 | 11 de 12 | 16 de 22 | 0,11 USD |
-| 2027-01-01 | [Notas reservadas, con las reglas de tarjetas y comillas](https://github.com/titoluyo/brechasperu/actions/runs/53188410778) | 14 de 15 | 132 de 134 | 24 de 24 | 33 de 41 | 5 de 5 | 10 de 14 | 0,07 USD |
+| 2027-01-01 | [Primera versión](../../../actions/runs/53186665421) | 15 de 24 | 175 de 175 | 30 de 30 | 27 de 46 | 8 de 12 | no comparable | 0,10 USD |
+| 2027-01-01 | [De quién es el caso, qué no confirma una autoridad, más espacio para responder](../../../actions/runs/53187439182) | 22 de 24 | 217 de 219 | 49 de 49 | 42 de 46 | 11 de 12 | 16 de 22 | 0,11 USD |
+| 2027-01-01 | [Notas reservadas, con las reglas de tarjetas y comillas](../../../actions/runs/53188410778) | 14 de 15 | 132 de 134 | 24 de 24 | 33 de 41 | 5 de 5 | 10 de 14 | 0,07 USD |
 
 - Parte de la mejora es del medidor: en la primera corrida no reconocía «Movistar» ni «Policía Nacional». Con esa corrección habrían sido 17 de 24.
 - Las dos citas rechazadas eran la misma y estaba bien copiada: la página cierra las comillas con «″». Ya se reconoce.

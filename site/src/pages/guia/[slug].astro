@@ -3,12 +3,12 @@ import Pasos from "../../components/Pasos.astro";
 import Texto from "../../layouts/Texto.astro";
 import { fechaLarga } from "../../lib/formato.ts";
 import { guias, REVISADAS, type Guia } from "../../lib/guias.ts";
-import { casos, termino } from "../../lib/registro.ts";
+import { principales, termino } from "../../lib/registro.ts";
 
 export const getStaticPaths = () => guias.map((guia) => ({ params: { slug: guia.slug }, props: { guia } }));
 interface Props { guia: Guia }
 const { guia } = Astro.props;
-const conCasos = guia.tipos.filter((t) => casos.some((c) => c.ficha.datos_expuestos.some((d) => d.tipo === t)));
+const conCasos = guia.tipos.filter((t) => principales.some((c) => c.ficha.datos_expuestos.some((d) => d.tipo === t)));
 ---
 <Texto titulo={guia.titulo} descripcion={`Qué hacer si se filtró: ${guia.tipos.map((t) => termino("tipo_dato", t).nombre).join(", ")}. Pasos y trámites oficiales en Perú.`}>
   <p>{guia.riesgo}</p>
@@ -26,7 +26,7 @@ const conCasos = guia.tipos.filter((t) => casos.some((c) => c.ficha.datos_expues
   {conCasos.length > 0 && (
     <>
       <h2>Casos que mencionan estos datos</h2>
-      <ul>{conCasos.map((t) => <li><a href={`/brechas/#dato=${t}`}>{termino("tipo_dato", t).nombre}</a></li>)}</ul>
+      <ul>{conCasos.map((t) => <li><a href={`/registro/#dato=${t}`}>{termino("tipo_dato", t).nombre}</a></li>)}</ul>
     </>
   )}
 

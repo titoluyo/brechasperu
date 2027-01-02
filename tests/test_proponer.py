@@ -199,7 +199,7 @@ def test_caso_nuevo_completo(tmp_path, registro):
     assert registro.errores(archivos) == []
     assert p["head"]["ref"].startswith("monitor/")
     assert p["body"].count("se filtraron los DNI") == 2, "cada cita una vez"
-    assert "- [ ] Abrió cada fuente" in p["body"] and "| Confianza |" in p["body"]
+    assert "- [ ] Abrió cada fuente" in p["body"] and "untaje" not in p["body"]
 
 
 def test_entidad_incompleta_va_como_borrador(tmp_path, capsys, registro):
@@ -222,7 +222,7 @@ def test_novedad_de_una_ficha(tmp_path):
     pr.correr(base(tmp_path, [[("BCP", nota)]]), gh, HOY)
     (p,) = gh.prs
     assert p["title"].startswith("Novedad") and list(gh.arboles[p["head"]["sha"]]) == ["data/brechas/bcp-2024-10-31.yaml"]
-    assert "| Puntaje | Hoy | Con esta propuesta |" in p["body"]
+    assert "untaje" not in p["body"]
     assert "45 000 personas" in p["body"] and b["fuentes"][1]["citas"][0]["texto"] not in p["body"], "solo lo que agrega"
 
 

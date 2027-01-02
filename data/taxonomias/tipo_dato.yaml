@@ -1,72 +1,49 @@
 taxonomia: tipo_dato
-descripcion: Tipos de dato expuesto y nivel de riesgo que dispara cada uno
+descripcion: Tipos de dato que mencionan las fuentes
 terminos:
   - id: salud
     nombre: "Datos de salud o historia clínica"
-    riesgo: muy_alto
   - id: tarjeta_pago
     nombre: "Tarjeta con datos que permiten pagar"
-    riesgo: muy_alto
   - id: biometrico
     nombre: "Huella u otra plantilla biométrica"
-    riesgo: muy_alto
   - id: datos_menores
     nombre: "Datos de menores de edad"
-    riesgo: muy_alto
   - id: dni
     nombre: "Número de DNI"
-    riesgo: alto
   - id: imagen_documento
     nombre: "Imagen del documento de identidad"
-    riesgo: alto
   - id: carne_extranjeria
     nombre: "Carné de extranjería o pasaporte"
-    riesgo: alto
   - id: firma
     nombre: "Firma manuscrita"
-    riesgo: alto
   - id: contrasena
     nombre: "Contraseña u otra credencial"
-    riesgo: alto
   - id: clave_sol
     nombre: "Clave SOL"
-    riesgo: alto
   - id: cuenta_bancaria
     nombre: "Cuenta bancaria o CCI"
-    riesgo: alto
   - id: movimientos_financieros
     nombre: "Saldos o movimientos financieros"
-    riesgo: alto
   - id: judicial_policial
     nombre: "Datos judiciales o policiales"
-    riesgo: alto
   - id: nombre
     nombre: "Nombre"
-    riesgo: medio
   - id: telefono
     nombre: "Teléfono"
-    riesgo: medio
   - id: direccion
     nombre: "Dirección"
-    riesgo: medio
   - id: fecha_nacimiento
     nombre: "Fecha de nacimiento"
-    riesgo: medio
   - id: fotografia
     nombre: "Fotografía"
-    riesgo: medio
   - id: laboral_educativo
     nombre: "Datos laborales o educativos"
-    riesgo: medio
   - id: placa_vehicular
     nombre: "Placa vehicular"
-    riesgo: medio
   - id: compras
     nombre: "Compras o consumos"
-    riesgo: medio
   - id: perfil
     nombre: "Otros datos de perfil"
-    riesgo: medio
   - id: correo
     nombre: "Correo electrónico"
-    riesgo: bajo

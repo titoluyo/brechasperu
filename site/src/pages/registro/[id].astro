@@ -1,29 +1,28 @@
 ---
 import Avatar from "../../components/Avatar.astro";
 import Cita from "../../components/Cita.astro";
-import Comunicacion from "../../components/Comunicacion.astro";
 import Icono from "../../components/Icono.astro";
-import Riesgo from "../../components/Riesgo.astro";
+import Indicadores from "../../components/Indicadores.astro";
 import Segun from "../../components/Segun.astro";
 import Verificacion from "../../components/Verificacion.astro";
 import Base from "../../layouts/Base.astro";
 import { absoluta } from "../../config.ts";
-import { actualizada } from "../../lib/novedades.ts";
+import { actualizada, historial } from "../../lib/novedades.ts";
 import { guiasPara } from "../../lib/guias.ts";
 import { enlaceAgregar } from "../../lib/cruce.ts";
 import { enlaceSolicitud } from "../../lib/solicitud.ts";
 import { diasEntre, fechaLarga, numero } from "../../lib/formato.ts";
-import { buscarCita, casos, fuente, nombreEntidad, termino, type Caso } from "../../lib/registro.ts";
-import { declaracionEntidad, masGraves, NOMBRE_RESPUESTA, textoAclaracion, textoCifra, trazoDato, VALOR_RESPUESTA } from "../../lib/textos.ts";
+import { buscarCita, casos, desmentido, entidadesConDatos, fuente, listaDe, nombreEntidad, noVerificado, termino, type Caso } from "../../lib/registro.ts";
+import { declaracionEntidad, NOMBRE_RESPUESTA, textoAclaracion, textoCifra, trazoDato, VALOR_RESPUESTA } from "../../lib/textos.ts";
 
 export const getStaticPaths = () => casos.map((caso) => ({ params: { id: caso.ficha.id }, props: { caso } }));
 interface Props { caso: Caso }
-const { ficha, entidad, puntajes } = Astro.props.caso;
+const { caso } = Astro.props;
+const { ficha, entidad } = caso;
+const aislada = noVerificado(caso);
 const estado = termino("verificacion", ficha.verificacion.estado).nombre;
 
 const trazo = (respaldo: readonly string[]) => `trazo trazo-${trazoDato(respaldo.map((r) => buscarCita(ficha, r).cita.emisor.rol))}`;
-const graves = masGraves(ficha.datos_expuestos.map((d) => termino("tipo_dato", d.tipo)));
-const evaluado = puntajes.riesgo.confirmado ?? puntajes.riesgo.potencial;
 const respuestas = Object.entries(ficha.respuesta_entidad ?? {}) as [keyof typeof NOMBRE_RESPUESTA, { valor: keyof typeof VALOR_RESPUESTA; respaldo: string[] }][];
 const dias = diasEntre(ficha.fechas.deteccion, ficha.fechas.aviso_publico);
 const aclaracion = textoAclaracion(ficha);
@@ -31,10 +30,14 @@ const declaracion = declaracionEntidad(ficha);
 const guias = guiasPara(ficha.datos_expuestos.map((d) => d.tipo));
 
 // El estado va dentro del título: un buscador puede mostrarlo sin el resto de la ficha.
+// El de un desmentido ya abre con quién desmiente.
+const titulo = desmentido(caso) ? ficha.titulo : `${ficha.titulo} (${estado.toLowerCase()})`;
+const lista = listaDe(caso);
+const medios = ficha.fuentes.map((f) => ({ nombre: fuente(f.fuente).nombre, fecha: f.fecha, url: f.url }));
 const datos = {
   "@type": "WebPage",
-  name: `${ficha.titulo} (${estado.toLowerCase()})`,
-  url: absoluta(`/brecha/${ficha.id}/`),
+  name: titulo,
+  url: absoluta(`/registro/${ficha.id}/`),
   inLanguage: "es-PE",
   dateModified: actualizada(ficha),
   isPartOf: { "@type": "WebSite", name: "brechasperu", url: absoluta("/") },
@@ -43,51 +46,36 @@ const datos = {
   })),
   breadcrumb: {
     "@type": "BreadcrumbList",
-    itemListElement: [["Todos los casos", "/brechas/"], [entidad.nombre, `/entidad/${entidad.slug}/`], [ficha.titulo, `/brecha/${ficha.id}/`]]
+    itemListElement: [lista, [entidad.nombre, `/entidad/${entidad.slug}/`], [ficha.titulo, `/registro/${ficha.id}/`]]
       .map(([name, ruta], i) => ({ "@type": "ListItem", position: i + 1, name, item: absoluta(ruta!) })),
   },
 };
 ---
-<Base titulo={`${ficha.titulo} (${estado.toLowerCase()})`} descripcion={`${estado}. ${ficha.titulo}.`} datos={datos} angosto>
-  <a class="volver" href="/brechas/"><Icono nombre="volver" lado={16} />Todos los casos</a>
+<Base titulo={titulo} descripcion={`${estado}. ${ficha.titulo}.`} datos={datos} aislada={aislada} angosto>
+  <a class="volver" href={lista[1]}><Icono nombre="volver" lado={16} />{lista[0]}</a>
   <div class="inicio">
     <p class="entidad"><Avatar nombre={entidad.nombre} /><a href={`/entidad/${entidad.slug}/`}>{entidad.nombre}</a></p>
     <p class="chica tenue">{termino("sector", entidad.sector).nombre} · Publicado por primera vez el <time datetime={ficha.fechas.publicacion}>{fechaLarga(ficha.fechas.publicacion)}</time></p>
+    {aislada && <p class="rotulo">{estado}</p>}
     <h1>{ficha.titulo}</h1>
   </div>
 
   {aclaracion && (
-    <aside class="aclaracion" aria-label="Aclaración">
-      <p><strong>{aclaracion}</strong></p>
+    <aside class="aclaracion" aria-label="Postura de la entidad">
       {declaracion && <div><p class="chica tenue">Lo que declaró la entidad:</p><Cita nota={declaracion.nota} cita={declaracion.cita} /></div>}
+      <p class="dicho"><strong>{aclaracion}</strong></p>
       <p>Lo difundimos porque es de interés público. Si representas a la entidad, <a href="/rectificacion/">envía tu respuesta</a> y la publicaremos aquí.</p>
     </aside>
   )}
 
-  <div class="ejes">
-    <section aria-labelledby="verificacion">
-      <h2 id="verificacion">Verificación</h2>
-      <Verificacion verificacion={ficha.verificacion} />
-    </section>
-    <section aria-labelledby="riesgo">
-      <h2 id="riesgo">Riesgo para las personas</h2>
-      <Riesgo riesgo={puntajes.riesgo} />
-      <p class="chica tenue">
-        {evaluado ? `Lo más delicado que se menciona: ${graves.map((g) => g.nombre.replace(/^./, (l) => l.toLowerCase()).replace(/\bdni\b/i, "DNI")).join(", ")}.`
-          : ficha.verificacion.estado === "desmentido" ? "No se evalúa porque la entidad lo desmintió."
-          : "Las fuentes no permiten evaluarlo."}
-      </p>
-    </section>
-    <section aria-labelledby="comunicacion">
-      <h2 id="comunicacion">Cómo comunicó la entidad</h2>
-      <Comunicacion comunicacion={puntajes.comunicacion} />
-    </section>
-  </div>
-
-  <p class="chica tenue nota">El riesgo y la comunicación son una valoración nuestra. <a href="/puntajes/">Cómo se calculan</a></p>
+  <dl class="ejes">
+    <div><dt>Verificación</dt><dd><Verificacion verificacion={ficha.verificacion} /></dd></div>
+    <Indicadores caso={caso} />
+  </dl>
 
   <section aria-labelledby="que-paso">
     <h2 id="que-paso">Qué se sabe</h2>
+    <p class="chica tenue segun">Según reportaron {medios.map((m, i) => <Fragment>{i > 0 && "; "}<a href={m.url} rel="noopener nofollow">{m.nombre}</a>, el {fechaLarga(m.fecha)}</Fragment>)}:</p>
     <p class="lectura">{ficha.resumen}</p>
     {ficha.vector && (
       <p class={`${trazo(ficha.vector.respaldo)} via`}>{termino("vector", ficha.vector.tipo).nombre}<br /><Segun ficha={ficha} respaldo={ficha.vector.respaldo} /></p>
@@ -105,7 +93,7 @@ const datos = {
 
   <section aria-labelledby="que-hacer">
     <h2 id="que-hacer">Si crees que tus datos están aquí</h2>
-    <p>No podemos saberlo. Puedes <a href={enlaceSolicitud(entidad.nombre)}>preguntárselo a {entidad.nombre}</a> o <a href={enlaceAgregar(entidad.slug)}>cruzar este caso con los de otras entidades</a>.</p>
+    <p>No podemos saberlo. Puedes <a href={enlaceSolicitud(entidad.nombre)}>preguntárselo a {entidad.nombre}</a>{entidadesConDatos.includes(entidad) && <> o <a href={enlaceAgregar(entidad.slug)}>cruzar este caso con los de otras entidades</a></>}.</p>
     {guias.length > 0 && (
       <>
         <p class="nota">Por precaución, mira qué hacer si se trata de:</p>
@@ -189,12 +177,10 @@ const datos = {
       <ol class="tiempo">{ficha.contraste.map((c) => <li><time class="chica" datetime={c.fecha}>{fechaLarga(c.fecha)}</time><p>{c.accion}{c.resultado && ` ${c.resultado}`}</p></li>)}</ol>
     </section>
   )}
-  {ficha.correcciones && (
-    <section aria-labelledby="correcciones">
-      <h2 id="correcciones">Correcciones</h2>
-      <ol class="tiempo">{ficha.correcciones.map((c) => <li><time class="chica" datetime={c.fecha}>{fechaLarga(c.fecha)}</time><p>{c.cambio}</p></li>)}</ol>
-    </section>
-  )}
+  <section aria-labelledby="historial">
+    <h2 id="historial">Historial de actualizaciones</h2>
+    <ol class="tiempo">{historial(ficha).map((h) => <li><time class="chica" datetime={h.fecha}>{fechaLarga(h.fecha)}</time><p>{h.texto}</p></li>)}</ol>
+  </section>
   <p class="error">¿Hay un error o representas a la entidad? <a href="/rectificacion/">Pide una corrección o envía tu versión</a>.</p>
 </Base>
 
@@ -207,11 +193,11 @@ const datos = {
   section > h2 { margin-bottom: var(--e3); }
   .aclaracion { display: grid; gap: var(--e3); margin-bottom: var(--e4); padding: 1.25rem; background: var(--relieve); border: 1px solid var(--linea); border-radius: var(--radio); }
   .aclaracion > div { display: grid; gap: var(--e2); }
-  .aclaracion > p:first-child { font-family: var(--serif); font-size: var(--t-lectura); line-height: 1.45; letter-spacing: 0; }
-  .ejes { border-top: 1px solid var(--linea); }
-  .ejes section { display: grid; gap: var(--e1) var(--e4); margin: 0; padding-block: var(--e3); border-bottom: 1px solid var(--linea); }
-  .ejes h2 { margin: 0; font-family: var(--letra); font-size: var(--t-chica); font-weight: 400; line-height: 1.45; letter-spacing: inherit; color: var(--tenue); }
+  .rotulo { width: fit-content; margin-top: var(--e3); padding: var(--e1) 0.625rem; font-size: var(--t-chica); font-weight: 600; border: 1px solid var(--tenue); border-radius: var(--radio); }
+  .dicho { font-family: var(--serif); font-size: var(--t-lectura); line-height: 1.45; letter-spacing: 0; }
+  .ejes :global(dt) { color: var(--tenue); font-size: var(--t-chica); }
   .lectura { font-family: var(--serif); font-size: 1.1875rem; line-height: 1.65; letter-spacing: 0; color: var(--texto); }
+  .segun { margin-bottom: var(--e3); }
   .via, .nota { margin-top: var(--e3); }
   .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: var(--e3); }
   .guias { margin-top: var(--e2); border-top: 1px solid var(--linea); }
@@ -219,7 +205,7 @@ const datos = {
   .guias a:hover { text-decoration: underline; }
   .pila { display: grid; gap: var(--e4); }
   .cifra { font-family: var(--serif); font-size: var(--t-media); }
-  dl > div, .tiempo li { display: grid; gap: var(--e1) var(--e4); padding-block: var(--e3); border-top: 1px solid var(--linea); }
+  dl > :global(div), .tiempo li { display: grid; gap: var(--e1) var(--e4); padding-block: var(--e3); border-top: 1px solid var(--linea); }
   .tiempo time { color: var(--tenue); }
   .fuentes { display: grid; gap: var(--e5); }
   h3 { font-size: 1rem; }
@@ -227,8 +213,6 @@ const datos = {
   blockquote { margin: var(--e4) 0 0; }
   .error { margin-top: var(--e5); padding-top: var(--e3); border-top: 1px solid var(--linea); }
   @media (min-width: 40rem) {
-    .ejes section { grid-template-columns: 11rem minmax(0, 1fr); }
-    .ejes h2 { grid-row: 1 / span 2; }
-    dl > div, .tiempo li { grid-template-columns: 11rem minmax(0, 1fr); }
+    dl > :global(div), .tiempo li { grid-template-columns: 11rem minmax(0, 1fr); }
   }
 </style>

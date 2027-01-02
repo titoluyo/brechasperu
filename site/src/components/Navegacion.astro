@@ -1,13 +1,14 @@
 ---
 // El mismo índice en la barra lateral y en el pie.
-import { conBorradores } from "../lib/registro.ts";
+import { casos, conBorradores, listaDe } from "../lib/registro.ts";
 import Icono, { type Nombre } from "./Icono.astro";
 interface Props { iconos?: boolean }
 const { iconos = false } = Astro.props;
 type Enlace = [ruta: string, texto: string, icono: Nombre];
 const grupos: [titulo: string, enlaces: Enlace[]][] = [
-  ["Registro", [
-    ["/brechas/", "Todos los casos", "casos"],
+  ["Casos", [
+    ["/registro/", "Registro", "casos"],
+    ["/desmentidos/", "Desmentidos", "escudo"],
     ["/sin-aclarar/", "Sin aclarar", "duda"],
     ["/correcciones/", "Correcciones", "historial"],
     ["/rss.xml", "RSS", "rss"],
@@ -18,18 +19,18 @@ const grupos: [titulo: string, enlaces: Enlace[]][] = [
     ["/solicitud/", "Pedir mis datos", "carta"],
   ]],
   ["Proyecto", [
-    ["/criterios/", "Criterios", "escudo"],
-    ["/puntajes/", "Puntajes", "barras"],
+    ["/criterios/", "Criterios", "barras"],
     ["/rectificacion/", "Pedir una corrección", "correo"],
     ["/legal/", "Aviso legal y privacidad", "aviso"],
-    ["https://github.com/titoluyo/brechasperu", "Código fuente", "codigo"],
     ...(conBorradores ? [["/sistema/", "Sistema de diseño", "paleta"] as Enlace] : []),
   ]],
 ];
 // Una ficha pertenece al listado y una guía a las guías, aunque no estén en el índice.
-const PADRE: Record<string, string> = { brecha: "/brechas/", entidad: "/brechas/", guia: "/guias/" };
-const seccion = Astro.url.pathname.split("/")[1] ?? "";
-const actual = (ruta: string) => (Astro.url.pathname === ruta ? "page" : PADRE[seccion] === ruta ? "true" : undefined);
+const PADRE: Record<string, string> = { registro: "/registro/", entidad: "/registro/", guia: "/guias/" };
+const [, seccion = "", id] = Astro.url.pathname.split("/");
+const ficha = seccion === "registro" ? casos.find((c) => c.ficha.id === id) : undefined;
+const padre = ficha ? listaDe(ficha)[1] : PADRE[seccion];
+const actual = (ruta: string) => (Astro.url.pathname === ruta ? "page" : padre === ruta ? "true" : undefined);
 ---
 {grupos.map(([titulo, enlaces]) => (
   <div>

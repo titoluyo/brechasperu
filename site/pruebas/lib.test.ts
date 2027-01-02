@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { iniciales, diasEntre, fechaCorta, fechaLarga, numero } from "../src/lib/formato.ts";
-import { masGraves, declaracionEntidad, textoAclaracion, textoFalta, textoRiesgo, textoRiesgoCorto, trazoCita, trazoDato, trazoEstado } from "../src/lib/textos.ts";
+import { declaracionEntidad, textoAclaracion, textoFalta, trazoCita, trazoDato, trazoEstado } from "../src/lib/textos.ts";
 import { esVisible } from "../src/lib/visibilidad.ts";
 
 test("solo lo publicado se ve, salvo que se pidan borradores; lo retirado nunca", () => {
@@ -20,12 +20,6 @@ test("fechas completas e incompletas", () => {
 
 test("miles con espacio duro desde cinco cifras", () => {
   assert.deepEqual([1714, 44000, 15000000].map(numero), ["1714", "44\u00a0000", "15\u00a0000\u00a0000"]);
-});
-
-test("el riesgo no confirmado se llama potencial", () => {
-  assert.equal(textoRiesgo({ confirmado: null, potencial: "muy_alto" }), "Riesgo potencial muy alto");
-  assert.equal(textoRiesgo({ confirmado: "medio", potencial: "alto" }), "Riesgo medio, potencial alto");
-  assert.equal(textoRiesgo({ confirmado: null, potencial: null }), "Riesgo sin evaluar");
 });
 
 test("la advertencia dice quién falta y a qué fecha", () => {
@@ -72,18 +66,6 @@ test("un dato usa su mejor respaldo", () => {
   assert.equal(trazoDato(["atacante"]), "punteado");
   assert.equal(trazoDato(["atacante", "prensa"]), "discontinuo");
   assert.equal(trazoDato(["prensa", "entidad"]), "firme");
-});
-
-test("los datos más graves son todos los del nivel más alto", () => {
-  const tipos = [{ riesgo: "alto" }, { riesgo: "bajo" }, { riesgo: "alto" }] as const;
-  assert.equal(masGraves(tipos).length, 2);
-});
-
-test("la etiqueta corta del riesgo conserva lo potencial", () => {
-  assert.equal(textoRiesgoCorto({ confirmado: "alto", potencial: null }), "Alto");
-  assert.equal(textoRiesgoCorto({ confirmado: null, potencial: "muy_alto" }), "Potencial muy alto");
-  assert.equal(textoRiesgoCorto({ confirmado: "medio", potencial: "alto" }), "Medio, potencial alto");
-  assert.equal(textoRiesgoCorto({ confirmado: null, potencial: null }), "Sin evaluar");
 });
 
 test("las iniciales de una entidad omiten artículos y preposiciones", () => {

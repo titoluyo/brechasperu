@@ -1,19 +1,15 @@
 ---
 // Muestrario de piezas para quien construya las páginas siguientes. Solo existe en la vista previa.
 import Cita from "../components/Cita.astro";
-import Comunicacion from "../components/Comunicacion.astro";
 import ListaCasos from "../components/ListaCasos.astro";
 import Leyenda from "../components/Leyenda.astro";
-import Riesgo from "../components/Riesgo.astro";
+import Indicadores from "../components/Indicadores.astro";
 import Base from "../layouts/Base.astro";
 import { casos } from "../lib/registro.ts";
-import { textoRiesgo } from "../lib/textos.ts";
 
-const colores = ["fondo", "relieve", "tinta", "tenue", "linea", "marca", "muy-alto", "alto", "medio", "bajo", "potencial"];
+const colores = ["fondo", "relieve", "tinta", "tenue", "linea", "marca"];
 const unicos = <T,>(lista: T[], clave: (x: T) => string) => [...new Map(lista.map((x) => [clave(x), x])).values()];
-const riesgos = unicos(casos.map((c) => c.puntajes.riesgo), textoRiesgo);
 const estados = unicos(casos, (c) => c.ficha.verificacion.estado);
-const comunicaciones = unicos(casos.map((c) => c.puntajes.comunicacion), (c) => `${c.motivo} ${c.comparable}`);
 const citas = unicos(
   casos.flatMap((c) => c.ficha.fuentes.flatMap((nota) => nota.citas.map((cita) => ({ nota, cita })))),
   ({ cita }) => `${cita.emisor.rol} ${cita.postura === "niega"}`,
@@ -21,12 +17,11 @@ const citas = unicos(
 ---
 <Base titulo="Sistema de diseño" descripcion="Piezas visuales del sitio.">
   <h1>Sistema de diseño</h1>
-  <p>Las piezas se muestran con fichas reales. El rojo es de la marca y el foco; los tonos de riesgo, solo del riesgo.</p>
+  <p>Las piezas se muestran con fichas reales. El rojo es de la marca y el foco.</p>
 
   <section><h2>Color</h2><ul class="colores chica">{colores.map((c) => <li><span class={`muestra m-${c}`}></span>{c}</li>)}</ul></section>
   <section><h2>Quién lo sostiene</h2><Leyenda /></section>
-  <section><h2>Riesgo</h2><p class="tenue">Barras de color: confirmado. Grises: potencial.</p><ul class="pila">{riesgos.map((r) => <li><Riesgo riesgo={r} /></li>)}</ul></section>
-  <section><h2>Comunicación</h2><ul class="pila">{comunicaciones.map((c) => <li><Comunicacion comunicacion={c} /></li>)}</ul></section>
+  <section><h2>Indicadores</h2><dl class="pila"><Indicadores caso={estados[0]!} /></dl></section>
   <section><h2>Citas</h2><ul class="pila">{citas.map((c) => <li><Cita {...c} /></li>)}</ul></section>
   <section><h2>Caso en un listado</h2><ListaCasos filas={estados.map((caso) => ({ caso }))} /></section>
 </Base>
@@ -43,9 +38,4 @@ const citas = unicos(
   .m-tenue { background: var(--tenue); }
   .m-linea { background: var(--linea); }
   .m-marca { background: var(--marca); }
-  .m-muy-alto { background: var(--muy-alto); }
-  .m-alto { background: var(--alto); }
-  .m-medio { background: var(--medio); }
-  .m-bajo { background: var(--bajo); }
-  .m-potencial { background: var(--potencial); }
 </style>

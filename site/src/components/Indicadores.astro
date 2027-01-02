@@ -1,0 +1,16 @@
+---
+// Hechos comprobables en las fuentes citadas, sin calificar a la entidad ni el caso.
+import type { Caso } from "../lib/registro.ts";
+import { indicadores } from "../lib/registro.ts";
+interface Props { caso: Caso }
+const { comunicado, declaracion, autoridad, fuente } = indicadores(Astro.props.caso.ficha);
+const siNo = (v: boolean) => (v ? "Sí" : "No");
+---
+<div><dt>Comunicado oficial encontrado</dt><dd>{siNo(comunicado)}{!comunicado && declaracion && <span class="tenue">Las fuentes sí recogen una declaración de la entidad.</span>}</dd></div>
+<div><dt>Confirmación por autoridad</dt><dd>{siNo(autoridad)}</dd></div>
+<div><dt>Fuente primaria</dt><dd>{fuente}</dd></div>
+
+<style>
+  dd { font-weight: 600; }
+  span { display: block; font-size: var(--t-mini); font-weight: 400; }
+</style>

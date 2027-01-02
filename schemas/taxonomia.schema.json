@@ -45,25 +45,12 @@
             "minLength": 1,
             "pattern": "\\S"
           },
-          "riesgo": {
-            "enum": [
-              "muy_alto",
-              "alto",
-              "medio",
-              "bajo"
-            ]
-          },
           "firme": {
             "type": "boolean"
           },
           "exige_rol": {
             "type": "string",
             "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
-          },
-          "puntaje_base": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1
           }
         }
       }

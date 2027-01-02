@@ -1,5 +1,6 @@
 ---
 import { config } from "../config.ts";
+const { titular, contacto } = config;
 ---
-{config.contacto ? <p>Escribe a <a href={`mailto:${config.contacto}`}>{config.contacto}</a>{config.responsable && ` o a ${config.responsable.direccion}, a nombre de ${config.responsable.nombre}`}.</p>
-  : <p><strong>Falta definir el correo y la dirección.</strong> El sitio no se lanzará sin ellos.</p>}
+{contacto ? <p>Escribe a <a href={`mailto:${contacto}`}>{contacto}</a>{titular.direccion && ` o a ${titular.direccion}, a nombre de ${titular.nombre}`}.</p>
+  : <p><strong>Falta activar el correo.</strong> El sitio no se lanzará sin él.</p>}

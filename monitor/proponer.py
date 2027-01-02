@@ -25,7 +25,6 @@ from pathlib import Path
 import agrupar as ag
 import extraer as ex
 import fichas as fi
-import puntajes as pt
 import recolectar as rc
 import validar as va
 
@@ -83,7 +82,7 @@ def reunir(filas: list[dict], registro: set[str], rechazadas: dict[str, str] | N
                 novedades.setdefault(d.brecha, Propuesta([], d.brecha)).notas.append(f)
         elif d.decision == "nuevo":
             casos[d.brecha] = Propuesta([f])
-        else:  # también las que no agregan datos: otro medio que lo cuenta suma confianza
+        else:  # también las que no agregan datos: otro medio que lo cuenta respalda el caso
             casos[d.brecha].notas.append(f)
     propuestas = []
     for p in (*casos.values(), *novedades.values(), *sueltas):
@@ -104,7 +103,6 @@ class Registro:
         self.v = va.Validador(rc.RAIZ, hoy)
         self.v.validar()
         self.fuentes = self.v.datos["fuente"]
-        self.base = {s: self.v.tax["nivel_fuente"][f["nivel_base"]]["puntaje_base"] for s, f in self.fuentes.items()}
 
     def errores(self, archivos: dict[str, str]) -> list[str]:
         """Lo que diría scripts/validar.py con estos archivos puestos."""
@@ -115,9 +113,6 @@ class Registro:
             for ruta, texto in archivos.items():
                 (raiz / ruta).write_text(texto, "utf-8")
             return va.Validador(raiz, self.hoy).validar().errores
-
-    def puntajes(self, b: dict) -> dict:
-        return pt.puntuar(b, self.v.tax, self.base)
 
 
 def armar(p: Propuesta, reg: Registro) -> tuple[dict, dict[str, str], dict | None]:
@@ -161,22 +156,6 @@ def direccion(url: str) -> str:
 
 def _cifra(n: int) -> str:
     return f"{n:,}".replace(",", " ")
-
-
-def tabla_puntajes(ahora: dict, antes: dict | None) -> list[str]:
-    def texto(p: dict) -> list[str]:
-        r, e, c = p["riesgo"], p["escala"], p["comunicacion"]
-        return [
-            " / ".join(f"{(v or 'ninguno').replace('_', ' ')} {k}" for k, v in r.items() if v or k == "confirmado"),
-            f"nivel {e['nivel']}" + (f", {_cifra(e['cifra'])} personas ({e['respaldo'].replace('_', ' ')})" if e["cifra"] else ""),
-            f"{c['puntaje']} de 100" if c["puntaje"] is not None else f"sin puntaje ({(c.get('motivo') or '').replace('_', ' ')})",
-            f"{p['confianza']:.2f}".replace(".", ",") if p["confianza"] is not None else "nadie afirma el hecho"]
-
-    nombres, a = ("Riesgo", "Escala", "Comunicación", "Confianza"), texto(ahora)
-    if antes is None:
-        return ["| Puntaje | |", "|---|---|", *(f"| {n} | {x} |" for n, x in zip(nombres, a))]
-    return ["| Puntaje | Hoy | Con esta propuesta |", "|---|---|---|",
-            *(f"| {n} | {x} | {'igual' if x == y else f'**{y}**'} |" for n, x, y in zip(nombres, texto(antes), a))]
 
 
 def lista_verificacion() -> list[str]:
@@ -251,7 +230,6 @@ def describir(p: Propuesta, b: dict, entidad: dict | None, errores: list[str], r
         *([f"**Estado:** {estado}", ""] if not p.ficha else []),
         "### Citas" if not p.ficha else "### Citas que agrega", "", *tabla_citas(b, sostiene, {s: f["nombre"] for s, f in reg.fuentes.items()}, viejas),
         *([f"Se quitaron {quitado} datos que el modelo propuso sin una cita literal.", ""] if quitado else []),
-        *tabla_puntajes(reg.puntajes(b), reg.puntajes(antes) if antes else None), "",
         "### Antes de aceptar", "", *lista_verificacion(), "",
         "**Aceptar:** fusionar. La ficha entra como `borrador`; publicarla es cambiar `estado_editorial` a `publicado`." if not p.ficha
         else "**Aceptar:** fusionar.",

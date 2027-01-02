@@ -1,0 +1,21 @@
+---
+import ListaCasos from "../components/ListaCasos.astro";
+import Pestanas from "../components/Pestanas.astro";
+import Base from "../layouts/Base.astro";
+import { desmentidos } from "../lib/registro.ts";
+---
+<Base titulo="Casos desmentidos por la entidad" descripcion="Presuntos incidentes reportados por la prensa en Perú que la entidad desmintió, con su declaración.">
+  <h1>Desmentidos por la entidad</h1>
+  <div class="intro">
+    <p>La prensa reportó estos presuntos incidentes y la entidad los desmintió. Cada ficha abre con lo que la entidad declaró.</p>
+    <p>No se suman a los casos del registro.</p>
+  </div>
+  <div class="pestanas"><Pestanas actual="/desmentidos/" /></div>
+  {desmentidos.length === 0 ? <p>No hay casos desmentidos publicados.</p> : <ListaCasos nivel="h2" filas={desmentidos.map((caso) => ({ caso }))} />}
+</Base>
+
+<style>
+  .intro { display: grid; gap: var(--e3); margin-bottom: var(--e5); }
+  .intro p { font-family: var(--serif); font-size: var(--t-lectura); line-height: 1.6; color: var(--texto); }
+  .pestanas { border-bottom: 1px solid var(--linea); }
+</style>

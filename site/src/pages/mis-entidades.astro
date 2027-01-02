@@ -5,11 +5,12 @@ import { IDENTIFICADORES, ROLES_CON_DATOS } from "../lib/cruce.ts";
 import { normalizar } from "../lib/filtros.ts";
 import { fechaCorta } from "../lib/formato.ts";
 import { guias } from "../lib/guias.ts";
-import { buscarCita, casos, entidadesConDatos, nombreEntidad, terminos } from "../lib/registro.ts";
+import { buscarCita, desmentidos, entidadesConDatos, nombreEntidad, principales, terminos } from "../lib/registro.ts";
 import { enlaceSolicitud } from "../lib/solicitud.ts";
 import { trazoDato } from "../lib/textos.ts";
 
-const filas = casos.map((caso) => ({
+// Los reclamos no verificados no entran en el cruce.
+const filas = [...principales, ...desmentidos].map((caso) => ({
   caso,
   entidades: [caso.ficha.entidad, ...(caso.ficha.entidades_relacionadas ?? []).filter((r) => ROLES_CON_DATOS.includes(r.rol)).map((r) => r.entidad)],
   tipos: caso.ficha.datos_expuestos.map((d) => d.tipo),
@@ -28,9 +29,9 @@ const datos = terminos("tipo_dato")
 ---
 <Texto ancho titulo="Mis entidades" descripcion="Elige las entidades que tienen tus datos y mira qué podría juntar alguien con los casos del registro. La lista se queda en tu navegador.">
   <p>Elige dónde tienen tus datos: tu banco, tu operadora, tu universidad. Te mostramos qué podría juntar alguien con los casos del registro.</p>
-  {casos.length === 0 ? <p>Todavía no hay casos publicados.</p> : (
+  {filas.length === 0 ? <p>Todavía no hay casos publicados.</p> : (
     <>
-      <noscript><p>Esta página necesita JavaScript, porque el cruce se hace en tu navegador. Sin él, puedes ver <a href="/brechas/">todos los casos</a>.</p></noscript>
+      <noscript><p>Esta página necesita JavaScript, porque el cruce se hace en tu navegador. Sin él, puedes ver <a href="/registro/">el registro</a>.</p></noscript>
       <div id="herramienta" hidden>
         <p class="chica tenue">La lista se guarda solo en este navegador y no nos llega. Quien use este equipo podría verla.</p>
         <p id="sin-guardar" class="chica" hidden>Tu navegador no permite guardar la lista. Se perderá al cerrar la página.</p>
@@ -65,7 +66,7 @@ const datos = terminos("tipo_dato")
                   <h3>{t.nombre}</h3>
                   <ul>{t.en.map(({ ficha, trazo }) => (
                     <li data-en={ficha.id} class={`trazo trazo-${trazo}`}>
-                      <a href={`/brecha/${ficha.id}/#datos`}>{nombreEntidad(ficha.entidad)}, {fechaCorta(ficha.fechas.publicacion)}</a>
+                      <a href={`/registro/${ficha.id}/#datos`}>{nombreEntidad(ficha.entidad)}, {fechaCorta(ficha.fechas.publicacion)}</a>
                       <span class="chica tenue">{QUIEN[trazo]}</span>
                     </li>
                   ))}</ul>

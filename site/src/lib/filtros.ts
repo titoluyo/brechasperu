@@ -1,8 +1,8 @@
 // Filtros del listado. Corren en el navegador y su estado va en el fragmento de la dirección (#…),
 // que se puede compartir y nunca se envía al servidor.
-export const CLAVES = ["anio", "riesgo", "verificacion", "sector", "dato", "tipo"] as const;
+export const CLAVES = ["anio", "verificacion", "sector", "dato", "tipo"] as const;
 export type Clave = (typeof CLAVES)[number];
-export type Filtro = Partial<Record<Clave | "q" | "orden", string>>;
+export type Filtro = Partial<Record<Clave | "q", string>>;
 export type Fila = Record<Clave, readonly string[]> & { texto: string };
 
 export const normalizar = (s: string): string =>
@@ -20,7 +20,7 @@ export function coincide(fila: Fila, filtro: Filtro): boolean {
 export function leerFragmento(fragmento: string): Filtro | null {
   const s = fragmento.replace(/^#/, "");
   if (s && !s.includes("=")) return null;
-  const validas: readonly string[] = [...CLAVES, "q", "orden"];
+  const validas: readonly string[] = [...CLAVES, "q"];
   return Object.fromEntries([...new URLSearchParams(s)].filter(([k, v]) => v && validas.includes(k)));
 }
 

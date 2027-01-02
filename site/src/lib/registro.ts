@@ -2,30 +2,14 @@
 // que ya excluye lo que no debe verse.
 import { parse } from "yaml";
 import type { Brecha, Entidad, Fuente } from "../generado/contrato.ts";
-import puntajes from "../generado/puntajes.json";
 import { ROLES_CON_DATOS } from "./cruce.ts";
 import { novedades, type Novedad } from "./novedades.ts";
-import type { Nivel, Riesgo } from "./textos.ts";
 import { esVisible } from "./visibilidad.ts";
 
-export interface Comunicacion {
-  puntaje: number | null;
-  minimo: number | null;
-  maximo: number | null;
-  cobertura: number;
-  comparable: boolean;
-  motivo: "caso_no_confirmado" | "datos_insuficientes" | null;
-}
-export interface Puntajes {
-  riesgo: Riesgo;
-  escala: { nivel: number; cifra: number | null; respaldo: string | null };
-  comunicacion: Comunicacion;
-  confianza: number | null;
-}
 export type Nota = Brecha["fuentes"][number];
 export type Cita = Nota["citas"][number];
-export interface Caso { ficha: Brecha; entidad: Entidad; puntajes: Puntajes }
-interface Termino { id: string; nombre: string; riesgo?: Nivel; firme?: boolean }
+export interface Caso { ficha: Brecha; entidad: Entidad }
+interface Termino { id: string; nombre: string; firme?: boolean }
 
 const leer = <T>(archivos: Record<string, unknown>): T[] => Object.values(archivos).map((t) => parse(t as string) as T);
 
@@ -49,7 +33,6 @@ const fuentesPorSlug = new Map(listaFuentes.map((f) => [f.slug, f]));
 export const fuente = (slug: string): Fuente => exigir(fuentesPorSlug.get(slug), `la fuente ${slug}`);
 
 const entidadesPorSlug = new Map(listaEntidades.map((e) => [e.slug, e]));
-const calculados = puntajes.brechas as unknown as Record<string, Puntajes>;
 
 export const conBorradores = __BORRADORES__;
 
@@ -59,36 +42,47 @@ export const casos: Caso[] = brechas
   .map((ficha) => ({
     ficha,
     entidad: exigir(entidadesPorSlug.get(ficha.entidad), `la entidad ${ficha.entidad}`),
-    puntajes: exigir(calculados[ficha.id], `el puntaje de ${ficha.id}`),
   }))
   .sort((a, b) => b.ficha.fechas.publicacion.localeCompare(a.ficha.fechas.publicacion) || a.ficha.id.localeCompare(b.ficha.id));
 
-/** Siguen abiertos, con fecha para volver a revisarlos. Un desmentido no entra: la entidad ya respondió. */
-export const sinAclarar: Caso[] = casos.filter((c) => c.ficha.verificacion.proxima_revision);
-export const aclarados: Caso[] = casos.filter((c) => !sinAclarar.includes(c));
-
+/**
+ * En qué lista va cada caso. Lo que solo afirma un atacante se aparta: no cuenta en el registro ni se
+ * ofrece a los buscadores. Lo desmentido va en su propia lista.
+ */
+const estado = (c: Caso) => c.ficha.verificacion.estado;
+export const noVerificado = (c: Caso): boolean => estado(c) === "afirmado_por_atacante";
+export const desmentido = (c: Caso): boolean => estado(c) === "desmentido";
+export const listaDe = (c: Caso): [nombre: string, ruta: string] =>
+  noVerificado(c) ? ["Sin aclarar", "/sin-aclarar/"] : desmentido(c) ? ["Desmentidos", "/desmentidos/"] : ["Registro", "/registro/"];
+export const noVerificados: Caso[] = casos.filter(noVerificado);
+export const desmentidos: Caso[] = casos.filter(desmentido);
+/** Los que cuentan: confirmados, o informados por la prensa y en revisión. */
+export const principales: Caso[] = casos.filter((c) => !noVerificado(c) && !desmentido(c));
+export const confirmados: Caso[] = principales.filter((c) => termino("verificacion", estado(c)).firme);
+export const sinAclarar: Caso[] = principales.filter((c) => !confirmados.includes(c));
 export const cambios: Novedad[] = novedades(casos.map((c) => c.ficha), brechas.filter((b) => b.estado_editorial === "retirado"));
 
-export const metodo = puntajes.metodo;
 export const terminos = (taxonomia: string): Termino[] => [...exigir(taxonomias.get(taxonomia), taxonomia).values()];
-
-const NIVEL = { bajo: 1, medio: 2, alto: 3, muy_alto: 4 };
-const gravedad = ({ puntajes: p }: Caso) => [
-  p.riesgo.confirmado ? NIVEL[p.riesgo.confirmado] : 0,
-  p.riesgo.potencial ? NIVEL[p.riesgo.potencial] : 0,
-  p.escala.nivel,
-];
-/** Riesgo confirmado, luego potencial, luego escala (docs/puntajes.md). Entre iguales, el más reciente. */
-export const porGravedad: Caso[] = casos.toSorted((a, b) => {
-  const [x, y] = [gravedad(a), gravedad(b)];
-  return y[0]! - x[0]! || y[1]! - x[1]! || y[2]! - x[2]!;
-});
 
 /** La nota y la cita a las que apunta una referencia como «f1.c2». */
 export function buscarCita(ficha: Brecha, ref: string): { nota: Nota; cita: Cita } {
   const [f, c] = ref.split(".");
   const nota = exigir(ficha.fuentes.find((x) => x.id === f), `${ficha.id} ${ref}`);
   return { nota, cita: exigir(nota.citas.find((x) => x.id === c), `${ficha.id} ${ref}`) };
+}
+
+/** Hechos que se leen en las fuentes citadas. «No» quiere decir que no lo encontramos ahí. */
+export function indicadores(ficha: Brecha) {
+  const citas = ficha.fuentes.flatMap((f) => f.citas);
+  const valor = ficha.respuesta_entidad?.comunicado_publico?.valor;
+  const comunicado = valor === "hecho" || valor === "parcial";
+  const autoridad = Boolean(termino("verificacion", ficha.verificacion.estado).firme) && citas.some((c) => c.emisor.rol === "autoridad" && c.postura === "afirma");
+  return {
+    comunicado,
+    declaracion: citas.some((c) => c.emisor.rol === "entidad"),
+    autoridad,
+    fuente: autoridad && ficha.fuentes.some((f) => fuente(f.fuente).tipo === "oficial") ? "Autoridad" : comunicado ? "Comunicado oficial" : "Prensa formal",
+  };
 }
 
 export interface Historial { entidad: Entidad; propios: Caso[]; relacionados: { caso: Caso; rol: string }[] }
@@ -104,9 +98,12 @@ export const historiales: Historial[] = listaEntidades
   }))
   .filter((h) => h.propios.length || h.relacionados.length);
 
-/** Entidades cuyos datos se habrían expuesto en algún caso visible, por nombre. */
+/** Su página solo lista reclamos no verificados: tampoco se ofrece a los buscadores. */
+export const historialAislado = (h: Historial): boolean => [...h.propios, ...h.relacionados.map((r) => r.caso)].every(noVerificado);
+
+/** Entidades cuyos datos se mencionan en algún caso visible, sin los reclamos no verificados. Por nombre. */
 export const entidadesConDatos: Entidad[] = historiales
-  .filter((h) => h.propios.length || h.relacionados.some((r) => ROLES_CON_DATOS.includes(r.rol)))
+  .filter((h) => h.propios.some((c) => !noVerificado(c)) || h.relacionados.some((r) => !noVerificado(r.caso) && ROLES_CON_DATOS.includes(r.rol)))
   .map((h) => h.entidad)
   .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
 

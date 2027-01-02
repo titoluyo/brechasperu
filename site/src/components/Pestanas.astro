@@ -1,14 +1,18 @@
 ---
-import { casos, sinAclarar } from "../lib/registro.ts";
-interface Props { actual: "/brechas/" | "/sin-aclarar/" }
-const pestanas = [["/brechas/", "Todos los casos", casos.length], ["/sin-aclarar/", "Sin aclarar", sinAclarar.length]] as const;
+import { desmentidos, noVerificados, principales, sinAclarar } from "../lib/registro.ts";
+interface Props { actual: "/registro/" | "/desmentidos/" | "/sin-aclarar/" }
+const pestanas = [
+  ["/registro/", "Registro", principales.length],
+  ["/desmentidos/", "Desmentidos", desmentidos.length],
+  ["/sin-aclarar/", "Sin aclarar", sinAclarar.length + noVerificados.length],
+] as const;
 ---
 <nav aria-label="Casos">{pestanas.map(([ruta, texto, n]) => (
   <a href={ruta} aria-current={ruta === Astro.props.actual ? "true" : undefined}>{texto}<span>{n}</span></a>
 ))}</nav>
 
 <style>
-  nav { display: flex; gap: var(--e4); }
+  nav { display: flex; flex-wrap: wrap; column-gap: var(--e4); }
   a { display: flex; gap: var(--e2); align-items: center; min-height: 3rem; color: var(--tenue); font-weight: 500; text-decoration: none; border-bottom: 2px solid transparent; }
   a:hover, a[aria-current] { color: var(--tinta); }
   a[aria-current] { border-color: currentColor; }

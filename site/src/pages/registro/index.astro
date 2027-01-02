@@ -4,18 +4,16 @@ import ListaCasos from "../../components/ListaCasos.astro";
 import Pestanas from "../../components/Pestanas.astro";
 import Base from "../../layouts/Base.astro";
 import { atributos, facetas } from "../../lib/facetas.ts";
-import { casos } from "../../lib/registro.ts";
+import { confirmados, principales, sinAclarar } from "../../lib/registro.ts";
 ---
-<Base titulo="Todos los casos" descripcion="Listado de filtraciones de datos reportadas en Perú, con filtros por año, riesgo, verificación, sector y tipo de dato.">
-  <h1>Todos los casos</h1>
-  {casos.length === 0 ? <p>Todavía no hay casos publicados.</p> : (
+<Base titulo="Registro" descripcion="Filtraciones de datos confirmadas o informadas por la prensa en Perú, con filtros por año, verificación, sector y tipo de dato.">
+  <h1>Registro</h1>
+  <p class="cuantos">{confirmados.length} casos confirmados por la entidad o una autoridad, y {sinAclarar.length} que informó la prensa y siguen sin confirmación. Los desmentidos van aparte.</p>
+  {principales.length === 0 ? <p>Todavía no hay casos publicados.</p> : (
     <>
-      <div class="pestanas"><Pestanas actual="/brechas/" /></div>
+      <div class="pestanas"><Pestanas actual="/registro/" /></div>
       <form id="filtros" hidden>
         <div class="busca"><Icono nombre="buscar" /><input type="search" name="q" aria-label="Buscar por entidad o título" placeholder="Buscar entidad o título…" autocomplete="off" /></div>
-        <label><span class="solo-lector">Orden</span>
-          <select name="orden"><option value="fecha">Más recientes</option><option value="riesgo">Mayor riesgo</option></select>
-        </label>
         {facetas.map((f) => (
           <label><span class="solo-lector">{f.etiqueta}</span>
             <select name={f.clave}>
@@ -26,21 +24,22 @@ import { casos } from "../../lib/registro.ts";
         ))}
       </form>
       <div class="barra">
-        <p id="cuenta" role="status">{casos.length} casos</p>
+        <p id="cuenta" role="status">{principales.length} casos</p>
         <button type="button" data-limpiar hidden>Quitar filtros</button>
       </div>
-      <ListaCasos id="casos" nivel="h2" filas={casos.map((caso) => ({ caso, atributos: atributos(caso) }))} />
+      <ListaCasos id="casos" nivel="h2" filas={principales.map((caso) => ({ caso, atributos: atributos(caso) }))} />
       <div id="sin-resultados" hidden>
-        <p>Ningún caso coincide. Puede que no haya ocurrido, o que nadie lo haya publicado.</p>
+        <p>Ningún caso coincide. Puede que no haya ocurrido, o que nadie lo haya publicado. Mira también en <a href="/desmentidos/">Desmentidos</a> y <a href="/sin-aclarar/">Sin aclarar</a>.</p>
         <button type="button" data-limpiar>Quitar filtros</button>
       </div>
-      <p class="ayuda chica tenue">El riesgo incluye el confirmado y el potencial. Los filtros funcionan en tu navegador y no nos envían nada.</p>
+      <p class="ayuda chica tenue">Los filtros funcionan en tu navegador y no nos envían nada.</p>
       <script>import "../../guiones/filtros.ts";</script>
     </>
   )}
 </Base>
 
 <style>
+  .cuantos { margin-bottom: var(--e4); font-family: var(--serif); font-size: var(--t-lectura); line-height: 1.6; color: var(--texto); }
   .pestanas { border-bottom: 1px solid var(--linea); }
   form { display: flex; flex-wrap: wrap; gap: var(--e2); margin-top: var(--e3); }
   .busca { flex: 1 0 100%; display: flex; gap: var(--e2); align-items: center; margin-bottom: var(--e2); border-bottom: 1px solid var(--tenue); }

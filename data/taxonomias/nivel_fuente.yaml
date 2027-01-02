@@ -3,16 +3,11 @@ descripcion: Nivel de confianza inicial de una fuente
 terminos:
   - id: a
     nombre: "Nivel A"
-    puntaje_base: 0.95
   - id: b
     nombre: "Nivel B"
-    puntaje_base: 0.8
   - id: c
     nombre: "Nivel C"
-    puntaje_base: 0.6
   - id: d
     nombre: "Nivel D"
-    puntaje_base: 0.4
   - id: e
     nombre: "Nivel E"
-    puntaje_base: 0.25

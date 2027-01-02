@@ -1,26 +1,21 @@
 ---
 import { fechaCorta, fechaLarga } from "../lib/formato.ts";
 import { termino, type Caso } from "../lib/registro.ts";
-import { NIVELES } from "../lib/textos.ts";
 import Avatar from "./Avatar.astro";
 import Icono from "./Icono.astro";
-import Riesgo from "./Riesgo.astro";
 import Verificacion from "./Verificacion.astro";
 interface Props { caso: Caso; nivel?: "h2" | "h3" }
-const { ficha, entidad, puntajes } = Astro.props.caso;
+const { ficha, entidad } = Astro.props.caso;
 const Titulo = Astro.props.nivel ?? "h3";
 const { publicacion } = ficha.fechas;
-// Primero los datos más delicados; el resto se cuenta.
 const MAXIMO = 4;
-const datos = ficha.datos_expuestos.map((d) => termino("tipo_dato", d.tipo))
-  .sort((a, b) => NIVELES.indexOf(b.riesgo ?? "bajo") - NIVELES.indexOf(a.riesgo ?? "bajo"));
+const datos = ficha.datos_expuestos.map((d) => termino("tipo_dato", d.tipo));
 ---
 <article>
   <time class="fecha tenue" datetime={publicacion} title={fechaLarga(publicacion)}>{fechaCorta(publicacion)}</time>
   <p class="entidad"><Avatar nombre={entidad.nombre} /><span>{entidad.nombre}</span></p>
   <div class="caso">
-    <Titulo class="titulo"><a href={`/brecha/${ficha.id}/`}>{ficha.titulo}</a></Titulo>
-    <Verificacion verificacion={ficha.verificacion} corto />
+    <Titulo class="titulo"><a href={`/registro/${ficha.id}/`}>{ficha.titulo}</a></Titulo>
     {datos.length > 0 && (
       <ul aria-label="Datos que se mencionan">
         {datos.slice(0, MAXIMO).map((d) => <li>{d.nombre}</li>)}
@@ -28,7 +23,7 @@ const datos = ficha.datos_expuestos.map((d) => termino("tipo_dato", d.tipo))
       </ul>
     )}
   </div>
-  <div class="riesgo"><Riesgo riesgo={puntajes.riesgo} corto /></div>
+  <div class="estado"><Verificacion verificacion={ficha.verificacion} corto /></div>
   <span class="ir"><Icono nombre="ir" lado={16} /></span>
 </article>
 
@@ -44,11 +39,11 @@ const datos = ficha.datos_expuestos.map((d) => termino("tipo_dato", d.tipo))
   article:hover .titulo a { text-decoration: underline; }
   ul { display: flex; flex-wrap: wrap; gap: var(--e1); }
   li { padding: 0.0625rem 0.4375rem; font-size: 0.75rem; line-height: 1.5; color: var(--tenue); border: 1px solid var(--linea); border-radius: 1rem; }
-  .riesgo { grid-column: 1; }
+  .estado { grid-column: 1; }
   .ir { color: var(--tenue); align-self: center; justify-self: end; }
   @container (min-width: 44rem) {
     article { grid-template-columns: var(--columnas); align-items: center; }
-    .fecha, .entidad, .caso, .riesgo { grid-column: auto; grid-row: 1; }
+    .fecha, .entidad, .caso, .estado { grid-column: auto; grid-row: 1; }
     .fecha { grid-column: 1; line-height: 1.4; }
   }
 </style>

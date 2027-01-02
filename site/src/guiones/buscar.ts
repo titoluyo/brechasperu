@@ -6,6 +6,6 @@ if (formulario) {
   formulario.hidden = false;
   formulario.addEventListener("submit", (e) => {
     e.preventDefault();
-    location.assign(`/brechas/${escribirFragmento({ q: formulario.querySelector("input")!.value.trim() })}`);
+    location.assign(`/registro/${escribirFragmento({ q: formulario.querySelector("input")!.value.trim() })}`);
   });
 }

@@ -71,9 +71,9 @@ Dos partes y un contrato de datos entre ellas.
 
 ```
                  ┌──────────────── PARTE B: MONITOR ────────────────┐
- fuentes ──► recolectar ──► filtrar ──► extraer ──► agrupar ──► puntuar
- (RSS, webs,                (¿es brecha   (LLM a      (mismo      (riesgo, escala,
-  gob.pe, redes)             en Perú?)    esquema)    incidente)   comunicación)
+ fuentes ──► recolectar ──► filtrar ──► extraer ──► agrupar
+ (RSS, webs,                (¿es brecha   (LLM a      (mismo
+  gob.pe, redes)             en Perú?)    esquema)    incidente)
                  └───────────────────────────┬──────────────────────┘
                                              ▼
                                    candidato (PR en GitHub)
@@ -98,7 +98,7 @@ Dos partes y un contrato de datos entre ellas.
 
 1. **El registro vive en git** como archivos de texto. El sitio se genera desde ahí. El monitor nunca publica directo: abre un PR con el candidato.
 2. **Nada se publica sin revisión humana** hasta que la precisión del monitor esté medida. Riesgo legal: atribuir una brecha a quien no la tuvo.
-3. **Tres ejes independientes por caso**: riesgo, verificación, comunicación. Ninguno se deduce de otro.
+3. **Sin calificaciones.** Ni puntajes ni niveles de riesgo o de comunicación, en el sitio o en los datos. Cada caso muestra su verificación y tres indicadores de hecho (sección 4).
 4. **No se guarda ni enlaza material filtrado**, ni muestras, ni identificadores de personas. No hay buscador por DNI.
 5. **Toda afirmación lleva fuente** con medio, título, fecha y URL.
 6. **Derecho a descargo**: la entidad puede enviar su versión y se publica en la ficha.
@@ -112,7 +112,7 @@ Diferencias con el primer borrador de este plan:
 
 - **Atribución por dato.** Cada tipo de dato, cifra, vector y hecho apunta a las citas que lo respaldan, y cada cita dice quién habla. En un mismo caso la entidad puede confirmar la filtración y solo el atacante afirmar qué datos y cuántas personas.
 - **Varias cifras de afectados**, aunque se contradigan.
-- **Puntajes y reputación no se guardan en las fichas.** Se calculan al construir el sitio (F0-3) y desde los veredictos (B-8).
+- **La reputación de las fuentes no se guarda en las fichas.** Sale de los veredictos (B-8) y es interna.
 - **`estado_editorial`** (borrador, publicado, retirado): el sitio solo muestra lo publicado.
 
 ### 3.3 Estructura del repositorio
@@ -121,7 +121,7 @@ Diferencias con el primer borrador de este plan:
 data/         registro: brechas, entidades, fuentes, taxonomías
 schemas/      JSON Schema del contrato
 scripts/      validador del registro
-tests/        pruebas del validador y los puntajes
+tests/        pruebas del validador y del monitor
 site/         sitio (Parte A)
 monitor/      pipeline (Parte B)
 docs/         este plan, criterios, decisiones
@@ -143,24 +143,9 @@ El código de brechas.es es MIT y puede servir de referencia de implementación.
 
 ---
 
-## 4. Sistema de puntajes
+## 4. Indicadores
 
-Cerrado en la versión 1 por el paquete F0-3. La metodología completa, con ejemplos calculados a mano, está en [puntajes.md](puntajes.md) y el código en `scripts/puntajes.py`. Todos se calculan desde la ficha con funciones puras.
-
-| Puntaje | Qué mide | Resultado |
-|---|---|---|
-| 4.1 Riesgo | Daño posible para la persona, según el dato más grave | Nivel confirmado y nivel potencial, por separado |
-| 4.2 Verificación | Qué tan establecido está el caso. Es un estado de la ficha, no un cálculo | Ver [contrato.md](contrato.md) |
-| 4.3 Escala | Personas afectadas | 0 a 7, con quién respalda la cifra |
-| 4.4 Comunicación | Cómo respondió la entidad | 0 a 100, con cobertura, mínimo y máximo |
-| 4.5 Confianza | Cuántas fuentes independientes y qué tan fiables | 0 a 0,99 |
-
-Cambios frente al borrador:
-
-- Lo que afirma solo el atacante o la prensa no cuenta como riesgo confirmado.
-- La comunicación no se evalúa en casos sin confirmar o desmentidos, y no se publica con menos de 50 % de cobertura.
-- Una demora medida desde el incidente, sin fecha de detección, no penaliza a la entidad.
-- Se descartó el índice compuesto: «las más graves» se ordena por riesgo y luego escala.
+El sistema de puntajes (F0-3) **se retiró el 2 de enero de 2027**: una calificación propia es opinión, queda fuera del reportaje neutral y expone a una queja por reputación. En su lugar hay tres hechos que se leen en las fuentes: si se encontró un comunicado oficial, si confirmó una autoridad y de qué tipo es la fuente primaria. Las definiciones están en [criterios.md](criterios.md).
 
 ---
 
@@ -175,9 +160,8 @@ Cambios frente al borrador:
 | 3. Extraer | LLM con salida estructurada al contrato 3.2. Cada campo lleva la cita textual que lo respalda y quién la dijo; campo sin cita queda en null. El resumen atribuye y no agrega valoraciones (sección 11). | borrador de ficha |
 | 4. Resolver entidad | Empareja con `data/entidades/` por nombre, alias y RUC; propone una entidad nueva si no existe. | `entidad` |
 | 5. Agrupar | ¿Es un incidente nuevo, una novedad de uno existente o un duplicado? Compara entidad, ventana de fechas y similitud del resumen. | candidato nuevo o actualización |
-| 6. Puntuar | Aplica la sección 4 y calcula la confianza desde las fuentes. | `puntajes` |
-| 7. Proponer | Abre o actualiza un PR con el YAML, las citas y un resumen para quien revisa. | PR |
-| 8. Aprender | Al fusionar o cerrar el PR registra el veredicto y actualiza la reputación de las fuentes. | `reputacion` |
+| 6. Proponer | Abre o actualiza un PR con el YAML, las citas y un resumen para quien revisa. | PR |
+| 7. Aprender | Al fusionar o cerrar el PR registra el veredicto y actualiza la reputación de las fuentes. | `reputacion` |
 
 ### 5.2 Fuentes iniciales (semilla, se amplía sola)
 
@@ -202,7 +186,7 @@ Cada fuente tiene un puntaje entre 0 y 1 que parte de su nivel base y se ajusta 
 - **Correcciones**: resta cuando un caso aceptado tuvo que corregirse por un error originado en esa fuente.
 - **Decaimiento**: las observaciones antiguas pesan menos, para que la reputación refleje el comportamiento reciente.
 
-**Confianza de un caso** con fuentes independientes de puntajes `p1…pn`: `1 − ∏(1 − pi)`. Un medio que solo recoge al atacante aporta 0,25 como máximo (ver [puntajes.md](puntajes.md)). Una fuente oficial o el comunicado de la entidad basta para llevarlo a revisión como «confirmado»; una sola fuente de nivel D o E lo deja en «reportado» o «afirmado por atacante».
+**Confianza de un caso** con fuentes independientes de puntajes `p1…pn`: `1 − ∏(1 − pi)`. Un medio que solo recoge al atacante aporta 0,25 como máximo. Se usaría solo para ordenar la revisión; hoy no se calcula. Una fuente oficial o el comunicado de la entidad basta para llevarlo a revisión como «confirmado»; una sola fuente de nivel D o E lo deja en «reportado» o «afirmado por atacante».
 
 **Descubrimiento de fuentes**: cuando una ficha aceptada cita un dominio que no está en `data/fuentes/`, el monitor propone agregarlo en nivel C. Las fuentes cuyo puntaje cae bajo un umbral pasan a revisión manual y dejan de generar candidatos por sí solas.
 
@@ -218,7 +202,7 @@ Conjunto de evaluación fijo: unas 100 notas etiquetadas a mano (brecha en Perú
 
 | Fase | Contenido |
 |---|---|
-| A1. MVP | Portada, listado con filtros (año, riesgo, verificación, sector, tipo de dato, público o privado), ficha de brecha, ficha de entidad, `/criterios/`, aviso legal, RSS, sitemap, SEO |
+| A1. MVP | Portada, listado con filtros (año, verificación, sector, tipo de dato, público o privado), ficha de brecha, ficha de entidad, `/criterios/`, aviso legal, RSS, sitemap, SEO |
 | A2. Ciudadano | Guías por tipo de dato peruano; plantilla de solicitud de derecho de acceso (Ley 29733; 20 días hábiles) y ruta de reclamo ante ANPD, Indecopi o SBS; «Mis entidades» guardado solo en el navegador |
 | A3. Análisis | Estadísticas del registro, `/plazos/` con los días entre hechos, `/sanciones/` en UIT y soles, `/proveedores/`, informe anual |
 | A4. Participación | Formulario de aviso cifrado, canal de descargo para entidades, canal de Telegram y de WhatsApp |
@@ -237,7 +221,7 @@ Conjunto de evaluación fijo: unas 100 notas etiquetadas a mano (brecha en Perú
 
 Ordenadas por relación entre valor y esfuerzo.
 
-1. **Índice de transparencia por entidad.** Ranking público del puntaje de comunicación (4.4), con mejores y peores respuestas. Solo entran casos con cobertura de 70 o más. Es noticia por sí mismo y genera un incentivo para las entidades.
+1. ~~Índice de transparencia por entidad.~~ Descartado con los puntajes: era un ranking de entidades.
 2. **Reloj de avisos.** Por caso: días entre la detección y cada aviso con fecha y fuente (autoridad, personas, público), con el plazo de 48 horas como referencia desde el 31 de marzo de 2025. No se publica un porcentaje de cumplimiento (ver [normas.md](normas.md)).
 3. **Alertas por entidad.** El lector elige sus entidades y recibe aviso por Telegram, correo o notificación web cuando aparece una ficha. La lista para el cruce local sigue sin salir del navegador; la suscripción es explícita y mínima.
 4. **Solicitudes de acceso a la información pública.** Para entidades estatales, envío sistemático de pedidos por la Ley 27806 preguntando por incidentes notificados, con publicación de las respuestas. Produce fuente primaria propia, que ninguna referencia tiene.
@@ -260,18 +244,18 @@ Formato: **ID — nombre** · depende de · entregable · terminado cuando.
 
 - **F0-1 — Contrato de datos.** Depende de: nada. Entrega: `schemas/*.json`, `data/taxonomias/*.yaml`, validador en CI, tres fichas de ejemplo. Terminado cuando el validador rechaza fichas mal formadas y acepta los ejemplos.
 - **F0-2 — Criterios editoriales y datos legales de referencia.** *(Hecho; falta la [revisión de un abogado](revision-legal.md).)* Depende de: nada. No bloquea la Fase 0 ni el monitor; hace falta antes de publicar el sitio y de construir el reloj de avisos, las guías y las sanciones. Entrega: `docs/criterios.md` (qué se publica y qué no, reglas de la sección 11, procedimiento de descargo y rectificación) y una tabla corta de normas (`docs/normas.md`) contrastada con el texto oficial. Terminado cuando cada afirmación legal cita la norma y el artículo.
-- **F0-3 — Especificación de puntajes.** Depende de: F0-1. Entrega: `docs/puntajes.md` y funciones puras con pruebas para riesgo, escala, comunicación y confianza. Terminado cuando hay casos de prueba para cada regla y los puntajes de los ejemplos coinciden a mano.
+- **F0-3 — Especificación de puntajes.** *(Se hizo y se retiró el 2 de enero de 2027; ver la sección 4.)*
 - **F0-4 — Semilla histórica.** Depende de: F0-1 y las reglas de la sección 11. Entrega: 30 a 50 brechas peruanas documentadas desde 2019, cargadas a mano con fuentes. Terminado cuando todas pasan el validador y cada una tiene al menos una fuente de nivel A o B. Sirve también de base para el conjunto de evaluación de B-7.
 
 ### Parte A — Sitio
 
 - **A-1 — Esqueleto y diseño.** *(Construido; falta activar el despliegue, ver [site/README.md](../site/README.md).)* Depende de: F0-1. Entrega: proyecto en `site/`, sistema de diseño, carga de `data/`, despliegue de vista previa. Terminado cuando construye en CI y despliega.
 - **A-2 — Registro y fichas.** *(Hecho.)* Depende de: A-1, F0-3. Entrega: portada, listado con filtros, ficha de brecha, ficha de entidad. Terminado cuando los filtros funcionan sin servidor y las fichas muestran los tres ejes.
-- **A-3 — Criterios, legal, RSS, SEO.** *(Hecho; faltan el responsable y el contacto: ver «Lanzar» en [site/README.md](../site/README.md).)* Depende de: A-1, F0-2. Entrega: páginas estáticas, `rss.xml`, sitemap, metadatos y datos estructurados. Incluye una página de correcciones y retiros, y el responsable con su dirección.
+- **A-3 — Criterios, legal, RSS, SEO.** *(Hecho; falta el contacto: ver «Lanzar» en [site/README.md](../site/README.md).)* Depende de: A-1, F0-2. Entrega: páginas estáticas, `rss.xml`, sitemap, metadatos y datos estructurados. Incluye una página de correcciones y retiros, y el responsable con su dirección.
 - **A-4 — Guías ciudadanas y plantillas.** *(Hecho: 11 guías para los 23 tipos de dato.)* Depende de: F0-2. Entrega: una guía por tipo de dato y el generador de solicitud de acceso.
 - **A-5 — Mis entidades.** *(Hecho.)* Depende de: A-2. Entrega: lista local y cruce de datos expuestos, sin enviar nada al servidor.
 - **A-6 — Estadísticas y vistas derivadas.** Depende de: A-2. Entrega: estadísticas, plazos entre hechos, sanciones, proveedores.
-- **A-7 — Avisos y descargos.** Depende de: A-1, F0-2. Entrega: formulario cifrado, Worker receptor, cola de entrada hacia el monitor (B-8).
+- **A-7 — Avisos y descargos.** Depende de: A-1, F0-2. Entrega: cola de entrada hacia el monitor (B-8) desde el correo del dominio. *Sin formularios que guarden datos: así se decidió el 2 de enero de 2027.*
 - **A-8 — Datos abiertos, API y MCP.** Depende de: A-2. Entrega: exportaciones, API de lectura con límite por IP, servidor MCP.
 
 ### Parte B — Monitor
@@ -281,14 +265,14 @@ Formato: **ID — nombre** · depende de · entregable · terminado cuando.
 - **B-3 — Filtro de relevancia.** *(Hecho, ver [filtro.md](filtro.md); su calidad la mide B-7.)* Depende de: B-2. Entrega: prefiltro por palabras clave y clasificador LLM con motivo. Las fuentes con `ia: rechaza` usan solo palabras clave y pasan a una persona.
 - **B-4 — Extractor.** *(Hecho: usa Haiku, que cumple los mínimos sin recurrir a un modelo mayor; ver [extractor.md](extractor.md).)* Depende de: B-3, F0-1. Entrega: extracción al esquema con cita por campo y validación.
 - **B-5 — Resolución de entidades y agrupamiento.** *(Hecho con reglas, sin modelo; ver [agrupacion.md](agrupacion.md).)* Depende de: B-4. Entrega: emparejamiento con entidades existentes y decisión nuevo, novedad o duplicado.
-- **B-6 — Puntuación y generación de PR.** *(Hecho; ver [propuestas.md](propuestas.md). Las dudas sin ficha van a una [bandeja](bandeja.md).)* Depende de: B-5, F0-3. Entrega: PR automático con YAML, citas, puntajes y lista de verificación para quien revisa.
+- **B-6 — Puntuación y generación de PR.** *(Hecho; ver [propuestas.md](propuestas.md). Las dudas sin ficha van a una [bandeja](bandeja.md).)* Depende de: B-5, F0-3. Entrega: PR automático con YAML, citas y lista de verificación para quien revisa.
 - **B-7 — Evaluación.** *(Hecho, ver [evaluacion.md](evaluacion.md).)* Depende de: F0-4, B-3. Entrega: conjunto etiquetado, script de métricas, umbral en CI.
 - **B-8 — Reputación y retroalimentación.** Depende de: B-6. Entrega: registro de veredictos, reglas propuestas a partir de las decisiones de la [bandeja](bandeja.md), cálculo de reputación (5.3), descubrimiento de fuentes, ingreso de avisos de lectores como pistas.
 - **B-9 — Seguimiento de casos.** Depende de: B-5. Entrega: búsqueda dirigida de novedades de casos abiertos y revisiones a 30, 90 y 365 días.
 
 ### Fase final — Diferenciadores
 
-- **D-1** Índice de transparencia y reloj de avisos (depende de A-6, F0-3).
+- **D-1** Reloj de avisos (depende de A-6).
 - **D-2** Alertas por entidad (depende de A-5).
 - **D-3** Solicitudes de acceso a la información pública (depende de F0-2).
 - **D-4** Mapa por departamento (depende de A-6).
@@ -318,9 +302,9 @@ Tras F0-1, las ramas A y B avanzan en paralelo; F0-2 corre aparte. Primer hito v
 | Lenguaje del monitor | Python | Go para el recolector |
 | Publicación | Siempre con revisión humana | Autopublicar casos con fuente oficial cuando la precisión medida supere un umbral |
 | Casos sin confirmar | Publicarlos con su estado visible | Publicar solo confirmados: menos riesgo legal, menos cobertura |
-| Afirmaciones de atacantes | Sección separada y rotulada | No incluirlas |
-| Licencias | Código MIT, datos CC BY 4.0 | Datos con restricción de uso comercial |
-| Responsable legal | Definir quién firma el sitio y atiende descargos. **Obligatorio:** la Ley 26775, art. 2, exige mostrar su nombre y dirección | Consultar si puede ser una persona jurídica |
+| Afirmaciones de atacantes | **Hoy:** aparte, rotuladas, con `noindex` y fuera del conteo | No incluirlas |
+| Licencias | Por definir. Con el repositorio privado, abrir los datos (CC BY 4.0) ya no encaja | Código MIT en un repositorio aparte |
+| Responsable legal | **Decidido:** el sitio se publica a nombre del proyecto, sin datos personales. Queda en tensión con la Ley 26775, art. 2, que exige mostrar nombre y dirección | Constituir una persona jurídica y usar su razón social, RUC y oficina |
 | Dominio y nombre | **Decidido:** `brechas.org.pe`, con DNS en Cloudflare. El nombre sigue siendo brechasperu | — |
 
 ---
@@ -338,7 +322,7 @@ Tras F0-1, las ramas A y B avanzan en paralelo; F0-2 corre aparte. Primer hito v
 
 ## 11. Reglas de redacción y su base legal
 
-No es asesoría legal. Un abogado debe revisar estas reglas, el índice de transparencia y los casos sin confirmar antes del lanzamiento.
+No es asesoría legal. Un abogado debe revisar estas reglas y los casos sin confirmar antes del lanzamiento.
 
 ### 11.1 Qué dice la jurisprudencia
 
@@ -356,7 +340,7 @@ Leído en el texto de las sentencias, salvo el Acuerdo Plenario, consultado a tr
 | Resumen propio o de LLM que funde varias notas | Dudoso: es reelaboración. Cada hecho debe ir atribuido |
 | Afirmación de un atacante anónimo | Probablemente no: falta una persona identificada. Apoyarse en el medio o investigador identificado que la reportó |
 | Aviso de un lector | No: no publicar sin otra fuente |
-| Puntajes e índice de transparencia | No: es contenido propio. Debe sostenerse en hechos verificados y metodología pública. «Incumplió las 48 horas» no se publica |
+| Puntajes o rankings | No: es contenido propio. Por eso no hay |
 | Investigación propia (pedidos de acceso a la información) | No: se exige contraste completo |
 
 ### 11.3 «Presunto», «no confirmado», «por confirmar»

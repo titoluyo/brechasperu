@@ -98,6 +98,14 @@ def test_rechaza(repo, cambio, esperado):
     assert any(esperado in e for e in errores), errores
 
 
+@pytest.mark.parametrize("caso, titulo, esperado", [
+    ("reniec-2024-10-31", "Una filtración en Reniec que la entidad niega", "abre con «[Entidad] desmiente"),
+    ("essalud-2026-10-22", "Presunta brecha en EsSalud", "no puede decir «brecha»"),
+])
+def test_titulo_segun_el_estado(repo, caso, titulo, esperado):
+    assert any(esperado in e for e in editar(repo, poner(["titulo"], titulo), f"brechas/{caso}").errores)
+
+
 def test_no_publica_sin_confirmar_con_solo_fuentes_debiles(repo):
     for f in ("gestion", "infobae-peru"):
         editar(repo, poner(["nivel_base"], "d"), f"fuentes/{f}")

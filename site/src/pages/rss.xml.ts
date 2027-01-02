@@ -1,26 +1,28 @@
 import { absoluta } from "../config.ts";
 import { fechaLarga } from "../lib/formato.ts";
-import { cambios, casos, conBorradores, termino } from "../lib/registro.ts";
+import { cambios, casos, conBorradores, desmentido, noVerificado, termino } from "../lib/registro.ts";
 import { textoFalta } from "../lib/textos.ts";
 import { escaparXml as x, fechaRss } from "../lib/xml.ts";
 
 interface Entrada { titulo: string; enlace: string; id: string; fecha?: string; texto: string }
 
+const apartados = new Set(casos.filter(noVerificado).map((c) => c.ficha.id));
 const entradas: Entrada[] = [
-  ...cambios.map((c, i): Entrada => ({
+  ...cambios.filter((c) => !c.caso || !apartados.has(c.caso.id)).map((c, i): Entrada => ({
     titulo: c.caso ? `Corrección: ${c.caso.titulo}` : "Retiramos una ficha",
-    enlace: absoluta(c.caso ? `/brecha/${c.caso.id}/` : "/correcciones/"),
+    enlace: absoluta(c.caso ? `/registro/${c.caso.id}/` : "/correcciones/"),
     id: `correccion:${c.caso?.id ?? "retiro"}:${c.fecha}:${cambios.slice(0, i).filter((o) => o.fecha === c.fecha && o.caso?.id === c.caso?.id).length}`,
     fecha: c.fecha,
     texto: c.texto,
   })),
   // Sin pubDate: la fecha del caso es la de su divulgación, no la de su llegada a este registro.
-  ...casos.map(({ ficha }): Entrada => ({
-    titulo: `${ficha.titulo} (${termino("verificacion", ficha.verificacion.estado).nombre.toLowerCase()})`,
-    enlace: absoluta(`/brecha/${ficha.id}/`),
-    id: absoluta(`/brecha/${ficha.id}/`),
+  // Los reclamos no verificados no se difunden por aquí.
+  ...casos.filter((c) => !noVerificado(c)).map((c) => ({ ficha: c.ficha, estado: termino("verificacion", c.ficha.verificacion.estado).nombre, abre: desmentido(c) })).map(({ ficha, estado, abre }): Entrada => ({
+    titulo: abre ? ficha.titulo : `${ficha.titulo} (${estado.toLowerCase()})`,
+    enlace: absoluta(`/registro/${ficha.id}/`),
+    id: absoluta(`/registro/${ficha.id}/`),
     texto: [
-      `${termino("verificacion", ficha.verificacion.estado).nombre}.`,
+      `${estado}.`,
       textoFalta(ficha.verificacion)?.concat("."),
       ficha.resumen.trim(),
       `Divulgado el ${fechaLarga(ficha.fechas.publicacion)}.`,

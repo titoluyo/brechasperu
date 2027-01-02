@@ -4,13 +4,13 @@ import { fechaLarga } from "../lib/formato.ts";
 import { cambios } from "../lib/registro.ts";
 ---
 <Texto titulo="Correcciones" descripcion="Errores corregidos y fichas retiradas del registro, con fecha y motivo.">
-  <p>Aquí queda cada error de hecho que corregimos y cada ficha que retiramos. Los cambios de redacción que no alteran los hechos no se anotan.</p>
+  <p>Aquí queda cada cambio de hechos en una ficha y cada ficha que retiramos, sin repetir lo que decía antes. Los cambios de redacción que no alteran los hechos no se anotan.</p>
   {cambios.length === 0 ? <p>Todavía no hay correcciones ni retiros.</p> : (
     <ol class="cambios">{cambios.map((c) => (
       <li>
         <time class="chica tenue" datetime={c.fecha}>{fechaLarga(c.fecha)}</time>
         <div>
-          <h2>{c.caso ? <a href={`/brecha/${c.caso.id}/`}>{c.caso.titulo}</a> : "Ficha retirada"}</h2>
+          <h2>{c.caso ? <a href={`/registro/${c.caso.id}/`}>{c.caso.titulo}</a> : "Ficha retirada"}</h2>
           <p>{c.texto}</p>
         </div>
       </li>

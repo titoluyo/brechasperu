@@ -25,6 +25,8 @@ jobs:
       SITIO_RESPONSABLE: ${{ vars.SITIO_RESPONSABLE }}
       SITIO_DIRECCION: ${{ vars.SITIO_DIRECCION }}
       SITIO_CONTACTO: ${{ vars.SITIO_CONTACTO }}
+      # Las fichas y su historial no pueden quedar a la vista cuando el sitio se lance.
+      SITIO_REPOSITORIO_PRIVADO: ${{ github.event.repository.private }}
       # Con «lanzado: true» y un dato faltante, la construcción que se va a desplegar se detiene.
       SITIO_DESPLIEGUE: ${{ github.event_name == 'push' && github.ref_name == github.event.repository.default_branch && '1' || '' }}
     steps:

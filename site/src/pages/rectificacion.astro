@@ -2,10 +2,11 @@
 import Contacto from "../components/Contacto.astro";
 import { config } from "../config.ts";
 import Texto from "../layouts/Texto.astro";
-const { acuse, respuesta } = config.plazos;
+const { acuse, habitual, maximo } = config.plazos;
 ---
 <Texto titulo="Pedir una corrección" descripcion="Cómo pedir la rectificación de una ficha o enviar el descargo de una entidad, y en qué plazo respondemos.">
   <Contacto />
+  <p>Aceptamos descargos, actualizaciones y rectificaciones <strong>en cualquier momento y sin límite de plazo</strong>.</p>
   <p>No envíes datos filtrados ni documentos con datos de otras personas.</p>
 
   <h2>Si algo es inexacto o te agravia</h2>
@@ -16,19 +17,19 @@ const { acuse, respuesta } = config.plazos;
     <li>qué debería decir y en qué te apoyas;</li>
     <li>tu nombre y, si representas a alguien, en qué calidad.</li>
   </ul>
-  <p>Acusamos recibo en un máximo de {acuse} días. En un máximo de {respuesta} días desde tu solicitud publicamos la rectificación o te explicamos por escrito por qué no.</p>
-  <p>Si hay una duda seria sobre si el hecho ocurrió o a quién se atribuye, ocultamos la ficha mientras la revisamos.</p>
+  <p>Acusamos recibo en un máximo de {acuse} horas. Publicamos la rectificación en {habitual} horas, o como máximo en {maximo} días desde tu solicitud. Si no corresponde, te explicamos por escrito por qué en ese mismo plazo.</p>
+  <p>Si aportas evidencia razonable de un error, <strong>ocultamos la ficha de forma preventiva y temporal</strong> mientras verificamos la fuente.</p>
 
   <h2>Si representas a la entidad</h2>
-  <p>Puedes enviar tu versión en cualquier momento, aunque no haya un error. Comprobamos que el mensaje venga de un canal de la entidad y la publicamos en la ficha, con su fecha y sin editarla. Si es larga, acordamos un extracto y enlazamos el original.</p>
+  <p>Escribe desde un <strong>correo institucional o corporativo</strong> de la entidad: así comprobamos que el mensaje es suyo. Puedes enviar tu versión aunque no haya un error. La publicamos en la ficha, con su fecha y sin editarla. Si es larga, acordamos un extracto y enlazamos el original.</p>
 
   <h2>Qué hacemos con cada cambio</h2>
   <ul>
-    <li>La corrección queda en la misma ficha y en la <a href="/correcciones/">lista de correcciones</a>.</li>
-    <li>Un caso desmentido no se retira por eso: se muestra como desmentido.</li>
+    <li>La actualización queda con su fecha en la misma ficha, sin repetir el texto anterior, y en la <a href="/correcciones/">lista de correcciones</a>.</li>
+    <li>Un caso desmentido no se retira por eso: pasa a la lista de <a href="/desmentidos/">desmentidos</a> y su ficha abre con lo que declaró la entidad.</li>
     <li>Retiramos una ficha si no cumplía los criterios o resultó falsa.</li>
   </ul>
-  <p>El historial del proyecto en GitHub es público y conserva las versiones anteriores, incluso de lo retirado.</p>
+  <p>Borramos los correos de cada pedido a los 30 días de cerrado el caso.</p>
 
   <h2>Qué dice la ley</h2>
   <p>La Ley 26775, modificada por la <a href="https://docs.peru.justia.com/federales/leyes/26847-jul-23-1997.pdf">Ley 26847</a>, regula el derecho de rectificación. Da 15 días naturales desde la publicación para pedirla por vía notarial u otra que deje constancia. Como las fichas siguen en línea, también atendemos los pedidos posteriores.</p>

@@ -11,7 +11,6 @@ python monitor/proponer.py --ensayo carpeta   # escribe los PR en una carpeta, s
 - **Archivos**: la ficha en `data/brechas/` y, si hace falta, la entidad nueva en `data/entidades/`.
 - **Qué decidir**: dudas de la agrupación, cambios de estado, qué le falta a la entidad y lo que no pasa la validación.
 - **Citas**: cada una una vez, bajo el enlace a su fuente, con quién habla y qué sostiene en la ficha.
-- **Puntajes**, calculados como en [puntajes.md](puntajes.md). Si es una novedad, los de hoy y los que quedarían.
 - **Lista de verificación**, que se copia de [criterios.md](criterios.md).
 
 Si es una **novedad**, el PR solo agrega líneas a la ficha: la fuente, sus citas y los datos que faltaban. El título, el resumen y lo demás que escribió una persona no cambian. El estado cambia solo cuando el caso seguía abierto y la nota lo confirma o lo desmiente, y el PR lo advierte.

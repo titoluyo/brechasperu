@@ -10,15 +10,15 @@ Hoy tiene 39 casos:
 
 | Estado | Casos | Ejemplo |
 |---|---|---|
-| Confirmado por la entidad | 11 | [Interbank, 2024](https://vista-previa.brechasperu.pages.dev/brecha/interbank-2024-10-30/) |
-| Confirmado por una autoridad | 4 | [Reniec, 2022](https://vista-previa.brechasperu.pages.dev/brecha/reniec-2022-05-20/) |
-| Desmentido por la entidad | 10 | [Sunat, 2026](https://vista-previa.brechasperu.pages.dev/brecha/sunat-2026-11-08/) |
-| Afirmado solo por el atacante | 8 | [EsSalud, 2026](https://vista-previa.brechasperu.pages.dev/brecha/essalud-2026-10-22/) |
-| En verificación o reportado sin confirmación | 6 | [Policía Nacional, 2026](https://vista-previa.brechasperu.pages.dev/brecha/pnp-2026-08-17/) |
+| Confirmado por la entidad | 11 | [Interbank, 2024](https://vista-previa.brechasperu.pages.dev/registro/interbank-2024-10-30/) |
+| Confirmado por una autoridad | 4 | [Reniec, 2022](https://vista-previa.brechasperu.pages.dev/registro/reniec-2022-05-20/) |
+| Desmentido por la entidad | 10 | [Sunat, 2026](https://vista-previa.brechasperu.pages.dev/registro/sunat-2026-11-08/) |
+| Afirmado solo por el atacante («presunto reclamo no verificado») | 8 | [EsSalud, 2026](https://vista-previa.brechasperu.pages.dev/registro/essalud-2026-10-22/) |
+| En verificación o reportado sin confirmación | 6 | [Policía Nacional, 2026](https://vista-previa.brechasperu.pages.dev/registro/pnp-2026-08-17/) |
 
 ## Qué leer
 
-1. Las páginas [Aviso legal](https://vista-previa.brechasperu.pages.dev/legal/), [Criterios](https://vista-previa.brechasperu.pages.dev/criterios/), [Pedir una corrección](https://vista-previa.brechasperu.pages.dev/rectificacion/) y [Puntajes](https://vista-previa.brechasperu.pages.dev/puntajes/).
+1. Las páginas [Aviso legal](https://vista-previa.brechasperu.pages.dev/legal/), [Criterios](https://vista-previa.brechasperu.pages.dev/criterios/), [Pedir una corrección](https://vista-previa.brechasperu.pages.dev/rectificacion/) y [Desmentidos](https://vista-previa.brechasperu.pages.dev/desmentidos/).
 2. Las cinco fichas de la tabla.
 3. [Los casos sin aclarar](https://vista-previa.brechasperu.pages.dev/sin-aclarar/): son los de mayor exposición.
 4. La [solicitud de acceso](https://vista-previa.brechasperu.pages.dev/solicitud/) que el sitio ayuda a redactar.
@@ -28,17 +28,17 @@ Hoy tiene 39 casos:
 
 ### Bloquea el lanzamiento
 
-1. **Casos afirmados solo por un atacante.** La doctrina del reportaje neutral pide una persona identificada. En estos casos el atacante es anónimo y citamos al medio que lo contó, aclarando que nadie lo confirma. ¿Alcanza? ¿Qué cambiaría?
-2. **Desmentidos.** Los publicamos con el estado «Desmentido» y la declaración de la entidad arriba, sin calcular riesgo. ¿Es suficiente, o conviene otro título o ubicación?
-3. **Resúmenes y puntajes.** El resumen de cada ficha y los puntajes de riesgo y comunicación son contenido propio. ¿El método público y la advertencia de que son una valoración nuestra bastan frente a una queja por honor o reputación?
-4. **Responsable.** La Ley 26775, artículo 2, pide mostrar en lugar destacado el nombre de quien dirige y su dirección. ¿Puede ser una persona jurídica? ¿Puede ser un domicilio legal o de oficina en vez del personal? ¿Sirve mostrarlo en el pie de cada página y en el aviso legal?
-5. **Rectificación.** Ofrecemos acuse en 2 días y respuesta en 7. ¿Cómo se aplican «medio diario» y los 15 días a un sitio que se actualiza sin periodicidad fija y deja las fichas en línea?
+1. **Casos afirmados solo por un atacante.** La doctrina del reportaje neutral pide una persona identificada. En estos casos el atacante es anónimo y citamos al medio que lo contó, aclarando que nadie lo confirma. Van en una lista aparte, no cuentan en el registro, no salen en el RSS y piden a los buscadores que no los indexen. ¿Alcanza, o conviene retirarlos?
+2. **Desmentidos.** Van en su propia lista, el título abre con «[Entidad] desmiente…» y la ficha empieza con su declaración. ¿Es suficiente?
+3. **Resúmenes.** El resumen de cada ficha es texto propio que junta varias notas. Lo precede «Según reportaron…» con cada medio y su fecha, y no calificamos a nadie. ¿Basta para el reportaje neutral?
+4. **Responsable.** La Ley 26775, artículo 2, pide mostrar en lugar destacado el nombre de quien dirige y su dirección. **El sitio muestra hoy solo el nombre del proyecto y el correo**, para no exponer a quien lo hace. ¿Se puede publicar así? Si no, ¿puede ser una persona jurídica? ¿Puede ser un domicilio legal o de oficina en vez del personal? ¿Sirve mostrarlo en el pie de cada página y en el aviso legal?
+5. **Rectificación.** Ofrecemos acuse en 48 horas y publicación en 72 horas, o 7 días como máximo, sin plazo para pedirla. ¿Cómo se aplican «medio diario» y los 15 días a un sitio que se actualiza sin periodicidad fija y deja las fichas en línea?
 
 ### Puede responderse después
 
-6. **Historial público.** El repositorio de GitHub conserva las versiones anteriores de una ficha, incluso de una retirada, y lo advertimos. ¿Cumple eso una rectificación o una supresión?
-7. **Datos personales del propio sitio.** Cloudflare aloja las páginas fuera del país y recibe la dirección IP de las visitas. Por correo llegan pedidos con nombres. ¿Hay que inscribir un banco de datos o declarar un flujo transfronterizo?
-8. **Nombres y marcas.** Nombramos a las entidades solo para identificarlas y no usamos logotipos. ¿Hace falta algo más?
+6. **Historial.** El repositorio, que será privado al lanzar, conserva las versiones anteriores. El sitio muestra qué se actualizó y cuándo, sin repetir el texto anterior. ¿Basta? Borramos los correos a los 30 días: ¿conviene guardar una constancia de lo atendido?
+7. **Datos personales del propio sitio.** Cloudflare aloja las páginas fuera del país y recibe la dirección IP de las visitas. Por correo llegan pedidos con nombres, que borramos a los 30 días. ¿Hay que inscribir un banco de datos o declarar un flujo transfronterizo?
+8. **Nombres y marcas.** Nombramos a las entidades solo para identificarlas y no usamos logotipos, y el aviso legal lo dice. ¿Hace falta algo más?
 
 ### Datos que no pudimos confirmar
 

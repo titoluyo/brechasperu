@@ -7,7 +7,7 @@ Lo que comparten el monitor y el sitio. Si cambia la forma de los archivos, camb
 | `data/brechas/` | Un incidente por archivo, `<entidad>-<AAAA-MM-DD>.yaml` | `schemas/brecha.schema.json` |
 | `data/entidades/` | Organizaciones públicas y privadas | `schemas/entidad.schema.json` |
 | `data/fuentes/` | Medios y organismos, con su nivel inicial de confianza | `schemas/fuente.schema.json` |
-| `data/taxonomias/` | Listas cerradas: tipo de dato y su riesgo, sector, vector, verificación y otras | `schemas/taxonomia.schema.json` |
+| `data/taxonomias/` | Listas cerradas: tipo de dato, sector, vector, verificación y otras | `schemas/taxonomia.schema.json` |
 
 Agregar un término a una taxonomía no cambia la versión. Renombrarlo o quitarlo, sí.
 
@@ -28,10 +28,10 @@ fuentes:
         emisor: {rol: atacante, nombre: "Usuario de un foro, citado por Gestión"}
 ```
 
-Así el sitio puede mostrar «según el atacante» junto a ese dato, aunque la entidad haya confirmado el caso. **Quien consuma estos datos debe mostrar esa atribución**, y los puntajes deben distinguirla.
+Así el sitio puede mostrar «según el atacante» junto a ese dato, aunque la entidad haya confirmado el caso. **Quien consuma estos datos debe mostrar esa atribución.**
 
 - `tipo: textual` son palabras del emisor. `parafrasis` es el medio contando lo que dijo. El texto se copia literal del medio en ambos casos.
-- `postura` dice qué sostiene la cita sobre si el incidente ocurrió: `afirma`, `niega` o `contexto` (avisos, medidas, fechas, «nadie lo ha verificado»). Describe lo que dice el emisor, no si tiene razón. Un «posible» o una investigación abierta es `contexto`. La confianza solo suma las que afirman.
+- `postura` dice qué sostiene la cita sobre si el incidente ocurrió: `afirma`, `niega` o `contexto` (avisos, medidas, fechas, «nadie lo ha verificado»). Describe lo que dice el emisor, no si tiene razón. Un «posible» o una investigación abierta es `contexto`.
 - Se cita a instituciones y medios. Nunca se escribe el nombre de una persona afectada o sindicada, aunque la prensa la nombre.
 
 ## Desconocido no es lo mismo que negativo
@@ -52,11 +52,16 @@ El estado se sostiene en citas: `confirmado_entidad` y `desmentido` exigen una d
 - entidades, fuentes, términos o citas que no existen, y URL que no son del medio declarado;
 - fechas imposibles, futuras, desordenadas o sin un hecho que las respalde;
 - verificación sin respaldo o con una postura que la contradice, y publicar un caso sin confirmar que solo tiene fuentes de nivel D o E;
+- en lo publicado, un desmentido cuyo título no abre con «[Entidad] desmiente», o un caso que solo afirma el atacante con la palabra «brecha» en el título;
 - correos, celulares, números de 8 dígitos, tarjetas o cuentas, y enlaces `.onion`.
 
 Los **avisos** piden una lectura humana: «habría», «por confirmar», «incumplió» o valoraciones en texto propio.
 
 No comprueba que una cita sea literal, que su postura esté bien elegida ni que una URL siga viva, ni reconoce nombres de personas. Eso le toca a quien revisa.
+
+## Historial de una ficha
+
+`correcciones` dice qué se actualizó y cuándo, sin repetir lo que decía antes. El sitio lo muestra con los descargos y la última revisión en «Historial de actualizaciones».
 
 ## Fuentes
 
@@ -64,6 +69,7 @@ El esquema de fuentes lleva su propia versión, hoy la 2. Cada fuente puede tene
 
 ## Cambios
 
+- **Sin cambio de versión (2 de enero de 2027):** se quitaron `riesgo` y `puntaje_base` de las taxonomías. Las fichas nunca llevaron puntajes y el esquema los rechaza.
 - **3:** una ficha retirada lleva `retiro`, con fecha y motivo. El motivo se publica, así que no nombra a la entidad.
 - **2:** cada cita lleva `postura`. Antes, la advertencia de un medio contaba como respaldo del hecho.
 - **1:** versión inicial.

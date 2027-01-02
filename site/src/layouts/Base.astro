@@ -6,11 +6,11 @@ import Navegacion from "../components/Navegacion.astro";
 import { absoluta, config } from "../config.ts";
 import { conBorradores } from "../lib/registro.ts";
 import { jsonSeguro } from "../lib/xml.ts";
-interface Props { titulo?: string; descripcion: string; datos?: Record<string, unknown>; error?: boolean; angosto?: boolean }
-const { titulo, descripcion, datos, error, angosto } = Astro.props;
-const completo = titulo ? `${titulo} · brechasperu` : "brechasperu: registro de brechas de datos en Perú";
+interface Props { titulo?: string; descripcion: string; datos?: Record<string, unknown>; error?: boolean; angosto?: boolean; /** Nunca se ofrece a los buscadores ni lleva el nombre del sitio en el título. */ aislada?: boolean }
+const { titulo, descripcion, datos, error, angosto, aislada } = Astro.props;
+const completo = titulo ? (aislada ? titulo : `${titulo} · brechasperu`) : "brechasperu: registro de brechas de datos en Perú";
 const direccion = absoluta(Astro.url.pathname);
-const indexable = config.lanzado && !conBorradores && !error;
+const indexable = config.lanzado && !conBorradores && !error && !aislada;
 ---
 <!doctype html>
 <html lang="es-PE">
@@ -23,7 +23,7 @@ const indexable = config.lanzado && !conBorradores && !error;
     {!indexable && <meta name="robots" content="noindex, nofollow" />}
     {!error && (
       <>
-        {config.url && <link rel="canonical" href={direccion} />}
+        {config.url && !aislada && <link rel="canonical" href={direccion} />}
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="brechasperu" />
         <meta property="og:locale" content="es_PE" />
@@ -69,7 +69,7 @@ const indexable = config.lanzado && !conBorradores && !error;
         </div>
         <div class="abajo">
           <p>No publicamos ni enlazamos datos filtrados, y no nombramos a personas afectadas.</p>
-          <p>{config.responsable ? `Dirige: ${config.responsable.nombre}. ${config.responsable.direccion}` : "Responsable y dirección: por definir antes del lanzamiento."}</p>
+          <p>Publica: {config.titular.nombre}{config.titular.direccion && `, ${config.titular.direccion}`}. Resumimos lo que ya reportó la prensa y enlazamos la fuente. <a href="/rectificacion/">Rectificaciones y descargos</a>, en cualquier momento.</p>
           <p>Diseño y logo adaptados de <a href="https://brechas.es" rel="noopener">brechas.es</a>, de midudev (<a href="/licencias.txt">licencia MIT</a>), y de su edición argentina, <a href="https://brechasar.com" rel="noopener">brechasar.com</a>. Este es un proyecto independiente y no pertenece al Estado.</p>
         </div>
       </div>

@@ -5,16 +5,16 @@ import Leyenda from "../components/Leyenda.astro";
 import ListaCasos from "../components/ListaCasos.astro";
 import Huella from "../components/Huella.astro";
 import Pestanas from "../components/Pestanas.astro";
-import Riesgo from "../components/Riesgo.astro";
 import Verificacion from "../components/Verificacion.astro";
 import Base from "../layouts/Base.astro";
 import { absoluta } from "../config.ts";
 import { facetas } from "../lib/facetas.ts";
 import { fechaCorta } from "../lib/formato.ts";
 import { guias } from "../lib/guias.ts";
-import { casos, porGravedad, sinAclarar } from "../lib/registro.ts";
-const graves = porGravedad.slice(0, 4);
-const recientes = casos.slice(0, 10);
+import { confirmados, noVerificados, principales, sinAclarar } from "../lib/registro.ts";
+const ultimos = confirmados.slice(0, 4);
+const recientes = principales.slice(0, 10);
+const pendientes = sinAclarar.length + noVerificados.length;
 const dudosos = sinAclarar.slice(0, 5);
 const explorar = facetas.filter((f) => f.clave !== "tipo");
 ---
@@ -26,21 +26,21 @@ const explorar = facetas.filter((f) => f.clave !== "tipo");
     <p>Registro público de filtraciones de datos personales reportadas en Perú, y quién lo dice</p>
   </div>
 
-  {casos.length === 0 ? (
+  {principales.length === 0 ? (
     <section>
       <h2>Todavía no hay casos publicados</h2>
       <p>Una persona revisa cada ficha antes de que aparezca aquí.</p>
     </section>
   ) : (
     <>
-      <section class="destacados" aria-labelledby="graves">
-        <h2 id="graves">Los de mayor riesgo para las personas</h2>
-        <ol>{graves.map(({ ficha, entidad, puntajes }) => (
+      <section class="destacados" aria-labelledby="ultimos">
+        <h2 id="ultimos">Últimos casos confirmados</h2>
+        <ol>{ultimos.map(({ ficha, entidad }) => (
           <li>
             <p class="entidad"><Avatar nombre={entidad.nombre} /><span>{entidad.nombre}</span></p>
-            <h3><a href={`/brecha/${ficha.id}/`}><span>{ficha.titulo}</span></a></h3>
+            <h3><a href={`/registro/${ficha.id}/`}><span>{ficha.titulo}</span></a></h3>
             <Verificacion verificacion={ficha.verificacion} corto />
-            <p class="datos"><Riesgo riesgo={puntajes.riesgo} corto /><time class="chica tenue" datetime={ficha.fechas.publicacion}>{fechaCorta(ficha.fechas.publicacion)}</time></p>
+            <p class="datos"><time class="chica tenue" datetime={ficha.fechas.publicacion}>{fechaCorta(ficha.fechas.publicacion)}</time></p>
           </li>
         ))}</ol>
       </section>
@@ -48,27 +48,27 @@ const explorar = facetas.filter((f) => f.clave !== "tipo");
       <section class="tabla" aria-labelledby="recientes">
         <h2 id="recientes" class="solo-lector">Casos más recientes</h2>
         <div class="barra">
-          <Pestanas actual="/brechas/" />
+          <Pestanas actual="/registro/" />
           <form id="buscar" role="search" hidden>
             <Icono nombre="buscar" /><input type="search" name="q" aria-label="Buscar por entidad o título" placeholder="Buscar entidad o título…" autocomplete="off" enterkeyhint="search" />
           </form>
         </div>
         <ListaCasos filas={recientes.map((caso) => ({ caso }))} />
-        {casos.length > recientes.length && <p class="mas"><a href="/brechas/">Ver y filtrar los {casos.length} casos<Icono nombre="ir" lado={16} /></a></p>}
+        {principales.length > recientes.length && <p class="mas"><a href="/registro/">Ver y filtrar los {principales.length} casos<Icono nombre="ir" lado={16} /></a></p>}
         <div class="nota chica tenue">
-          <p>Son casos que ya publicaron la prensa, las entidades o las autoridades. No garantizamos que sean todos. La fecha es la de la primera publicación. La línea junto al estado indica quién lo sostiene:</p>
+          <p>Son casos que ya publicaron la prensa, las entidades o las autoridades. No garantizamos que sean todos, y los que la entidad desmintió <a href="/desmentidos/">van aparte</a>. La fecha es la de la primera publicación. La línea junto al estado indica quién lo sostiene:</p>
           <Leyenda />
-          <p><a href="/criterios/">Cómo elegimos los casos</a> · <a href="/puntajes/">Cómo estimamos el riesgo</a></p>
+          <p><a href="/criterios/">Cómo elegimos los casos</a></p>
         </div>
       </section>
 
       {dudosos.length > 0 && <section class="bloque" aria-labelledby="dudosos">
         <h2 id="dudosos">Sin aclarar</h2>
-        <p class="intro">Alguien informó estas filtraciones, pero falta que la entidad o una autoridad las aclare. Las difundimos porque son de interés público.</p>
+        <p class="intro">La prensa informó estas filtraciones, pero falta que la entidad o una autoridad las aclare. Las difundimos porque son de interés público.</p>
         <ul class="lineas">{dudosos.map(({ ficha, entidad }) => (
-          <li><a href={`/brecha/${ficha.id}/`}>{ficha.titulo}</a><span class="chica tenue">{entidad.nombre} · {fechaCorta(ficha.fechas.publicacion)}</span></li>
+          <li><a href={`/registro/${ficha.id}/`}>{ficha.titulo}</a><span class="chica tenue">{entidad.nombre} · {fechaCorta(ficha.fechas.publicacion)}</span></li>
         ))}</ul>
-        {sinAclarar.length > dudosos.length && <p class="mas"><a href="/sin-aclarar/">Ver los {sinAclarar.length} casos sin aclarar<Icono nombre="ir" lado={16} /></a></p>}
+        {pendientes > dudosos.length && <p class="mas"><a href="/sin-aclarar/">Ver todo lo que sigue sin aclarar<Icono nombre="ir" lado={16} /></a></p>}
       </section>}
 
       <section class="bloque" aria-labelledby="explorar">
@@ -76,7 +76,7 @@ const explorar = facetas.filter((f) => f.clave !== "tipo");
         <dl>{explorar.map((f) => (
           <div>
             <dt class="tenue">{f.etiqueta}</dt>
-            <dd>{f.opciones.map((o) => <a href={`/brechas/#${f.clave}=${encodeURIComponent(o.valor)}`}>{o.nombre} <span class="tenue">{o.casos}</span></a>)}</dd>
+            <dd>{f.opciones.map((o) => <a href={`/registro/#${f.clave}=${encodeURIComponent(o.valor)}`}>{o.nombre} <span class="tenue">{o.casos}</span></a>)}</dd>
           </div>
         ))}</dl>
       </section>

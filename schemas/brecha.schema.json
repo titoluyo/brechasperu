@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:brechasperu:brecha:3",
   "title": "Brecha",
-  "description": "Un incidente de una entidad. Los puntajes no se guardan aquí: se calculan. Las reglas cruzadas están en scripts/validar.py.",
+  "description": "Un incidente de una entidad. No admite puntajes ni calificaciones. Las reglas cruzadas están en scripts/validar.py.",
   "type": "object",
   "additionalProperties": false,
   "required": [

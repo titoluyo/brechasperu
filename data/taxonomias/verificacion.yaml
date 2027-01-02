@@ -1,5 +1,5 @@
 taxonomia: verificacion
-descripcion: Qué tan establecido está el caso. «firme» indica si el riesgo se muestra sin la palabra «potencial»
+descripcion: Qué tan establecido está el caso. «firme» indica que lo confirma la entidad, una autoridad o una fuente primaria
 terminos:
   - id: confirmado_entidad
     nombre: "Confirmado por la entidad"
@@ -19,7 +19,7 @@ terminos:
     nombre: "Reportado, sin confirmación"
     firme: false
   - id: afirmado_por_atacante
-    nombre: "Afirmado solo por el atacante"
+    nombre: "Reporte en prensa sobre presunto reclamo no verificado"
     firme: false
     exige_rol: atacante
   - id: desmentido

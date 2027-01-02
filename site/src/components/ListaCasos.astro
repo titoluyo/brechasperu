@@ -9,14 +9,14 @@ interface Props {
 const { filas, id, nivel = "h3" } = Astro.props;
 ---
 <div class="casos">
-  <div class="cabecera" aria-hidden="true"><span>Fecha</span><span>Entidad</span><span>Qué se informó</span><span>Riesgo</span></div>
+  <div class="cabecera" aria-hidden="true"><span>Fecha</span><span>Entidad</span><span>Qué se informó</span><span>Estado</span></div>
   <ol id={id}>{filas.map(({ caso, atributos, rotulo }) => (
     <li {...atributos}>{rotulo && <p>{rotulo}</p>}<FilaCaso caso={caso} nivel={nivel} /></li>
   ))}</ol>
 </div>
 
 <style>
-  .casos { container-type: inline-size; --columnas: 6.25rem minmax(0, 15rem) minmax(0, 1fr) 8.5rem 1rem; }
+  .casos { container-type: inline-size; --columnas: 6.25rem minmax(0, 15rem) minmax(0, 1fr) 11rem 1rem; }
   .cabecera { display: none; }
   li { border-bottom: 1px solid var(--linea); }
   li:hover { background: var(--relieve); }
