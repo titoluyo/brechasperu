@@ -55,7 +55,7 @@ La confianza de `puntajes.py` no se muestra: junto a «sin confirmación», un n
 
 ## Diseño
 
-Sigue lo que comparten [brechas.es](https://brechas.es) (código MIT, de midudev) y su edición argentina, [brechasar.com](https://brechasar.com): barra lateral por grupos, portada con el nombre en serif, cuatro casos destacados, tabla con buscador, accesos por faceta, ficha angosta para leer y pie en columnas. La huella del logo y sus efectos están adaptados de brechas.es, en blanco sobre rojo; el aviso de su licencia está en `public/licencias.txt` y no se puede quitar. El resto del código y los iconos son propios. Las letras son Source Serif 4 e Inter (OFL), servidas desde el sitio.
+Sigue lo que comparten [brechas.es](https://brechas.es) (código MIT, de midudev) y su edición argentina, [brechasar.com](https://brechasar.com): barra lateral por grupos, portada con el nombre en serif, cuatro casos destacados, tabla con buscador, accesos por faceta, ficha angosta para leer y pie en columnas. La huella del logo y sus efectos están adaptados de brechas.es. Como en los dos sitios, los colores de la bandera van en las líneas: anillos rojos y núcleo blanco, sobre una placa oscura solo en modo claro; el aviso de su licencia está en `public/licencias.txt` y no se puede quitar. El resto del código y los iconos son propios. Las letras son Source Serif 4 e Inter (OFL), servidas desde el sitio.
 
 Lo que no viene de ellos:
 

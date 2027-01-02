@@ -13,7 +13,8 @@
   --linea: #e6e5e4;
   --borde: #c9c6c0;
   --marca: #d91023;
-  --placa: #d91023;
+  --huella: #f0303c;
+  --placa: #19191b;
   --agua: #eeedeb;
   --muy-alto: #c9201f;
   --alto: #dd6a2a;
@@ -55,6 +56,7 @@
     --linea: #2f2d2a;
     --borde: #565149;
     --marca: #ff6b70;
+    --placa: transparent;
     --agua: #24211f;
     --muy-alto: #f2564a;
     --alto: #f08a4b;
