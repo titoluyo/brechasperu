@@ -4,7 +4,12 @@ import { base, config, faltantes } from "./src/config.ts";
 const borradores = process.env.SITIO_BORRADORES === "1";
 
 const faltan = faltantes(config);
-if (config.lanzado && faltan.length) throw new Error(`No se puede lanzar: falta ${faltan.join(", ")} en src/config.ts`);
+if (config.lanzado && faltan.length) {
+  const aviso = `Falta ${faltan.join(", ")}: ver «Lanzar» en site/README.md`;
+  // En un equipo propio o en el PR de una bifurcación no están las variables: ahí solo se avisa.
+  if (process.env.SITIO_DESPLIEGUE === "1") throw new Error(`No se puede lanzar. ${aviso}`);
+  console.warn(aviso);
+}
 
 export default defineConfig({
   site: base,

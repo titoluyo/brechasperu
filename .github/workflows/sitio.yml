@@ -18,8 +18,15 @@ jobs:
     defaults:
       run:
         working-directory: site
+    outputs:
+      lanzado: ${{ steps.config.outputs.lanzado }}
     env:
       ASTRO_TELEMETRY_DISABLED: "1"
+      SITIO_RESPONSABLE: ${{ vars.SITIO_RESPONSABLE }}
+      SITIO_DIRECCION: ${{ vars.SITIO_DIRECCION }}
+      SITIO_CONTACTO: ${{ vars.SITIO_CONTACTO }}
+      # Con «lanzado: true» y un dato faltante, la construcción que se va a desplegar se detiene.
+      SITIO_DESPLIEGUE: ${{ github.event_name == 'push' && github.ref_name == github.event.repository.default_branch && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,15 +48,18 @@ jobs:
       - run: npm run build
       - run: npm run build:borradores
       - run: npm run comprobar
-      # Solo se guarda lo que se va a desplegar.
+      - id: config
+        run: node --input-type=module -e 'import { config } from "./src/config.ts"; console.log(`lanzado=${config.lanzado}`)' >> "$GITHUB_OUTPUT"
+      # Solo se guarda lo que se va a desplegar. Una vez lanzado, los borradores no se despliegan nunca.
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch && vars.CLOUDFLARE_ACCOUNT_ID != ''
         with:
           name: sitio
-          path: site/${{ vars.SITIO_BORRADORES == '1' && 'dist-borradores' || 'dist' }}
+          path: site/${{ steps.config.outputs.lanzado != 'true' && vars.SITIO_BORRADORES == '1' && 'dist-borradores' || 'dist' }}
           retention-days: 1
 
-  # Solo la rama principal: la vista previa es una y es pública. Ver site/README.md.
+  # Solo la rama principal. La vista previa se actualiza siempre, para que no conserve una ficha ya retirada;
+  # producción, solo con «lanzado: true» en site/src/config.ts. Ver site/README.md.
   desplegar:
     needs: construir
     if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch && vars.CLOUDFLARE_ACCOUNT_ID != ''
@@ -67,6 +77,11 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       - run: npx --yes wrangler@4.177.0 pages deploy sitio --project-name=brechasperu --branch=vista-previa
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - if: needs.construir.outputs.lanzado == 'true'
+        run: npx --yes wrangler@4.177.0 pages deploy sitio --project-name=brechasperu --branch=produccion
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

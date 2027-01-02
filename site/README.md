@@ -24,7 +24,7 @@ npm run dev
 
 | Ruta | Contenido |
 |---|---|
-| `src/config.ts` | Dirección, responsable, contacto y lanzamiento |
+| `src/config.ts` | Dirección, plazos y lanzamiento. El responsable y el contacto llegan de variables de GitHub |
 | `src/lib/registro.ts` | Única lectura de `data/`. Las páginas usan lo que exporta |
 | `src/lib/textos.ts` | Textos y trazos que dicen quién sostiene cada cosa |
 | `src/lib/filtros.ts` | Lógica de los filtros, sin tocar la página. `src/guiones/filtros.ts` la conecta |
@@ -74,11 +74,28 @@ El texto de la solicitud sigue el artículo 64 del reglamento de la Ley 29733 (v
 
 ## Lanzar
 
-1. Completar `responsable` y `contacto` en `src/config.ts`, y confirmar `plazos`.
-2. Poner `lanzado: true`. Si falta un dato, la construcción se detiene y dice cuál.
-3. Quitar `X-Robots-Tag` de `public/_headers`. `npm run comprobar` avisa si no coincide con el paso anterior.
+Antes:
 
-Las vistas con borradores nunca se indexan.
+1. **Abogado.** Que responda las preguntas 1 a 5 de [docs/revision-legal.md](../docs/revision-legal.md).
+2. **Correo.** En Cloudflare, Email Routing del dominio: agregar tu correo en *Destination Addresses* y confirmarlo, activar el dominio en *Onboard domain*, crear la dirección pública y enviarle una prueba desde otra cuenta.
+3. **Variables.** En GitHub, Settings → Secrets and variables → Actions → Variables. No son secretas: se muestran en la vista previa desde el siguiente despliegue, aunque el sitio no esté lanzado, y salen en los registros de Actions.
+
+| Variable | Valor |
+|---|---|
+| `SITIO_RESPONSABLE` | Nombre de quien dirige el sitio |
+| `SITIO_DIRECCION` | Su dirección. Será pública: mejor un domicilio legal o de oficina |
+| `SITIO_CONTACTO` | La dirección de correo del paso 2 |
+
+El lanzamiento es un solo cambio en la rama principal:
+
+4. `lanzado: true` en `src/config.ts`, y quitar `X-Robots-Tag` del bloque `/*` de `public/_headers`. Si falta un dato o los dos no coinciden, no se despliega nada. Al terminar, producción responde en `brechasperu.pages.dev`.
+5. En Cloudflare, proyecto `brechasperu` de Pages → Custom domains: agregar `brechas.org.pe`. Antes del paso 4 no hay nada que mostrar ahí. Para `www`, una regla de redirección hacia el dominio.
+6. En el dominio, dejar **apagados** Web Analytics y Email Address Obfuscation. El primero contradice «sin rastreo» y el segundo cambia los enlaces de correo por un script.
+7. Comprobar que el dominio responde con la cabecera `Strict-Transport-Security` y sin `X-Robots-Tag`, y que `brechasperu.pages.dev` sí la lleva. Después, registrar `/sitemap.xml` en Google Search Console.
+
+Para volver atrás, `lanzado: false`, reponer la cabecera y quitar el dominio en Pages: con `lanzado: false` ya no se despliega a producción, pero la última versión sigue en línea hasta que se quite.
+
+Las vistas con borradores nunca se indexan ni llegan a producción.
 
 ## Despliegue
 
@@ -92,4 +109,6 @@ Las vistas con borradores nunca se indexan.
 
 El flujo crea el proyecto `brechasperu` en Pages la primera vez.
 
-Siempre se despliega como vista previa, en `vista-previa.brechasperu.pages.dev` si el nombre está libre. **Esa dirección es pública**: antes de usar `SITIO_BORRADORES=1`, conviene protegerla con Cloudflare Access. Además, para llegar al dominio definitivo, `brechas.org.pe`, hay que cambiar `--branch=vista-previa` en `sitio.yml` y agregar el dominio al proyecto de Pages (Custom domains).
+La vista previa, `vista-previa.brechasperu.pages.dev`, se actualiza en cada despliegue. **Esa dirección es pública**: antes de usar `SITIO_BORRADORES=1`, conviene protegerla con Cloudflare Access. Producción solo se actualiza con `lanzado: true`.
+
+Cada despliegue conserva además su propia dirección (`https://<código>.brechasperu.pages.dev`). Si se retira una ficha por falsa o dañina, hay que borrar también los despliegues anteriores en el proyecto de Pages.

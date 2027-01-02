@@ -60,6 +60,8 @@ Ley 26775, con los artículos 1 a 7 [sustituidos por la Ley 26847](https://docs.
 
 ## Por confirmar con el abogado
 
+La lista completa de preguntas está en [revision-legal.md](revision-legal.md).
+
 1. Si la autoridad emitió el lineamiento sobre notificación de incidentes.
 2. Qué pasó con los proyectos 4431 y 6718 después de julio de 2025.
 3. Si la Ley 29733 cambió después del compendio del 30-11-2024. No encontramos cambios.

@@ -70,7 +70,9 @@ for (const ruta of [...mapa, ...rutasDe("rss.xml", "link")]) if (!existsSync(joi
 const indexables = paginas.map((f) => `/${relative(carpeta, f).replace(/index\.html$/, "")}`).filter((r) => !["/404.html", "/sistema/"].includes(r));
 if (indexables.sort().join() !== mapa.toSorted().join()) fallas.push("el mapa del sitio no coincide con las páginas");
 
-if (config.lanzado === readFileSync(join(carpeta, "_headers"), "utf8").includes("X-Robots-Tag")) {
+// Solo cuenta el bloque general: el de pages.dev lleva la etiqueta siempre.
+const general = readFileSync(join(carpeta, "_headers"), "utf8").split(/\n(?=\S)/).find((b) => b.startsWith("/*\n")) ?? "";
+if (config.lanzado === general.includes("X-Robots-Tag")) {
   fallas.push("X-Robots-Tag en public/_headers no coincide con «lanzado» en src/config.ts");
 }
 
