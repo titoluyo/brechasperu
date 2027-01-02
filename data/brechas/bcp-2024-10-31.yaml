@@ -20,32 +20,38 @@ afectados: []
 vector: null
 verificacion:
   estado: desmentido
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   falta_confirmar: [autoridad]
   respaldo: [f1.c1]
 respuesta_entidad:
   comunicado_publico: {valor: hecho, respaldo: [f1.c1]}
-  medidas: {valor: parcial, respaldo: [f1.c2]}
+  medidas: {valor: parcial, respaldo: [f2.c2]}
 cronologia:
   - fecha: 2024-10-31
-    hecho: El BCP emite un comunicado.
-    respaldo: [f1.c1, f2.c1]
+    hecho: El BCP emite un comunicado en el que niega la filtración.
+    respaldo: [f1.c1, f2.c3]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las notas citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en la web un pronunciamiento de una autoridad y noticias posteriores.
+    resultado: >-
+      No encontramos un pronunciamiento de una autoridad sobre este caso ni novedades posteriores. Cambiamos una nota de RPP que no pudimos comprobar por la de Gestión, que recoge el mismo comunicado.
 fuentes:
   - id: f1
-    fuente: rpp
-    url: https://rpp.pe/economia/economia/bcp-no-hemos-detectado-ninguna-vulneracion-de-nuestros-sistemas-ni-de-nuestra-base-de-datos-interbank-noticia-1595521
-    titulo: "BCP: \"No hemos detectado ninguna vulneración de nuestros sistemas ni de nuestra base de datos\""
+    fuente: gestion
+    url: https://gestion.pe/peru/interbank-hackeo-bcp-informa-que-no-se-ha-vulnerado-su-sistema-bancos-hackers-cuentas-bancarias-noticia/
+    titulo: "BCP informa: “No hemos detectado ninguna vulneración de nuestros sistemas”"
     fecha: 2024-10-31
     citas:
       - id: c1
         texto: "No hemos detectado ninguna vulneración de nuestros sistemas ni de nuestra base de datos."
         tipo: textual
         postura: niega
-        emisor: {rol: entidad, nombre: BCP}
-      - id: c2
-        texto: "Como medida preventiva, estamos reforzando nuestro sistema de monitoreo de seguridad"
-        tipo: textual
-        postura: contexto
         emisor: {rol: entidad, nombre: BCP}
   - id: f2
     fuente: la-republica
@@ -54,6 +60,16 @@ fuentes:
     fecha: 2024-10-31
     citas:
       - id: c1
+        texto: "Hemos tomado conocimiento de algunas publicaciones en redes sociales que mencionan que el BCP ha sufrido una supuesta filtración de información de nuestra base de datos"
+        tipo: textual
+        postura: contexto
+        emisor: {rol: entidad, nombre: BCP}
+      - id: c2
+        texto: "Como medida preventiva, estamos reforzando nuestro sistema de monitoreo de seguridad"
+        tipo: textual
+        postura: contexto
+        emisor: {rol: entidad, nombre: BCP}
+      - id: c3
         texto: "BCP emitió su comunicado este jueves 31 de octubre."
         tipo: textual
         postura: contexto

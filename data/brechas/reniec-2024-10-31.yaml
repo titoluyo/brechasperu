@@ -6,9 +6,9 @@ titulo: Reniec negó una filtración de datos de 32 millones de personas ofrecid
 resumen: >-
   El 31 de octubre de 2024 un usuario de un foro dijo haber difundido datos de 32 millones de ciudadanos
   atribuidos a Reniec. La entidad respondió que la información era falsa, que su base de datos no fue
-  vulnerada y que la imagen difundida tenía rubros que no figuran en su registro. El Comercio revisó la base
-  publicada y constató que contenía datos personales de al menos una autoridad; no estableció de dónde
-  provenían.
+  vulnerada y que la imagen difundida tenía rubros que no figuran en su registro, como los laborales. El
+  Comercio revisó la base publicada: los rubros de sueldo y crédito estaban vacíos o en cero, pero contenía
+  datos personales de al menos una autoridad. La nota no establece de dónde provenían.
 fechas:
   publicacion: 2024-10-31
   incidente: null
@@ -26,22 +26,33 @@ afectados:
 vector: null
 verificacion:
   estado: desmentido
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   falta_confirmar: [autoridad]
-  respaldo: [f1.c2, f2.c1]
+  respaldo: [f1.c2, f2.c1, f3.c1]
 respuesta_entidad:
   comunicado_publico: {valor: hecho, respaldo: [f1.c2]}
 cronologia:
   - fecha: 2024-10-31
     hecho: Un usuario de un foro difunde la base y Reniec niega que sea suya.
     respaldo: [f1.c1, f1.c2]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las notas citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en la web un pronunciamiento de una autoridad y noticias posteriores.
+    resultado: >-
+      No encontramos un pronunciamiento de una autoridad sobre este caso ni novedades posteriores. Agregamos la nota de Infobae, que recoge otra parte del comunicado de Reniec.
 fuentes:
   - id: f1
     fuente: el-comercio
     url: https://elcomercio.pe/lima/nueva-filtracion-de-datos-alcanzaria-a-reniec-y-topitop-lo-que-se-sabe-de-la-supuesta-difusion-en-breachforums-interbank-plin-miraflores-datos-personales-expuestos-ciberseguridad-hacker-noticia/
     titulo: "Nueva filtración de datos alcanzaría a Reniec, Sistemas PNP y Topitop: todo sobre supuesta difusión en BreachForums"
     fecha: 2024-10-31
-    nota: La página muestra la fecha de la última actualización; aquí va la de primera publicación, tomada de sus metadatos.
+    nota: La página muestra la fecha de la última actualización; aquí va la de primera publicación, tomada de sus metadatos. Cortamos la última cita porque sigue con el alias del atacante y el nombre de una persona afectada.
     citas:
       - id: c1
         texto: "datos de 32 millones de ciudadanos, que incluyen nombre, fecha de nacimiento, dirección, detalles de los padres, detalles del trabajo, etc."
@@ -53,6 +64,11 @@ fuentes:
         tipo: textual
         postura: niega
         emisor: {rol: entidad, nombre: Reniec}
+      - id: c3
+        texto: "Esta información, sin embargo, aparece vacía o con el número 0. El Comercio constató que, en la base de datos expuesta"
+        tipo: textual
+        postura: contexto
+        emisor: {rol: prensa, nombre: El Comercio}
   - id: f2
     fuente: gestion
     url: https://gestion.pe/peru/reniec-descarta-que-su-base-de-datos-haya-sido-filtrada-interbank-hackeo-fiscalia-gobierno-noticia/
@@ -61,6 +77,17 @@ fuentes:
     citas:
       - id: c1
         texto: "la entidad calificó como “totalmente falso” el rumor que circula en las redes y reiteró que su base de datos se encuentra intacta"
+        tipo: parafrasis
+        postura: niega
+        emisor: {rol: entidad, nombre: Reniec}
+  - id: f3
+    fuente: infobae-peru
+    url: https://www.infobae.com/peru/2024/10/31/reniec-senala-como-falsa-la-presunta-filtracion-de-informacion-de-32-millones-de-peruanos/
+    titulo: "Reniec señala como falsa la presunta filtración de información de 32 millones de peruanos"
+    fecha: 2024-10-31
+    citas:
+      - id: c1
+        texto: "en sus bases de datos no se registra información laboral"
         tipo: parafrasis
         postura: niega
         emisor: {rol: entidad, nombre: Reniec}
