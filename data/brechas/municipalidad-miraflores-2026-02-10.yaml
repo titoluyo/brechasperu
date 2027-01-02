@@ -8,8 +8,8 @@ resumen: >-
   cartillas tributarias de más de 60 mil personas y 2 mil empresas. La Municipalidad de Miraflores dijo que
   identificó una vulneración malintencionada de su aplicación de contribuyentes y bloqueó el acceso
   irregular, pero sostuvo que esos datos no fueron expuestos por ella. Las fuentes no coinciden en cómo
-  ocurrió. Pidió la intervención del Ministerio Público y anunció un proceso
-  disciplinario interno.
+  ocurrió. El municipio pidió la intervención del Ministerio Público y anunció un proceso disciplinario
+  interno. La Encerrona dijo que le avisó antes y que publicó cuando el acceso ya estaba bloqueado.
 fechas:
   publicacion: 2026-02-10
   incidente: null
@@ -51,7 +51,7 @@ contraste:
     accion: >-
       Buscamos en gob.pe y en la web una resolución de la autoridad de datos personales o del Ministerio Público, y noticias posteriores.
     resultado: >-
-      No encontramos ninguna sobre este caso.
+      No encontramos ninguna resolución. Agregamos una nota de Infobae del 11 de febrero de 2026 con la versión de La Encerrona.
 fuentes:
   - id: f1
     fuente: la-republica
@@ -100,3 +100,14 @@ fuentes:
         tipo: parafrasis
         postura: contexto
         emisor: {rol: entidad, nombre: Municipalidad de Miraflores}
+  - id: f3
+    fuente: infobae-peru
+    url: https://www.infobae.com/peru/2026/02/11/gestion-de-carlos-canales-amenaza-con-carcel-a-periodistas-por-revelar-fuga-de-datos-en-miraflores-denuncia-marco-sifuentes/
+    titulo: "Gestión de Carlos Canales amenaza con cárcel a periodistas por revelar fuga de datos en Miraflores, denuncia Marco Sifuentes"
+    fecha: 2026-02-11
+    citas:
+      - id: c1
+        texto: "el equipo de La Encerrona notificó previamente a la municipalidad y solo difundió la información después de que se bloqueara el acceso"
+        tipo: parafrasis
+        postura: contexto
+        emisor: {rol: prensa, nombre: "La Encerrona, citada por Infobae"}

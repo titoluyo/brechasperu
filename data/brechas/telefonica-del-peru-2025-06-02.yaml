@@ -1,17 +1,17 @@
 version_esquema: 3
-id: telefonica-del-peru-2025-06-03
+id: telefonica-del-peru-2025-06-02
 estado_editorial: borrador
 entidad: telefonica-del-peru
-titulo: Telefónica investigó la difusión de un millón de registros de clientes de su antigua filial en Perú
+titulo: Telefónica y Movistar Perú dijeron que investigaban la difusión de un millón de registros de clientes
 resumen: >-
-  A inicios de junio de 2025 un usuario publicó un millón de registros atribuidos a clientes de Movistar
+  El 2 de junio de 2025 un usuario publicó un millón de registros atribuidos a clientes de Movistar
   Perú y dijo tener 22 millones. Un portavoz de Telefónica, que había vendido la filial en abril, dijo que
   el incidente afectaba a un millón de registros y no a clientes activos. Movistar Perú comunicó que no
   identificó ningún incidente que comprometa sus sistemas y que investigaba el alcance de una supuesta
   filtración de posibles clientes inactivos. Telefónica aclaró que una misma persona puede figurar en varios
   registros.
 fechas:
-  publicacion: 2025-06-03
+  publicacion: 2025-06-02
   incidente: null
   deteccion: null
   aviso_publico: 2025-06-03
@@ -27,17 +27,31 @@ afectados:
 vector: null
 verificacion:
   estado: en_verificacion
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   falta_confirmar: [entidad, autoridad]
-  proxima_revision: 2027-01-31
+  proxima_revision: 2027-02-01
   respaldo: [f2.c1, f2.c2]
 respuesta_entidad:
   comunicado_publico: {valor: hecho, respaldo: [f2.c1]}
   detalle: {valor: parcial, respaldo: [f2.c1]}
 cronologia:
+  - fecha: 2025-06-02
+    hecho: Se publica la muestra de un millón de registros, según la empresa.
+    respaldo: [f2.c4]
   - fecha: 2025-06-03
     hecho: Telefónica y Movistar Perú informan que investigan el caso.
     respaldo: [f1.c1, f2.c1]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las notas citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en la web los resultados de la investigación, un pronunciamiento de la autoridad de datos personales y noticias posteriores.
+    resultado: >-
+      No encontramos ninguno.
 fuentes:
   - id: f1
     fuente: infobae-peru
@@ -69,10 +83,15 @@ fuentes:
       - id: c2
         texto: "no se ha identificado ningún incidente de seguridad que comprometa sus sistemas"
         tipo: parafrasis
-        postura: niega
+        postura: contexto
         emisor: {rol: entidad, nombre: Movistar Perú}
       - id: c3
         texto: "el atacante asegura haber accedido a 22 millones de expedientes, aunque aclara que un solo cliente puede tener más de un expediente vinculado"
         tipo: parafrasis
         postura: afirma
         emisor: {rol: atacante, nombre: "Usuario que se atribuyó el hecho, citado por Gestión"}
+      - id: c4
+        texto: "la muestra en cuestión, publicada el lunes, comprende aproximadamente un millón de registros"
+        tipo: parafrasis
+        postura: contexto
+        emisor: {rol: entidad_relacionada, nombre: "Telefónica, antigua matriz, citada por Gestión"}

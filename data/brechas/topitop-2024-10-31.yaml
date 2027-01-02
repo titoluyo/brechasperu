@@ -2,7 +2,7 @@ version_esquema: 3
 id: topitop-2024-10-31
 estado_editorial: borrador
 entidad: topitop
-titulo: Un usuario de un foro afirmó tener datos de 1,8 millones de clientes de Topitop
+titulo: Un usuario de un foro afirmó haber difundido datos de 1,8 millones de clientes de Topitop
 resumen: >-
   El Comercio informó el 31 de octubre de 2024 que un usuario de un foro afirmó haber difundido datos de 1
   810 084 clientes de la cadena Topitop: nombres, identificaciones, correos y teléfonos, entre otros. Las
@@ -23,14 +23,25 @@ afectados:
 vector: null
 verificacion:
   estado: afirmado_por_atacante
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   falta_confirmar: [entidad, autoridad]
-  proxima_revision: 2027-01-31
+  proxima_revision: 2027-02-01
   respaldo: [f1.c1]
 cronologia:
   - fecha: 2024-10-31
     hecho: El Comercio informa de la publicación en el foro.
     respaldo: [f1.c1]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las notas citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en la web una versión de la empresa y noticias posteriores.
+    resultado: >-
+      No encontramos ninguna sobre este caso. No revisamos el sitio web ni las redes de la empresa.
 fuentes:
   - id: f1
     fuente: el-comercio

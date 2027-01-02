@@ -26,9 +26,9 @@ afectados: []
 vector: {tipo: uso_indebido_credenciales, respaldo: [f1.c3]}
 verificacion:
   estado: reportado
-  fecha: 2027-01-01
+  fecha: 2027-01-02
   falta_confirmar: [entidad, autoridad]
-  proxima_revision: 2027-01-31
+  proxima_revision: 2027-02-01
   respaldo: [f1.c2]
 respuesta_entidad:
   comunicado_publico: {valor: ausente, respaldo: [f2.c2]}
@@ -36,6 +36,17 @@ cronologia:
   - fecha: 2025-08-04
     hecho: La prensa recoge el informe de Punto Final.
     respaldo: [f1.c2, f2.c1]
+contraste:
+  - fecha: 2027-01-02
+    accion: >-
+      Volvimos a abrir las notas citadas y comparamos cada cita con el texto.
+    resultado: >-
+      Todas siguen en su página.
+  - fecha: 2027-01-02
+    accion: >-
+      Buscamos en las noticias de la Policía y del Ministerio del Interior en gob.pe, y en la web, una versión oficial y noticias posteriores.
+    resultado: >-
+      No encontramos ninguna sobre este caso. Los comunicados que hallamos son de setiembre de 2025 y las declaraciones del comandante general tratan de la difusión de documentos de inteligencia, que es otro caso.
 fuentes:
   - id: f1
     fuente: infobae-peru
